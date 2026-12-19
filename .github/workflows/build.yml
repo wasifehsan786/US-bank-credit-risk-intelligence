@@ -1,0 +1,44 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  warehouse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bank_risk
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: bank_risk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Unit and data tests
+        run: python -m pytest -q
+      - name: Load the raw FDIC extract into PostgreSQL
+        run: python -m ingest.load
+      - name: Build and test the warehouse (models, KPIs, reconciliation, watchlist back-test)
+        working-directory: warehouse
+        run: dbt build --profiles-dir . --fail-fast
+      - name: Check the exported marts match the warehouse
+        run: |
+          MARTS_DIR=/tmp/marts python -m ingest.export
+          python -m tests.compare_marts /tmp/marts data/marts

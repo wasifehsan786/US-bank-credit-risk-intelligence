@@ -5,7 +5,7 @@ models:
     description: Type 2 bank dimension (one row per version of name, state, charter class and regulator).
     data_tests:
       - unique_combination:
-          columns: [cert, version_number]
+          arguments: {columns: [cert, version_number]}
     columns:
       - name: bank_key
         data_tests: [unique, not_null]
@@ -29,7 +29,7 @@ models:
     description: One row per bank and quarter with balances, quarterly flows and KPIs (fractions).
     data_tests:
       - unique_combination:
-          columns: [cert, quarter_end]
+          arguments: {columns: [cert, quarter_end]}
     columns:
       - name: bank_key
         data_tests:
@@ -52,7 +52,7 @@ models:
   - name: fact_loan_quality
     data_tests:
       - unique_combination:
-          columns: [cert, quarter_end, category_code]
+          arguments: {columns: [cert, quarter_end, category_code]}
     columns:
       - name: category_code
         data_tests:

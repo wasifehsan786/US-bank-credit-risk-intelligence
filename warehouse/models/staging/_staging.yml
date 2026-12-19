@@ -5,7 +5,7 @@ models:
     description: Call Report data, one row per bank and quarter-end, readable column names. Thousands of dollars.
     data_tests:
       - unique_combination:
-          columns: [cert, quarter_end]
+          arguments: {columns: [cert, quarter_end]}
     columns:
       - name: cert
         data_tests: [not_null]
