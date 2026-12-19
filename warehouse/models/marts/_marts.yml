@@ -1,0 +1,63 @@
+version: 2
+
+models:
+  - name: dim_bank
+    description: Type 2 bank dimension (one row per version of name, state, charter class and regulator).
+    data_tests:
+      - unique_combination:
+          columns: [cert, version_number]
+    columns:
+      - name: bank_key
+        data_tests: [unique, not_null]
+      - name: valid_from
+        data_tests: [not_null]
+      - name: valid_to
+        data_tests: [not_null]
+  - name: dim_quarter
+    columns:
+      - name: quarter_end
+        data_tests: [unique, not_null]
+  - name: dim_peer_group
+    columns:
+      - name: peer_group_id
+        data_tests: [unique, not_null]
+  - name: dim_loan_category
+    columns:
+      - name: category_code
+        data_tests: [unique, not_null]
+  - name: fact_bank_quarter
+    description: One row per bank and quarter with balances, quarterly flows and KPIs (fractions).
+    data_tests:
+      - unique_combination:
+          columns: [cert, quarter_end]
+    columns:
+      - name: bank_key
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_bank'), field: bank_key}}
+      - name: quarter_end
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_quarter'), field: quarter_end}}
+      - name: peer_group_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_peer_group'), field: peer_group_id}}
+      - name: noncurrent_rate
+        data_tests:
+          - value_between: {arguments: {min_value: 0, max_value: 1}}
+      - name: uninsured_share
+        data_tests:
+          - value_between: {arguments: {min_value: 0, max_value: 1}}
+  - name: fact_loan_quality
+    data_tests:
+      - unique_combination:
+          columns: [cert, quarter_end, category_code]
+    columns:
+      - name: category_code
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_loan_category'), field: category_code}}
+  - name: fact_failure
+    columns:
+      - name: cert
+        data_tests: [unique, not_null]

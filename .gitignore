@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+warehouse/target/
+warehouse/logs/
+warehouse/dbt_packages/
+logs/
+.pytest_cache/
+*.pbix.bak
+.DS_Store

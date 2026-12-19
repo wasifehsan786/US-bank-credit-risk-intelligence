@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: stg_fdic__financials
+    description: Call Report data, one row per bank and quarter-end, readable column names. Thousands of dollars.
+    data_tests:
+      - unique_combination:
+          columns: [cert, quarter_end]
+    columns:
+      - name: cert
+        data_tests: [not_null]
+      - name: quarter_end
+        data_tests: [not_null]
+      - name: total_assets
+        data_tests: [not_null]
+      - name: noncurrent_loans
+        description: Equals 90+ days past due plus nonaccrual loans (checked by a singular test).
+  - name: stg_fdic__failures
+    columns:
+      - name: cert
+        data_tests: [unique, not_null]
+      - name: fail_date
+        data_tests: [not_null]
+  - name: stg_fdic__institutions
+    columns:
+      - name: cert
+        data_tests: [unique, not_null]

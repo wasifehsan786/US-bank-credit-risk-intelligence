@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: fdic
+    schema: raw
+    description: FDIC BankFind snapshots loaded by ingest/load.py. Dollar amounts are in thousands.
+    tables:
+      - name: financials
+        description: One row per insured bank per quarter-end (Call Report data). Income fields are year to date.
+      - name: failures
+        description: One row per failed bank (FDIC failures list).
+      - name: institutions
+        description: One row per institution certificate (current master record).
