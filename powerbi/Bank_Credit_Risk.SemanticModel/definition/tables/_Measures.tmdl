@@ -473,13 +473,13 @@ table _Measures
 		displayFolder: 5 Watchlist
 		lineageTag: 8671f6d7-47bb-5d73-aa41-556959be08d0
 
-	/// Failed banks (since 2015) flagged at least two quarters before failing.
+	/// Failed banks (since 2015) flagged 2 to 8 quarters before failing.
 	measure 'BT Detection' = VAR mr = [Min Rules] RETURN CALCULATE ( MAX ( Backtest[detection_pct] ), Backtest[min_rule_hits] = mr ) / 100
 		formatString: 0.0%
 		displayFolder: 5 Watchlist
 		lineageTag: 071a2bda-93dd-5127-b367-88436032abb5
 
-	/// Share of bank-quarters of banks that did not fail within two years that were flagged.
+	/// Share of bank-quarters not followed by a failure within 4 quarters that were flagged.
 	measure 'BT False Alarm' = VAR mr = [Min Rules] RETURN CALCULATE ( MAX ( Backtest[false_alarm_pct] ), Backtest[min_rule_hits] = mr ) / 100
 		formatString: 0.0%
 		displayFolder: 5 Watchlist
@@ -769,11 +769,11 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: be33b0a1-063b-552c-bb36-3830fae9b1af
 
-	measure 'K Detect Detail' = [BT Caught] & " of " & [BT Failed] & " failed banks, 2+ quarters ahead"
+	measure 'K Detect Detail' = [BT Caught] & " of " & [BT Failed] & " failed banks, 2–8 quarters ahead"
 		displayFolder: 9 Text
 		lineageTag: a4b82d6a-f3b8-53d3-9882-19a7a15eb7f7
 
-	measure 'K False Detail' = "of bank-quarters at banks that did not fail"
+	measure 'K False Detail' = "of bank-quarters with no failure in the next year"
 		displayFolder: 9 Text
 		lineageTag: b12a8b42-8bb2-5bce-9ded-7cc3b6da5b3e
 
@@ -902,7 +902,7 @@ table _Measures
 		lineageTag: 427c850b-5b14-57c2-9aa6-3368d40fb883
 
 	/// Findings written from the data.
-	measure 'Insight Overview' = SWITCH ( SELECTEDVALUE ( Insights[Key] ), 1, "In " & [Sel Q Label] & ", " & FORMAT ( [Q Flagged], "#,0" ) & " of " & FORMAT ( [Q Banks], "#,0" ) & " banks broke " & [Min Rules] & " or more watchlist rules; they hold " & ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) ) & " of assets.", 2, "Noncurrent loans are " & FORMAT ( [Q Noncurrent], "0.00%" ) & " of loans (" & FORMAT ( [QY Noncurrent], "0.00%" ) & " a year earlier); commercial real estate " & FORMAT ( [Q CRE Noncurrent], "0.00%" ) & ".", 3, "Back-test on " & [BT Failed] & " failures since 2015: at " & [Min Rules] & "+ rules, " & FORMAT ( [BT Detection], "0%" ) & " were flagged two or more quarters ahead, with " & FORMAT ( [BT False Alarm], "0.0%" ) & " of other bank-quarters flagged.", 4, "Silicon Valley Bank and Signature broke 3+ rules in 2021, then only 2 before their 2023 runs; First Republic never broke more than 1. Quarterly credit data does not show a deposit run." )
+	measure 'Insight Overview' = SWITCH ( SELECTEDVALUE ( Insights[Key] ), 1, "In " & [Sel Q Label] & ", " & FORMAT ( [Q Flagged], "#,0" ) & " of " & FORMAT ( [Q Banks], "#,0" ) & " banks broke " & [Min Rules] & " or more watchlist rules; they hold " & ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) ) & " of assets.", 2, "Noncurrent loans are " & FORMAT ( [Q Noncurrent], "0.00%" ) & " of loans (" & FORMAT ( [QY Noncurrent], "0.00%" ) & " a year earlier); commercial real estate " & FORMAT ( [Q CRE Noncurrent], "0.00%" ) & ".", 3, "Back-test on " & [BT Failed] & " failures since 2015: at " & [Min Rules] & "+ rules, " & FORMAT ( [BT Detection], "0%" ) & " were flagged 2–8 quarters ahead, with " & FORMAT ( [BT False Alarm], "0.0%" ) & " of other bank-quarters flagged.", 4, "Silicon Valley Bank and Signature broke 3+ rules in 2021, then only 2 before their 2023 runs; First Republic never broke more than 1. Quarterly credit data does not show a deposit run." )
 		displayFolder: 9 Text
 		lineageTag: 5f24dff9-be24-5385-9812-a417415a751a
 

@@ -1,6 +1,6 @@
 -- How well the rule count separates banks that later failed from those that did not, for thresholds 1 to 6.
---   detection: share of failed banks (with Call Report data) flagged on a filing made at least 2 quarters
---              before the failure quarter (early enough to act on)
+--   detection: share of failed banks (with Call Report data) flagged on a filing made 2 to 8 quarters
+--              before the failure quarter (early enough to act on, recent enough to be about this failure)
 --   precision: of flagged bank-quarters whose next 4 quarters are known, the share that failed within 4 quarters
 --   false alarm rate: share of bank-quarters that did not fail within 4 quarters but were flagged
 with w as (
@@ -29,9 +29,9 @@ thresholds as (select generate_series(1, 6) as k)
 select
     t.k                                                                         as min_rule_hits,
     (select count(*) from fail)                                                 as failed_banks,
-    count(distinct l.cert) filter (where l.bank_failed and l.rule_hits >= t.k and l.quarters_to_failure >= 2)
+    count(distinct l.cert) filter (where l.bank_failed and l.rule_hits >= t.k and l.quarters_to_failure between 2 and 8)
                                                                                 as failed_banks_flagged_early,
-    round(100.0 * count(distinct l.cert) filter (where l.bank_failed and l.rule_hits >= t.k and l.quarters_to_failure >= 2)
+    round(100.0 * count(distinct l.cert) filter (where l.bank_failed and l.rule_hits >= t.k and l.quarters_to_failure between 2 and 8)
           / (select count(*) from fail), 1)                                     as detection_pct,
     count(*) filter (where l.outcome_known and l.rule_hits >= t.k)              as flagged_bank_quarters,
     count(*) filter (where l.outcome_known and l.rule_hits >= t.k and l.failed_within_4q)
