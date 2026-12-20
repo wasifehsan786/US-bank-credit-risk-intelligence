@@ -1,0 +1,113 @@
+table Watchlist
+	lineageTag: d8e31b4b-d897-5f9e-8cd5-832bc7ac30cc
+
+	column cert
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9e33b37d-e79b-5b89-b845-dac95f2f3a5c
+		summarizeBy: none
+		sourceColumn: cert
+
+	column quarter_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: ffe7f53d-8aa9-5cb5-b2b3-fa6d93eafb91
+		summarizeBy: none
+		sourceColumn: quarter_end
+
+	column peer_group_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 7bb7b7d5-2ca6-5d37-8533-763980485d88
+		summarizeBy: none
+		sourceColumn: peer_group_id
+
+	column r_noncurrent
+		dataType: double
+		formatString: 0
+		lineageTag: d926e42d-fbed-5c90-a236-5c7f25cb47f4
+		summarizeBy: sum
+		sourceColumn: r_noncurrent
+
+	column r_texas
+		dataType: double
+		formatString: 0
+		lineageTag: 0cac20a3-643c-5d33-a98f-c5a97a9158f5
+		summarizeBy: sum
+		sourceColumn: r_texas
+
+	column r_losses
+		dataType: double
+		formatString: 0
+		lineageTag: 3b768208-e5cb-5aab-b695-7b5d21681eef
+		summarizeBy: sum
+		sourceColumn: r_losses
+
+	column r_capital
+		dataType: double
+		formatString: 0
+		lineageTag: 260fbc53-d95d-5c64-b266-50dd352ed5f6
+		summarizeBy: sum
+		sourceColumn: r_capital
+
+	column r_cre
+		dataType: double
+		formatString: 0
+		lineageTag: c4b5511e-5f82-5aa5-8f70-6cae9c7f6f59
+		summarizeBy: sum
+		sourceColumn: r_cre
+
+	column r_uninsured
+		dataType: double
+		formatString: 0
+		lineageTag: af8ab934-7b9a-5924-9309-8106b96dce23
+		summarizeBy: sum
+		sourceColumn: r_uninsured
+
+	column r_coverage
+		dataType: double
+		formatString: 0
+		lineageTag: 3025160d-e353-5b50-863f-f137efb03465
+		summarizeBy: sum
+		sourceColumn: r_coverage
+
+	column r_chargeoffs
+		dataType: double
+		formatString: 0
+		lineageTag: e1c7e7c1-a3be-5e9f-bb7f-9d30ac073956
+		summarizeBy: sum
+		sourceColumn: r_chargeoffs
+
+	column r_margin
+		dataType: double
+		formatString: 0
+		lineageTag: c70fad74-eb3c-59d3-870a-91fc576dc194
+		summarizeBy: sum
+		sourceColumn: r_margin
+
+	column r_efficiency
+		dataType: double
+		formatString: 0
+		lineageTag: e6676b94-ad1c-59ae-a4ee-3258337aa22b
+		summarizeBy: sum
+		sourceColumn: r_efficiency
+
+	column rule_hits
+		dataType: int64
+		formatString: 0
+		lineageTag: 5ffaffb1-2a25-5b8f-a6b5-78a617a55503
+		summarizeBy: sum
+		sourceColumn: rule_hits
+
+	partition Watchlist = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_watchlist.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"cert", "quarter_end", "peer_group_id", "r_noncurrent", "r_texas", "r_losses", "r_capital", "r_cre", "r_uninsured", "r_coverage", "r_chargeoffs", "r_margin", "r_efficiency", "rule_hits"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"quarter_end", type date}, {"peer_group_id", Int64.Type}, {"r_noncurrent", type number}, {"r_texas", type number}, {"r_losses", type number}, {"r_capital", type number}, {"r_cre", type number}, {"r_uninsured", type number}, {"r_coverage", type number}, {"r_chargeoffs", type number}, {"r_margin", type number}, {"r_efficiency", type number}, {"rule_hits", Int64.Type}})
+				in
+				    Typed

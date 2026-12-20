@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "credit",
+  "displayName": "Credit quality",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "2cc9e19bd9df5c6688f1",
+      "target": "bb7420e0712751dd960f",
+      "type": "NoFilter"
+    },
+    {
+      "source": "2cc9e19bd9df5c6688f1",
+      "target": "f81593e06aed50a4ac2b",
+      "type": "NoFilter"
+    }
+  ]
+}

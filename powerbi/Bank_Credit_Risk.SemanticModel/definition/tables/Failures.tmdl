@@ -1,0 +1,73 @@
+table Failures
+	lineageTag: 8eed13d3-69e0-5882-b0a0-dab7fca66b8c
+
+	column cert
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: d2030e6e-e5ad-5c47-bd4e-bd9dd1cef572
+		summarizeBy: none
+		sourceColumn: cert
+
+	column bank_name
+		dataType: string
+		lineageTag: 6c5e455d-032e-5ebc-bc05-e8b89173a5e5
+		summarizeBy: none
+		sourceColumn: bank_name
+
+	column fail_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 76198d06-d658-5e1f-82d5-e808e797d007
+		summarizeBy: none
+		sourceColumn: fail_date
+
+	column fail_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 5fa9e0e7-fa19-5dd4-a460-b0060b574cd0
+		summarizeBy: none
+		sourceColumn: fail_year
+
+	column state
+		dataType: string
+		lineageTag: d5e59774-91f2-59d1-8c59-3397df8175e8
+		summarizeBy: none
+		sourceColumn: state
+
+	column assets_at_failure
+		dataType: int64
+		formatString: #,0
+		lineageTag: d7806954-03e2-551c-86f7-7f628a7f9086
+		summarizeBy: sum
+		sourceColumn: assets_at_failure
+
+	column estimated_loss_to_dif
+		dataType: double
+		formatString: #,0
+		lineageTag: 5b117456-b066-59a4-8758-04917efd3d7f
+		summarizeBy: sum
+		sourceColumn: estimated_loss_to_dif
+
+	column loss_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 14171823-18a7-596e-9bf9-8e03fc85d889
+		summarizeBy: none
+		sourceColumn: loss_rate
+
+	column has_call_report_data
+		dataType: boolean
+		lineageTag: 67feba83-3f4a-5a08-add9-7d7a633589a4
+		summarizeBy: none
+		sourceColumn: has_call_report_data
+
+	partition Failures = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_failure.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"cert", "bank_name", "fail_date", "fail_year", "state", "assets_at_failure", "estimated_loss_to_dif", "loss_rate", "has_call_report_data"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"bank_name", type text}, {"fail_date", type date}, {"fail_year", Int64.Type}, {"state", type text}, {"assets_at_failure", Int64.Type}, {"estimated_loss_to_dif", type number}, {"loss_rate", type number}, {"has_call_report_data", type logical}})
+				in
+				    Typed

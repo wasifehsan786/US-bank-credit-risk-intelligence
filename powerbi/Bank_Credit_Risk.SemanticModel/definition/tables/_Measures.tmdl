@@ -1,0 +1,922 @@
+table _Measures
+	lineageTag: a516ed39-4433-5750-b754-7928b2be75e0
+
+	/// Quarter picked, or the latest quarter when none is picked.
+	measure 'Sel Q' = IF ( HASONEVALUE ( Quarters[quarter_end] ), VALUES ( Quarters[quarter_end] ), CALCULATE ( MAX ( Quarters[quarter_end] ), ALL ( Quarters ) ) )
+		formatString: dd mmm yyyy
+		displayFolder: 0 Selection
+		lineageTag: 512b2aeb-f463-5d26-bcfa-92aa6e9ee8b0
+
+	measure 'Sel Q Label' = FORMAT ( [Sel Q], "yyyy" ) & " Q" & ROUNDUP ( MONTH ( [Sel Q] ) / 3, 0 )
+		displayFolder: 0 Selection
+		lineageTag: 7940d8dd-12db-5e64-8ddb-5582c68adbe8
+
+	/// Rules a bank must break to be on the watchlist (3 when none is picked).
+	measure 'Min Rules' = SELECTEDVALUE ( Threshold[Rules], 3 )
+		formatString: 0
+		displayFolder: 0 Selection
+		lineageTag: eb87fe1e-c1af-56d3-8a65-7a3f28562b0d
+
+	/// Size group picked, or 0 (all banks).
+	measure 'PG Sel' = IF ( HASONEVALUE ( PeerGroups[peer_group_id] ), VALUES ( PeerGroups[peer_group_id] ), 0 )
+		formatString: 0
+		displayFolder: 0 Selection
+		lineageTag: 2123fc15-b167-5c8f-9d7b-b50c00fb93b5
+
+	/// FDIC certificate of the bank picked; JPMorgan Chase Bank (628) when none is picked.
+	measure 'Sel Cert' = IF ( HASONEVALUE ( Banks[cert] ), VALUES ( Banks[cert] ), 628 )
+		formatString: 0
+		displayFolder: 0 Selection
+		lineageTag: 30be163d-363b-5c76-96d2-7d9edce956c6
+
+	measure 'Sel KPI' = SELECTEDVALUE ( KPIs[Code], "noncurrent_rate" )
+		displayFolder: 0 Selection
+		lineageTag: 2e9b6204-bbac-5131-b8c9-342bf2e237e8
+
+	measure 'Sel KPI Label' = SELECTEDVALUE ( KPIs[Indicator], "Noncurrent loan rate" )
+		displayFolder: 0 Selection
+		lineageTag: 4f5fc00d-e066-5496-b925-77568cf268bc
+
+	/// Banks that filed a Call Report.
+	measure 'Banks Filing' = DISTINCTCOUNT ( Financials[cert] )
+		formatString: #,0
+		displayFolder: 1 System
+		lineageTag: 10c92a91-9f6e-5a33-828c-5e67829ac1f3
+
+	/// Total assets in dollars.
+	measure Assets = SUM ( Financials[total_assets] ) * 1000
+		formatString: $#,0
+		displayFolder: 1 System
+		lineageTag: bb7cc0f3-1044-5a89-a4bf-6a16becaf357
+
+	measure 'Assets $bn' = SUM ( Financials[total_assets] ) / 1E6
+		formatString: $#,0.0
+		displayFolder: 1 System
+		lineageTag: 4bdd7c91-f942-5d0d-8c6d-fc91d69bafc5
+
+	measure Loans = SUM ( Financials[gross_loans] ) * 1000
+		formatString: $#,0
+		displayFolder: 1 System
+		lineageTag: 054344f9-e853-573d-a3a3-ee0486debc61
+
+	/// Loans 90+ days past due or on nonaccrual, as a share of loans.
+	measure 'Noncurrent Rate' = DIVIDE ( SUM ( Financials[noncurrent_loans] ), SUM ( Financials[gross_loans] ) )
+		formatString: 0.00%
+		displayFolder: 1 System
+		lineageTag: 7d05a1e7-a4c6-5df3-9c11-b37ac45d5506
+
+	/// Net charge-offs in the quarter, annualised, over average loans.
+	measure 'NCO Rate' = DIVIDE ( CALCULATE ( SUM ( Financials[net_chargeoffs_q] ), NOT ISBLANK ( Financials[avg_loans_q] ) ) * 4, SUM ( Financials[avg_loans_q] ) )
+		formatString: 0.00%
+		displayFolder: 1 System
+		lineageTag: 26ea1bc9-0fa4-50c5-9dca-9c665b1c08a8
+
+	/// Net income in the quarter, annualised, over average assets.
+	measure ROA = DIVIDE ( CALCULATE ( SUM ( Financials[net_income_q] ), NOT ISBLANK ( Financials[avg_assets_q] ) ) * 4, SUM ( Financials[avg_assets_q] ) )
+		formatString: 0.00%
+		displayFolder: 1 System
+		lineageTag: b6bb7cbf-c5c8-5281-ad26-a6cf1395cac0
+
+	/// Net interest income in the quarter, annualised, over average earning assets.
+	measure NIM = DIVIDE ( CALCULATE ( SUM ( Financials[net_interest_income_q] ), NOT ISBLANK ( Financials[avg_earning_assets_q] ) ) * 4, SUM ( Financials[avg_earning_assets_q] ) )
+		formatString: 0.00%
+		displayFolder: 1 System
+		lineageTag: cb0c8960-1e96-59dd-9f48-3087fe5b6c18
+
+	/// Loans 30–89 days past due, as a share of loans.
+	measure 'Early Delinquency' = DIVIDE ( SUM ( Financials[past_due_30_89] ), SUM ( Financials[gross_loans] ) )
+		formatString: 0.00%
+		displayFolder: 1 System
+		lineageTag: 70b30649-205d-5af4-b30c-aa7340bc96a7
+
+	/// Tier 1 capital over total assets (sum of banks).
+	measure 'Capital Ratio' = DIVIDE ( SUM ( Financials[tier1_capital] ), SUM ( Financials[total_assets] ) )
+		formatString: 0.00%
+		displayFolder: 1 System
+		lineageTag: 5822a6b0-03a0-5d7b-b73e-101837404d13
+
+	/// Allowance for credit losses over noncurrent loans.
+	measure Coverage = DIVIDE ( SUM ( Financials[allowance] ), SUM ( Financials[noncurrent_loans] ) )
+		formatString: 0%
+		displayFolder: 1 System
+		lineageTag: b77c526d-b5b1-52e3-818f-1b27d3a37397
+
+	/// Uninsured deposits over total deposits (implausible filings excluded).
+	measure 'Uninsured Share' = DIVIDE ( CALCULATE ( SUM ( Financials[uninsured_deposits] ), NOT ISBLANK ( Financials[uninsured_share] ) ), CALCULATE ( SUM ( Financials[total_deposits] ), NOT ISBLANK ( Financials[uninsured_share] ) ) )
+		formatString: 0%
+		displayFolder: 1 System
+		lineageTag: 629a4624-67e4-5406-8e95-d64d229786ea
+
+	/// Banks breaking at least the chosen number of watchlist rules.
+	measure 'Flagged Banks' = VAR mr = [Min Rules] RETURN CALCULATE ( DISTINCTCOUNT ( Watchlist[cert] ), Watchlist[rule_hits] >= mr )
+		formatString: #,0
+		displayFolder: 1 System
+		lineageTag: 081a6128-26a4-5861-879f-629505b62384
+
+	measure 'Flagged Assets' = VAR mr = [Min Rules] RETURN CALCULATE ( SUM ( Financials[total_assets] ) * 1000, TREATAS ( CALCULATETABLE ( VALUES ( Watchlist[cert] ), Watchlist[rule_hits] >= mr ), Financials[cert] ) )
+		formatString: $#,0
+		displayFolder: 1 System
+		lineageTag: 29949eef-91a6-54cd-a14b-17880ebc59ef
+
+	measure 'Flagged Share' = DIVIDE ( [Flagged Banks], DISTINCTCOUNT ( Watchlist[cert] ) )
+		formatString: 0.0%
+		displayFolder: 1 System
+		lineageTag: c5aacf0d-7bb7-5037-84fa-465bf3979de0
+
+	/// Median bank: noncurrent loan rate.
+	measure 'Median noncurrent_rate' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "noncurrent_rate", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 1140b1f9-c712-5ce4-af19-6d086c2656f5
+
+	/// Median bank: net charge-off rate.
+	measure 'Median nco_rate' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "nco_rate", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 920a2abe-2629-5e2a-9425-6a303c6b1e73
+
+	/// Median bank: texas ratio.
+	measure 'Median texas_ratio' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "texas_ratio", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: b08e52de-311f-597d-bb39-0ebcb7a9fa57
+
+	/// Median bank: allowance coverage.
+	measure 'Median allowance_coverage' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "allowance_coverage", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 0881504e-087c-5b8f-afbe-b3a1cb722c53
+
+	/// Median bank: cre concentration.
+	measure 'Median cre_concentration' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "cre_concentration", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 5db4bbc3-fccb-57f3-b9be-edfc14e90133
+
+	/// Median bank: return on assets.
+	measure 'Median roa' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "roa", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 77c70965-c257-5292-9a51-bb7e7f96f81d
+
+	/// Median bank: net interest margin.
+	measure 'Median nim' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "nim", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: e9bb790b-b2a9-5b87-9dc0-edcffca85f49
+
+	/// Median bank: efficiency ratio.
+	measure 'Median efficiency_ratio' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "efficiency_ratio", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 7257f2b3-ff3d-5aa7-84db-f65ab709aa03
+
+	/// Median bank: tier 1 leverage.
+	measure 'Median tier1_leverage' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "tier1_leverage", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 23980c64-bfd4-5848-8ae3-4696d781947f
+
+	/// Median bank: loan-to-deposit ratio.
+	measure 'Median loan_to_deposit' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "loan_to_deposit", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 8d10a944-7074-5ecc-86e5-06de24657ad3
+
+	/// Median bank: uninsured deposits.
+	measure 'Median uninsured_share' = ( VAR __pg = [PG Sel] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "uninsured_share", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 0160e234-40d3-5b7a-adf6-b853d5e3253b
+
+	/// Median of the measure picked, by size group (for the size-group charts).
+	measure 'Size Median' = VAR k = [Sel KPI] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = k )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 742b3e73-1658-5d11-aa3b-7e7a163755e7
+
+	measure 'Size Median roa' = CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "roa", Percentiles[peer_group_id] > 0 )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: e6f9ff91-7bec-5e22-8010-d7c9c16cfb23
+
+	measure 'Size Median nim' = CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "nim", Percentiles[peer_group_id] > 0 )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 695a1672-b3be-532b-9d7e-3ca26ce40b23
+
+	measure 'Size Median efficiency_ratio' = CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "efficiency_ratio", Percentiles[peer_group_id] > 0 )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: b31d8c68-34d3-57ed-bfc0-628c3d6e0010
+
+	measure 'Size Median tier1_leverage' = CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "tier1_leverage", Percentiles[peer_group_id] > 0 )
+		formatString: 0.00%
+		displayFolder: 2 Medians
+		lineageTag: 1d0f4a2c-f5b2-5837-b097-586eb3cbefdb
+
+	measure 'Q Banks' = CALCULATE ( [Banks Filing], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: #,0
+		displayFolder: 3 Quarter
+		lineageTag: c06754c8-2ec6-5b39-b0ce-329a04e007fe
+
+	measure 'Q Assets' = CALCULATE ( [Assets], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: $#,0
+		displayFolder: 3 Quarter
+		lineageTag: dce4bfe3-a540-5a64-8f73-39b2216e1424
+
+	measure 'Q Noncurrent' = CALCULATE ( [Noncurrent Rate], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 7d7a25a1-2d18-5fb1-b497-49c71badd422
+
+	measure 'Q NCO' = CALCULATE ( [NCO Rate], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 3ea20e55-0e4d-58f3-9259-5bccccdd8e84
+
+	measure 'Q ROA' = CALCULATE ( [ROA], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: fcc610da-3345-520b-8bdd-bca463b2f306
+
+	measure 'Q NIM' = CALCULATE ( [NIM], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: e9068954-e95d-5710-8d42-fc3099b13c6a
+
+	measure 'Q Early' = CALCULATE ( [Early Delinquency], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 1ab6304d-6092-5a3e-927b-ae73e4deffb8
+
+	measure 'Q Capital' = CALCULATE ( [Capital Ratio], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 1a88a308-04f5-56cd-8e8f-f5ce7c13a68b
+
+	measure 'Q Coverage' = CALCULATE ( [Coverage], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0%
+		displayFolder: 3 Quarter
+		lineageTag: b6a2c8ad-5729-5376-a451-3e8f0ef9e199
+
+	measure 'Q Uninsured' = CALCULATE ( [Uninsured Share], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0%
+		displayFolder: 3 Quarter
+		lineageTag: eaa9983f-1222-5116-83f2-c9c8d429677c
+
+	measure 'Q Flagged' = CALCULATE ( [Flagged Banks], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: #,0
+		displayFolder: 3 Quarter
+		lineageTag: a1b54c28-c2b1-508c-988b-58c1e229ce93
+
+	measure 'Q Flagged Assets' = CALCULATE ( [Flagged Assets], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: $#,0
+		displayFolder: 3 Quarter
+		lineageTag: b138e6ea-19c7-56cb-8fe2-8b4c47a32281
+
+	measure 'Q Flagged Share' = CALCULATE ( [Flagged Share], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.0%
+		displayFolder: 3 Quarter
+		lineageTag: af0f0339-afa2-56ed-abd5-4e99a8266134
+
+	measure 'Q Median texas_ratio' = CALCULATE ( [Median texas_ratio], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 6df95992-5ff0-5118-9143-217b37575634
+
+	measure 'Q Median efficiency_ratio' = CALCULATE ( [Median efficiency_ratio], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: bb162e00-2c8c-5768-8058-0a0c0b165758
+
+	measure 'Q Median tier1_leverage' = CALCULATE ( [Median tier1_leverage], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 20145aab-4697-528a-a184-fccca0cb50ef
+
+	measure 'Q Median loan_to_deposit' = CALCULATE ( [Median loan_to_deposit], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 4881872d-7947-518a-8060-338cd1d2006b
+
+	measure 'Q Median nim' = CALCULATE ( [Median nim], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: f1ae570e-ae5a-548f-8116-799c67666cb0
+
+	measure 'QY Noncurrent' = CALCULATE ( [Noncurrent Rate], REMOVEFILTERS ( Quarters ), TREATAS ( { EOMONTH ( [Sel Q], -12 ) }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 62204b6b-b44e-5995-a68d-db908b3a55f4
+
+	measure 'QY NCO' = CALCULATE ( [NCO Rate], REMOVEFILTERS ( Quarters ), TREATAS ( { EOMONTH ( [Sel Q], -12 ) }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: d9416122-d404-54e5-b4e8-2647570bd318
+
+	measure 'QY ROA' = CALCULATE ( [ROA], REMOVEFILTERS ( Quarters ), TREATAS ( { EOMONTH ( [Sel Q], -12 ) }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: b00cad73-2831-5617-8443-ea590c7abec6
+
+	measure 'QY Early' = CALCULATE ( [Early Delinquency], REMOVEFILTERS ( Quarters ), TREATAS ( { EOMONTH ( [Sel Q], -12 ) }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: d09b8299-1902-58c5-9d2d-b699516730b1
+
+	measure 'QY Capital' = CALCULATE ( [Capital Ratio], REMOVEFILTERS ( Quarters ), TREATAS ( { EOMONTH ( [Sel Q], -12 ) }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 2925a8ef-e7ce-5c54-878d-9997f9a62e7b
+
+	measure 'QY NIM' = CALCULATE ( [NIM], REMOVEFILTERS ( Quarters ), TREATAS ( { EOMONTH ( [Sel Q], -12 ) }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 3 Quarter
+		lineageTag: 0bee3b14-d97e-5f21-8486-2f9a0ec3ada7
+
+	measure 'First Q Banks' = CALCULATE ( [Banks Filing], REMOVEFILTERS ( Quarters ), Quarters[quarter_end] = DATE ( 2015, 3, 31 ) )
+		formatString: #,0
+		displayFolder: 3 Quarter
+		lineageTag: 99812aae-360d-5fc6-8baa-d85574abf6d4
+
+	/// Noncurrent loans as a share of the category's loans.
+	measure 'Cat Noncurrent' = DIVIDE ( SUM ( LoanBook[noncurrent] ), SUM ( LoanBook[balance] ) )
+		formatString: 0.00%
+		displayFolder: 4 Loan book
+		lineageTag: e16dd2cd-6879-5e42-b6ee-3b1a219e874c
+
+	/// Net charge-offs, annualised, over the category's average loans.
+	measure 'Cat NCO' = DIVIDE ( CALCULATE ( SUM ( LoanBook[net_chargeoffs_q] ), NOT ISBLANK ( LoanBook[avg_balance_q] ) ) * 4, SUM ( LoanBook[avg_balance_q] ) )
+		formatString: 0.00%
+		displayFolder: 4 Loan book
+		lineageTag: 62f6f51b-fc30-553f-a349-1a9ed8cb8ee0
+
+	/// Loans in the category, $ billions.
+	measure 'Cat Balance $bn' = SUM ( LoanBook[balance] ) / 1E6
+		formatString: $#,0
+		displayFolder: 4 Loan book
+		lineageTag: 4414b8ed-0782-57b6-95b9-c19c5b5fe337
+
+	measure 'Cat Share' = DIVIDE ( SUM ( LoanBook[balance] ), CALCULATE ( SUM ( LoanBook[balance] ), REMOVEFILTERS ( Categories ) ) )
+		formatString: 0.0%
+		displayFolder: 4 Loan book
+		lineageTag: 125df260-d17c-5523-aedb-c64081de82e6
+
+	measure 'Q Cat Noncurrent' = CALCULATE ( [Cat Noncurrent], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 4 Loan book
+		lineageTag: 619cc6c9-5f4c-5420-89a8-9bde9f0f23b1
+
+	measure 'Q Cat NCO' = CALCULATE ( [Cat NCO], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 4 Loan book
+		lineageTag: 4641dbe1-cfb3-59d2-8e8e-35219122bb5d
+
+	measure 'Q Cat Share' = CALCULATE ( [Cat Share], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.0%
+		displayFolder: 4 Loan book
+		lineageTag: c0d9cfad-943e-5d8e-af99-6020df96d85a
+
+	measure 'Q CRE Noncurrent' = CALCULATE ( CALCULATE ( [Cat Noncurrent], Categories[category_group] = "Commercial real estate" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 4 Loan book
+		lineageTag: cfcdc355-2fad-5329-b508-821310532e4f
+
+	measure 'QY CRE Noncurrent' = CALCULATE ( CALCULATE ( [Cat Noncurrent], Categories[category_group] = "Commercial real estate" ), REMOVEFILTERS ( Quarters ), TREATAS ( { EOMONTH ( [Sel Q], -12 ) }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 4 Loan book
+		lineageTag: f97a344e-7b77-5d20-a271-aae68fc93ec2
+
+	measure 'Q Office Noncurrent' = CALCULATE ( CALCULATE ( [Cat Noncurrent], Categories[category_code] = "renres" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0.00%
+		displayFolder: 4 Loan book
+		lineageTag: 629e01cb-c4bd-5f89-813d-8cec76712d13
+
+	measure 'W Hits' = CALCULATE ( SUM ( Watchlist[rule_hits] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: 1a1befa9-7afc-53be-8ae5-b074c7207225
+
+	/// Rules broken, for banks on the watchlist.
+	measure 'W Listed Hits' = VAR h = [W Hits] RETURN IF ( h >= [Min Rules], h )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: 15ef21af-f2ae-59fa-81f1-7674eb6effb0
+
+	/// Noncurrent loans > 3%
+	measure 'W noncurrent' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_noncurrent] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 8ea6eb36-8d56-55b1-ac8a-d2c4b47fbdbb
+
+	/// Texas ratio > 50%
+	measure 'W texas' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_texas] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: e7f11333-904d-5ee3-8cb6-c16caf711332
+
+	/// Two loss quarters in a row
+	measure 'W losses' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_losses] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 7e54f407-ffac-57a2-a5b1-11d3e1c83d2b
+
+	/// Tier 1 leverage < 8%
+	measure 'W capital' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_capital] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 88777041-8639-54f0-963e-9b8feb55362e
+
+	/// CRE > 300% of capital
+	measure 'W cre' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_cre] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 3d2900e8-3b71-5837-8bb3-854427ff8eee
+
+	/// Uninsured deposits > 50%
+	measure 'W uninsured' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_uninsured] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 7e568578-9c34-5a9c-b6e4-02374466bd10
+
+	/// Allowance below noncurrent loans
+	measure 'W coverage' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_coverage] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 67b86190-e5b3-589b-b578-86168f2492a0
+
+	/// Charge-offs above size-group p90
+	measure 'W chargeoffs' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_chargeoffs] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 81d28d15-a199-555f-9bd1-369c56205d3b
+
+	/// Margin down > 0.5 pt in a year
+	measure 'W margin' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_margin] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 91044aa3-9651-5978-b89c-e6fbf63551f4
+
+	/// Efficiency ratio > 80%
+	measure 'W efficiency' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_efficiency] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: cf7e66bd-5531-528e-a61b-707e7b65e799
+
+	measure 'W Assets $bn' = IF ( [W Hits] >= [Min Rules], CALCULATE ( SUM ( Financials[total_assets] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) / 1E6 )
+		formatString: $#,0.0
+		displayFolder: 5 Watchlist
+		lineageTag: 30a9b54e-bb49-583c-a577-5699aee2347a
+
+	measure 'W Size Group' = IF ( [W Hits] >= [Min Rules], SWITCH ( CALCULATE ( MAX ( Watchlist[peer_group_id] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ), 1, "< $1B", 2, "$1B–10B", 3, "$10B–100B", 4, "> $100B" ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 9cf5b316-86b3-5503-9725-47c4e2825cc7
+
+	measure 'W State' = IF ( [W Hits] >= [Min Rules], SELECTEDVALUE ( Banks[state] ) )
+		displayFolder: 5 Watchlist
+		lineageTag: 21b95eee-ea71-55a7-912f-dc836f0e3cc7
+
+	/// Watchlisted banks breaking each rule.
+	measure 'Rule Banks' = VAR mr = [Min Rules] VAR code = SELECTEDVALUE ( Rules[Code] ) RETURN CALCULATE ( CALCULATE ( SWITCH ( code, "noncurrent", SUM ( Watchlist[r_noncurrent] ), "texas", SUM ( Watchlist[r_texas] ), "losses", SUM ( Watchlist[r_losses] ), "capital", SUM ( Watchlist[r_capital] ), "cre", SUM ( Watchlist[r_cre] ), "uninsured", SUM ( Watchlist[r_uninsured] ), "coverage", SUM ( Watchlist[r_coverage] ), "chargeoffs", SUM ( Watchlist[r_chargeoffs] ), "margin", SUM ( Watchlist[r_margin] ), "efficiency", SUM ( Watchlist[r_efficiency] ) ), Watchlist[rule_hits] >= mr ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: #,0
+		displayFolder: 5 Watchlist
+		lineageTag: 8671f6d7-47bb-5d73-aa41-556959be08d0
+
+	/// Failed banks (since 2015) flagged at least two quarters before failing.
+	measure 'BT Detection' = VAR mr = [Min Rules] RETURN CALCULATE ( MAX ( Backtest[detection_pct] ), Backtest[min_rule_hits] = mr ) / 100
+		formatString: 0.0%
+		displayFolder: 5 Watchlist
+		lineageTag: 071a2bda-93dd-5127-b367-88436032abb5
+
+	/// Share of bank-quarters of banks that did not fail within two years that were flagged.
+	measure 'BT False Alarm' = VAR mr = [Min Rules] RETURN CALCULATE ( MAX ( Backtest[false_alarm_pct] ), Backtest[min_rule_hits] = mr ) / 100
+		formatString: 0.0%
+		displayFolder: 5 Watchlist
+		lineageTag: ab0f6dbb-7625-5dc1-92a7-592ea27ca0b0
+
+	measure 'BT Caught' = VAR mr = [Min Rules] RETURN CALCULATE ( MAX ( Backtest[failed_banks_flagged_early] ), Backtest[min_rule_hits] = mr )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: 20e5afaa-a459-5f2b-90d4-f91a3745d46e
+
+	measure 'BT Failed' = VAR mr = [Min Rules] RETURN CALCULATE ( MAX ( Backtest[failed_banks] ), Backtest[min_rule_hits] = mr )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: 2150d7a2-51e4-5071-a95c-783ed05d1fcb
+
+	measure 'Sig Fail Date' = MAX ( Signals[fail_date] )
+		formatString: dd mmm yyyy
+		displayFolder: 5 Watchlist
+		lineageTag: 85ed3144-2c5f-5c72-87b7-ed611166a57f
+
+	/// Rules broken at the last filing before failure.
+	measure 'Sig Hits' = MAX ( Signals[rule_hits_at_last_filing] )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: 4a83cde5-2233-5a9a-928f-55b879b0c67e
+
+	/// Quarters before failure that the bank first broke 3+ rules.
+	measure 'Sig Lead' = MAX ( Signals[first_flag_lead_quarters] )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: fd9c88bc-d794-5594-a572-66d576ea45d1
+
+	measure 'Sig Assets $bn' = SUM ( Signals[assets_at_failure] ) / 1E6
+		formatString: $#,0.00
+		displayFolder: 5 Watchlist
+		lineageTag: b9e3dce9-0cb2-5ac8-9a80-47bdcb5c5942
+
+	measure 'Sig Colour' = IF ( [Sig Hits] >= [Min Rules], "#1F1A17", "#A8432F" )
+		displayFolder: 5 Watchlist
+		lineageTag: d5e90d1c-a474-565f-852f-248f89257237
+
+	measure 'Missed Banks' = VAR mr = [Min Rules] RETURN COUNTROWS ( FILTER ( Signals, Signals[rule_hits_at_last_filing] < mr ) )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: a96c1972-c278-5c36-a142-ee88904b97f9
+
+	measure 'Flagged Trend' = VAR mr = [Min Rules] RETURN CALCULATE ( DISTINCTCOUNT ( Watchlist[cert] ), Watchlist[rule_hits] >= mr )
+		formatString: #,0
+		displayFolder: 5 Watchlist
+		lineageTag: ef8a4ed0-c570-5cf9-94c1-09b525e6edc5
+
+	/// Bank's latest filing.
+	measure 'Bank Last Q' = CALCULATE ( CALCULATE ( MAX ( Financials[quarter_end] ), REMOVEFILTERS ( Quarters ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: dd mmm yyyy
+		displayFolder: 6 Bank
+		lineageTag: 161a3377-338b-56cd-b1b1-7d93a7101904
+
+	measure 'Bank Name' = CALCULATE ( SELECTEDVALUE ( Banks[Bank] ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		displayFolder: 6 Bank
+		lineageTag: 4272be9a-78b7-5208-8fff-36890bba739a
+
+	/// The bank's value of the measure picked.
+	measure 'Bank KPI' = CALCULATE ( SWITCH ( [Sel KPI], "noncurrent_rate", AVERAGE ( Financials[noncurrent_rate] ), "nco_rate", AVERAGE ( Financials[nco_rate] ), "texas_ratio", AVERAGE ( Financials[texas_ratio] ), "allowance_coverage", AVERAGE ( Financials[allowance_coverage] ), "cre_concentration", AVERAGE ( Financials[cre_concentration] ), "roa", AVERAGE ( Financials[roa] ), "nim", AVERAGE ( Financials[nim] ), "efficiency_ratio", AVERAGE ( Financials[efficiency_ratio] ), "tier1_leverage", AVERAGE ( Financials[tier1_leverage] ), "loan_to_deposit", AVERAGE ( Financials[loan_to_deposit] ), "uninsured_share", AVERAGE ( Financials[uninsured_share] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 86a3bfa5-4415-5474-bcb1-e58e0dfaeb8f
+
+	/// Bank's size group in the quarter.
+	measure 'Bank PG' = CALCULATE ( MAX ( Financials[peer_group_id] ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0
+		displayFolder: 6 Bank
+		lineageTag: d02cd853-3399-59af-9747-1bbe8d831f86
+
+	measure 'Bank PG Latest' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( MAX ( Financials[peer_group_id] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0
+		displayFolder: 6 Bank
+		lineageTag: 301d6907-c287-5c6a-9f4d-a54674b18d5c
+
+	/// 10th percentile of banks in the same size group.
+	measure 'Fan P10' = VAR pg = COALESCE ( [Bank PG], [Bank PG Latest] ) VAR k = [Sel KPI] RETURN CALCULATE ( AVERAGE ( Percentiles[p10] ), Percentiles[kpi] = k, PeerBands[Id] = pg )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 89087de0-3d16-5833-8f37-c0bba0399688
+
+	/// 25th percentile of banks in the same size group.
+	measure 'Fan P25' = VAR pg = COALESCE ( [Bank PG], [Bank PG Latest] ) VAR k = [Sel KPI] RETURN CALCULATE ( AVERAGE ( Percentiles[p25] ), Percentiles[kpi] = k, PeerBands[Id] = pg )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 4f8101ba-b0c7-5453-b3ae-bf3585ad069c
+
+	/// 50th percentile of banks in the same size group.
+	measure 'Fan P50' = VAR pg = COALESCE ( [Bank PG], [Bank PG Latest] ) VAR k = [Sel KPI] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = k, PeerBands[Id] = pg )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: e31a9e99-4c89-53bd-831a-996fa23b6c7e
+
+	/// 75th percentile of banks in the same size group.
+	measure 'Fan P75' = VAR pg = COALESCE ( [Bank PG], [Bank PG Latest] ) VAR k = [Sel KPI] RETURN CALCULATE ( AVERAGE ( Percentiles[p75] ), Percentiles[kpi] = k, PeerBands[Id] = pg )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: b9da89cf-1e5a-5184-9201-87bde2aee88e
+
+	/// 90th percentile of banks in the same size group.
+	measure 'Fan P90' = VAR pg = COALESCE ( [Bank PG], [Bank PG Latest] ) VAR k = [Sel KPI] RETURN CALCULATE ( AVERAGE ( Percentiles[p90] ), Percentiles[kpi] = k, PeerBands[Id] = pg )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: a8f115de-ac3b-5a01-9d66-96ac83727da6
+
+	measure 'Bank KPI Latest' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( SWITCH ( SELECTEDVALUE ( KPIs[Code] ), "noncurrent_rate", AVERAGE ( Financials[noncurrent_rate] ), "nco_rate", AVERAGE ( Financials[nco_rate] ), "texas_ratio", AVERAGE ( Financials[texas_ratio] ), "allowance_coverage", AVERAGE ( Financials[allowance_coverage] ), "cre_concentration", AVERAGE ( Financials[cre_concentration] ), "roa", AVERAGE ( Financials[roa] ), "nim", AVERAGE ( Financials[nim] ), "efficiency_ratio", AVERAGE ( Financials[efficiency_ratio] ), "tier1_leverage", AVERAGE ( Financials[tier1_leverage] ), "loan_to_deposit", AVERAGE ( Financials[loan_to_deposit] ), "uninsured_share", AVERAGE ( Financials[uninsured_share] ) ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: e82904c5-15dd-5700-9556-3808dcdac43b
+
+	measure 'Peer Median Latest' = VAR code = SELECTEDVALUE ( KPIs[Code] ) VAR lq = [Bank Last Q] VAR pg = [Bank PG Latest] RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), REMOVEFILTERS ( Quarters ), Percentiles[quarter_end] = lq, Percentiles[kpi] = code, PeerBands[Id] = pg )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 7581ae43-1758-56fc-a041-0ce054766e66
+
+	/// Share of banks in the same size group with a lower value in the bank's latest quarter.
+	measure 'Bank Percentile' = VAR code = SELECTEDVALUE ( KPIs[Code] ) VAR lq = [Bank Last Q] VAR pg = [Bank PG Latest] VAR v = [Bank KPI Latest] VAR t = CALCULATETABLE ( SELECTCOLUMNS ( Financials, "v", SWITCH ( code, "noncurrent_rate", Financials[noncurrent_rate], "nco_rate", Financials[nco_rate], "texas_ratio", Financials[texas_ratio], "allowance_coverage", Financials[allowance_coverage], "cre_concentration", Financials[cre_concentration], "roa", Financials[roa], "nim", Financials[nim], "efficiency_ratio", Financials[efficiency_ratio], "tier1_leverage", Financials[tier1_leverage], "loan_to_deposit", Financials[loan_to_deposit], "uninsured_share", Financials[uninsured_share] ) ), REMOVEFILTERS ( Banks ), REMOVEFILTERS ( Quarters ), REMOVEFILTERS ( PeerGroups ), Financials[quarter_end] = lq, Financials[peer_group_id] = pg ) VAR n = COUNTROWS ( FILTER ( t, NOT ISBLANK ( [v] ) ) ) RETURN IF ( NOT ISBLANK ( v ), DIVIDE ( COUNTROWS ( FILTER ( t, NOT ISBLANK ( [v] ) && [v] < v ) ), n ) )
+		formatString: 0%
+		displayFolder: 6 Bank
+		lineageTag: 9c4b670a-8f16-5536-9557-236536e02d55
+
+	measure 'Percentile Colour' = VAR p = [Bank Percentile] VAR up = SELECTEDVALUE ( KPIs[Higher is riskier] ) VAR risk = IF ( up = 1, p, 1 - p ) RETURN IF ( risk >= 0.9, "#A8432F", IF ( risk >= 0.75, "#C8963E", "#1F1A17" ) )
+		displayFolder: 6 Bank
+		lineageTag: 45f4d472-8b9b-5a7c-a68e-295f3ae2897f
+
+	measure 'Bank Assets' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( SUM ( Financials[total_assets] ) * 1000, REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: $#,0
+		displayFolder: 6 Bank
+		lineageTag: a154bc1e-8f24-5826-863f-6241ecd9efc7
+
+	measure 'Bank Hits' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( SUM ( Watchlist[rule_hits] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0
+		displayFolder: 6 Bank
+		lineageTag: f0b435ef-8a40-503d-8821-1d05851e943d
+
+	measure 'Bank Noncurrent L' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( AVERAGE ( Financials[noncurrent_rate] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: c2f887ee-9177-5b4a-886e-83d06fcd365c
+
+	measure 'Bank NCO L' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( AVERAGE ( Financials[nco_rate] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 0ead2e77-4882-5f6f-93ba-2522ab55d4a5
+
+	measure 'Bank ROA L' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( AVERAGE ( Financials[roa] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 7546fbeb-ff14-50af-91e7-7dc6d38d9215
+
+	measure 'Bank Tier1 L' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( AVERAGE ( Financials[tier1_leverage] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 4e5cda45-0486-5396-bd65-fd51a9c750eb
+
+	measure 'Bank Noncurrent' = CALCULATE ( AVERAGE ( Financials[noncurrent_rate] ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: db137dc0-4e86-587e-aed6-ecbdd718fb2b
+
+	measure 'Bank Tier1' = CALCULATE ( AVERAGE ( Financials[tier1_leverage] ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 27832c67-cb61-528a-9556-67987aa80671
+
+	measure 'Peer Noncurrent' = VAR pg = COALESCE ( [Bank PG], [Bank PG Latest] ) RETURN ( VAR __pg = pg RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "noncurrent_rate", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: d949e941-f89c-5d3b-8051-8b6da926f67a
+
+	measure 'Peer Tier1' = VAR pg = COALESCE ( [Bank PG], [Bank PG Latest] ) RETURN ( VAR __pg = pg RETURN CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "tier1_leverage", PeerBands[Id] = __pg ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 307ff298-863b-5b13-9b80-1ff4b7b7fcca
+
+	measure 'Bank Cat $bn' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( SUM ( LoanBook[balance] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) ) / 1E6
+		formatString: $#,0.00
+		displayFolder: 6 Bank
+		lineageTag: 90758fbd-0725-554a-85a5-b5ab5ffcb220
+
+	measure 'Bank Cat Noncurrent' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( [Cat Noncurrent], REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		formatString: 0.00%
+		displayFolder: 6 Bank
+		lineageTag: 2a1add8b-3654-5ba7-862e-849f7c9b2dec
+
+	/// Rules broken in each of the bank's last eight filings.
+	measure 'Rule History' = VAR q = MAX ( Quarters[quarter_end] ) VAR lq = [Bank Last Q] RETURN IF ( q > EOMONTH ( lq, -24 ) && q <= lq, VAR h = CALCULATE ( SWITCH ( SELECTEDVALUE ( Rules[Code] ), "noncurrent", SUM ( Watchlist[r_noncurrent] ), "texas", SUM ( Watchlist[r_texas] ), "losses", SUM ( Watchlist[r_losses] ), "capital", SUM ( Watchlist[r_capital] ), "cre", SUM ( Watchlist[r_cre] ), "uninsured", SUM ( Watchlist[r_uninsured] ), "coverage", SUM ( Watchlist[r_coverage] ), "chargeoffs", SUM ( Watchlist[r_chargeoffs] ), "margin", SUM ( Watchlist[r_margin] ), "efficiency", SUM ( Watchlist[r_efficiency] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) ) RETURN IF ( h >= 1, "●", "·" ) )
+		displayFolder: 6 Bank
+		lineageTag: 6c1acf84-6695-5ad6-939d-40b37d8baf41
+
+	measure 'Rule History Colour' = IF ( [Rule History] = "●", "#A8432F", "#A39886" )
+		displayFolder: 6 Bank
+		lineageTag: 0333ef8d-03ee-540a-9dd2-b1cd6be068f6
+
+	measure 'K Assets' = ( VAR v = [Q Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) )
+		displayFolder: 9 Text
+		lineageTag: 3383bcbe-3292-53b1-a6de-d5ba4f9ccfcf
+
+	measure 'K Banks Detail' = FORMAT ( [Q Banks] - [First Q Banks], "+#,0;-#,0" ) & " since 2015 Q1"
+		displayFolder: 9 Text
+		lineageTag: c45c10ec-99e4-5df9-8a36-d7f0d6009bd2
+
+	measure 'K Assets Detail' = ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) ) & " at flagged banks"
+		displayFolder: 9 Text
+		lineageTag: bad0aa8e-edd3-51a1-bb02-301bea3d76f2
+
+	measure 'K Noncurrent Detail' = VAR d = ( [Q Noncurrent] ) - ( [QY Noncurrent] ) RETURN IF ( NOT ISBLANK ( [QY Noncurrent] ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " pt vs a year earlier" )
+		displayFolder: 9 Text
+		lineageTag: 9d1f83c2-f829-54e8-9215-a775f29d32e9
+
+	measure 'K Noncurrent Colour' = VAR d = ( [Q Noncurrent] ) - ( [QY Noncurrent] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+		displayFolder: 9 Text
+		lineageTag: 26e5b20b-bc05-5a61-99ea-396a9587e8df
+
+	measure 'K NCO Detail' = VAR d = ( [Q NCO] ) - ( [QY NCO] ) RETURN IF ( NOT ISBLANK ( [QY NCO] ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " pt vs a year earlier" )
+		displayFolder: 9 Text
+		lineageTag: 3909e964-f8e2-5cee-954c-b50d2e192f56
+
+	measure 'K NCO Colour' = VAR d = ( [Q NCO] ) - ( [QY NCO] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+		displayFolder: 9 Text
+		lineageTag: 1ba57258-f1be-5f6c-ade9-df736cb3a76f
+
+	measure 'K ROA Detail' = VAR d = ( [Q ROA] ) - ( [QY ROA] ) RETURN IF ( NOT ISBLANK ( [QY ROA] ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " pt vs a year earlier" )
+		displayFolder: 9 Text
+		lineageTag: 77997a84-ba4f-53ea-bb0b-191ef12c56f6
+
+	measure 'K ROA Colour' = VAR d = ( [Q ROA] ) - ( [QY ROA] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#7A9A6B", "#A8432F" ) )
+		displayFolder: 9 Text
+		lineageTag: 88151fcf-fd85-50ef-9d8f-33c3f482f579
+
+	measure 'K Early Detail' = VAR d = ( [Q Early] ) - ( [QY Early] ) RETURN IF ( NOT ISBLANK ( [QY Early] ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " pt vs a year earlier" )
+		displayFolder: 9 Text
+		lineageTag: 6a2cb9e5-70dc-5928-94b3-91c4e0e2d1eb
+
+	measure 'K Early Colour' = VAR d = ( [Q Early] ) - ( [QY Early] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+		displayFolder: 9 Text
+		lineageTag: 90273d83-b316-5220-90b3-f02c54e6365d
+
+	measure 'K Capital Detail' = VAR d = ( [Q Capital] ) - ( [QY Capital] ) RETURN IF ( NOT ISBLANK ( [QY Capital] ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " pt vs a year earlier" )
+		displayFolder: 9 Text
+		lineageTag: 7485d1f5-32c4-56f0-b1a0-9fa3c350c692
+
+	measure 'K Capital Colour' = VAR d = ( [Q Capital] ) - ( [QY Capital] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#7A9A6B", "#A8432F" ) )
+		displayFolder: 9 Text
+		lineageTag: 921979f9-7e75-576f-89f2-32ce04824c2a
+
+	measure 'K NIM Detail' = VAR d = ( [Q NIM] ) - ( [QY NIM] ) RETURN IF ( NOT ISBLANK ( [QY NIM] ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " pt vs a year earlier" )
+		displayFolder: 9 Text
+		lineageTag: 95c61f78-1399-5982-b5ce-bc45f7df02a9
+
+	measure 'K NIM Colour' = VAR d = ( [Q NIM] ) - ( [QY NIM] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#7A9A6B", "#A8432F" ) )
+		displayFolder: 9 Text
+		lineageTag: cf983d0f-4acc-5e93-9cf7-359447faf382
+
+	measure 'K CRE Detail' = VAR d = ( [Q CRE Noncurrent] ) - ( [QY CRE Noncurrent] ) RETURN IF ( NOT ISBLANK ( [QY CRE Noncurrent] ), IF ( d >= 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ) * 100, "0.00" ) & " pt vs a year earlier" )
+		displayFolder: 9 Text
+		lineageTag: a3ca1bf4-2df3-5f94-8e86-d528f8a52fa7
+
+	measure 'K CRE Colour' = VAR d = ( [Q CRE Noncurrent] ) - ( [QY CRE Noncurrent] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+		displayFolder: 9 Text
+		lineageTag: fb4e4be5-ee08-5971-a03d-307b83d1d6a7
+
+	measure 'K Flagged Detail' = FORMAT ( [Q Flagged Share], "0.0%" ) & " of banks · " & [Min Rules] & "+ rules"
+		displayFolder: 9 Text
+		lineageTag: 8b7886e7-da3b-5117-9a95-0787c97751e1
+
+	measure 'K Coverage Detail' = "Allowance ÷ noncurrent loans"
+		displayFolder: 9 Text
+		lineageTag: 15a337f8-f08d-5b8c-8c78-129203580f8e
+
+	measure 'K Median Detail' = "Median bank"
+		displayFolder: 9 Text
+		lineageTag: 617d46a3-6389-5b68-9175-413edc7a7ac8
+
+	measure 'K Unins Detail' = "Share of deposits above the cover limit"
+		displayFolder: 9 Text
+		lineageTag: 90efb4e4-09f9-5673-a61e-01cf4b903c9b
+
+	measure 'K Flag Assets' = ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) )
+		displayFolder: 9 Text
+		lineageTag: 1d6c2276-58a1-57fe-b008-5276a48f54cf
+
+	measure 'K Flag Assets Detail' = FORMAT ( DIVIDE ( [Q Flagged Assets], [Q Assets] ), "0.0%" ) & " of banking assets"
+		displayFolder: 9 Text
+		lineageTag: be33b0a1-063b-552c-bb36-3830fae9b1af
+
+	measure 'K Detect Detail' = [BT Caught] & " of " & [BT Failed] & " failed banks, 2+ quarters ahead"
+		displayFolder: 9 Text
+		lineageTag: a4b82d6a-f3b8-53d3-9882-19a7a15eb7f7
+
+	measure 'K False Detail' = "of bank-quarters at banks that did not fail"
+		displayFolder: 9 Text
+		lineageTag: b12a8b42-8bb2-5bce-9ded-7cc3b6da5b3e
+
+	measure 'K Missed' = [Missed Banks]
+		formatString: 0
+		displayFolder: 9 Text
+		lineageTag: 7f2d9d01-2d38-5c08-8f0b-4e49e38bec96
+
+	measure 'K Missed Detail' = "failed banks below " & [Min Rules] & " rules at their last filing"
+		displayFolder: 9 Text
+		lineageTag: cb27097f-2d08-51c3-a5a0-3656c46ba589
+
+	measure 'K Bank Assets' = ( VAR v = [Bank Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) )
+		displayFolder: 9 Text
+		lineageTag: 0c48a767-11e4-57e5-a444-990b04fdf80a
+
+	measure 'K Bank Q' = "Latest filing " & FORMAT ( [Bank Last Q], "dd mmm yyyy" )
+		displayFolder: 9 Text
+		lineageTag: 0898d3c7-647d-5deb-8be6-1f6f957759c7
+
+	measure 'K Bank Group' = SWITCH ( [Bank PG Latest], 1, "Under $1B", 2, "$1B-$10B", 3, "$10B-$100B", 4, "Over $100B" )
+		displayFolder: 9 Text
+		lineageTag: ea68aef0-96a8-5f38-8c37-1c05fc8fe03f
+
+	measure 'K Bank Group Detail' = "Compared with banks of this size"
+		displayFolder: 9 Text
+		lineageTag: 95218dea-8ab7-5160-8f8e-e6b3bf487a54
+
+	measure 'K Bank Hits Detail' = IF ( [Bank Hits] >= 3, "On the watchlist (3+ rules)", "Below the watchlist line" )
+		displayFolder: 9 Text
+		lineageTag: bb7c193f-4952-5f62-9175-31c07c5bcce3
+
+	measure 'K Bank Hits Colour' = IF ( [Bank Hits] >= 3, "#A8432F", "#1F1A17" )
+		displayFolder: 9 Text
+		lineageTag: 55c0bb65-fbfd-5acc-86ac-45bde1cb1bd8
+
+	measure 'K Peer Detail L' = VAR lq = [Bank Last Q] VAR pg = [Bank PG Latest] VAR v = CALCULATE ( AVERAGE ( Percentiles[p50] ), REMOVEFILTERS ( Quarters ), Percentiles[quarter_end] = lq, Percentiles[kpi] = "noncurrent_rate", PeerBands[Id] = pg ) RETURN IF ( NOT ISBLANK ( v ), "Size-group median " & FORMAT ( v, "0.00%" ) )
+		displayFolder: 9 Text
+		lineageTag: 41a148fd-40fb-57da-9960-078957191bb1
+
+	measure 'K Peer NCO L' = VAR lq = [Bank Last Q] VAR pg = [Bank PG Latest] VAR v = CALCULATE ( AVERAGE ( Percentiles[p50] ), REMOVEFILTERS ( Quarters ), Percentiles[quarter_end] = lq, Percentiles[kpi] = "nco_rate", PeerBands[Id] = pg ) RETURN IF ( NOT ISBLANK ( v ), "Size-group median " & FORMAT ( v, "0.00%" ) )
+		displayFolder: 9 Text
+		lineageTag: d2376e8d-5c9f-51e5-8b0d-c3f6dc06a897
+
+	measure 'K Peer ROA L' = VAR lq = [Bank Last Q] VAR pg = [Bank PG Latest] VAR v = CALCULATE ( AVERAGE ( Percentiles[p50] ), REMOVEFILTERS ( Quarters ), Percentiles[quarter_end] = lq, Percentiles[kpi] = "roa", PeerBands[Id] = pg ) RETURN IF ( NOT ISBLANK ( v ), "Size-group median " & FORMAT ( v, "0.00%" ) )
+		displayFolder: 9 Text
+		lineageTag: 098784f8-c1fd-570d-ab47-89450ba996cf
+
+	measure 'K Peer Tier1 L' = VAR lq = [Bank Last Q] VAR pg = [Bank PG Latest] VAR v = CALCULATE ( AVERAGE ( Percentiles[p50] ), REMOVEFILTERS ( Quarters ), Percentiles[quarter_end] = lq, Percentiles[kpi] = "tier1_leverage", PeerBands[Id] = pg ) RETURN IF ( NOT ISBLANK ( v ), "Size-group median " & FORMAT ( v, "0.00%" ) )
+		displayFolder: 9 Text
+		lineageTag: abfb8a14-6d67-5718-ab31-58e662dba876
+
+	measure 'Bank Profile' = CALCULATE ( VAR s = SELECTEDVALUE ( Banks[state] ) VAR r = SELECTEDVALUE ( Banks[regulator] ) VAR h = SELECTEDVALUE ( Banks[holding_company] ) VAR st = SELECTEDVALUE ( Banks[Status] ) VAR f = SELECTEDVALUE ( Banks[fail_date] ) RETURN s & " · regulator " & r & IF ( h <> "", " · " & h ) & " · " & st & IF ( NOT ISBLANK ( f ), " " & FORMAT ( f, "dd mmm yyyy" ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		displayFolder: 9 Text
+		lineageTag: 1fd9d59c-7625-53dc-838e-465707114e95
+
+	measure 'Bank Status Colour' = CALCULATE ( IF ( SELECTEDVALUE ( Banks[has_failed] ), "#A8432F", "#6B6259" ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+		displayFolder: 9 Text
+		lineageTag: 5f3ec07b-973c-5785-a461-950ac76dd6be
+
+	measure 'T Fan' = [Bank Name] & ": " & LOWER ( [Sel KPI Label] ) & " against banks of its size"
+		displayFolder: 9 Titles
+		lineageTag: 587f7898-1b22-5996-ae40-5f75fedb712b
+
+	measure 'T Compare' = "Every measure at the latest filing, " & FORMAT ( [Bank Last Q], "mmm yyyy" )
+		displayFolder: 9 Titles
+		lineageTag: efe63948-d265-5c80-87cf-7be25cbc6731
+
+	measure 'T Grid' = "Banks breaking " & [Min Rules] & "+ rules · " & [Sel Q Label]
+		displayFolder: 9 Titles
+		lineageTag: bc1006f5-56b6-5426-a158-71be257e28a8
+
+	measure 'T Rules' = "Rules broken by watchlisted banks · " & [Sel Q Label]
+		displayFolder: 9 Titles
+		lineageTag: 43511d21-7c16-5ec4-b57a-18c6b6696c93
+
+	measure 'T Flag Trend' = "Banks on the watchlist (" & [Min Rules] & "+ rules) by quarter"
+		displayFolder: 9 Titles
+		lineageTag: 23f68f6d-eca9-5e18-9168-fcf4b9eccb94
+
+	measure 'T Ledger' = "By size group · " & [Sel Q Label]
+		displayFolder: 9 Titles
+		lineageTag: 788e45bd-fe68-57fa-b448-e102d836804c
+
+	measure 'T Cat' = "Loan categories · " & [Sel Q Label]
+		displayFolder: 9 Titles
+		lineageTag: 33d5d746-e744-5963-be20-64cc5bd33947
+
+	measure 'T Size' = "Median bank by size group: " & LOWER ( [Sel KPI Label] )
+		displayFolder: 9 Titles
+		lineageTag: 31b253f5-df4a-5348-aa49-03435fe6af05
+
+	measure 'L Banks' = [Q Banks]
+		formatString: #,0
+		displayFolder: 8 Ledger
+		lineageTag: 8bb2bb87-733b-56b2-9085-7ca39b548e69
+
+	measure 'L Assets $bn' = CALCULATE ( [Assets $bn], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
+		formatString: $#,0
+		displayFolder: 8 Ledger
+		lineageTag: b85fd808-16d0-5ef7-882e-b829a891f5dc
+
+	measure 'L Noncurrent' = [Q Noncurrent]
+		formatString: 0.00%
+		displayFolder: 8 Ledger
+		lineageTag: b2ce1312-4a58-5503-bad5-11152824e901
+
+	measure 'L NCO' = [Q NCO]
+		formatString: 0.00%
+		displayFolder: 8 Ledger
+		lineageTag: 82b929cc-43c6-5949-aa73-70b936dc7e7d
+
+	measure 'L ROA' = [Q ROA]
+		formatString: 0.00%
+		displayFolder: 8 Ledger
+		lineageTag: bc098e07-6cec-5e9e-918e-ff2219e82b10
+
+	measure 'L Capital' = [Q Capital]
+		formatString: 0.00%
+		displayFolder: 8 Ledger
+		lineageTag: abc72bd0-ae72-56ff-94be-b89a8bbb3d42
+
+	measure 'L Flagged' = [Q Flagged]
+		formatString: #,0
+		displayFolder: 8 Ledger
+		lineageTag: 427c850b-5b14-57c2-9aa6-3368d40fb883
+
+	/// Findings written from the data.
+	measure 'Insight Overview' = SWITCH ( SELECTEDVALUE ( Insights[Key] ), 1, "In " & [Sel Q Label] & ", " & FORMAT ( [Q Flagged], "#,0" ) & " of " & FORMAT ( [Q Banks], "#,0" ) & " banks broke " & [Min Rules] & " or more watchlist rules; they hold " & ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) ) & " of assets.", 2, "Noncurrent loans are " & FORMAT ( [Q Noncurrent], "0.00%" ) & " of loans (" & FORMAT ( [QY Noncurrent], "0.00%" ) & " a year earlier); commercial real estate " & FORMAT ( [Q CRE Noncurrent], "0.00%" ) & ".", 3, "Back-test on " & [BT Failed] & " failures since 2015: at " & [Min Rules] & "+ rules, " & FORMAT ( [BT Detection], "0%" ) & " were flagged two or more quarters ahead, with " & FORMAT ( [BT False Alarm], "0.0%" ) & " of other bank-quarters flagged.", 4, "Silicon Valley Bank and Signature broke 3+ rules in 2021, then only 2 before their 2023 runs; First Republic never broke more than 1. Quarterly credit data does not show a deposit run." )
+		displayFolder: 9 Text
+		lineageTag: 5f24dff9-be24-5385-9812-a417415a751a
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table({"Placeholder"}, {})
+				in
+				    Source
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: dec97873-8f4e-517d-84e7-44483048f2f8
+		summarizeBy: none
+		sourceColumn: Placeholder

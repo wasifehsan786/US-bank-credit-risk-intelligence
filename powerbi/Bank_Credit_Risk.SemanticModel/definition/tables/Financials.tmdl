@@ -1,0 +1,232 @@
+table Financials
+	lineageTag: db7f5544-8bec-5c54-8d0a-0482e0937503
+
+	column cert
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 71d18b4a-11ad-5633-b311-fca2f6579ac1
+		summarizeBy: none
+		sourceColumn: cert
+
+	column quarter_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: 48c79578-27f7-53ca-b304-1642ce75fc5b
+		summarizeBy: none
+		sourceColumn: quarter_end
+
+	column peer_group_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ec4a24d8-5743-5c88-9351-ef3aaeb25f07
+		summarizeBy: none
+		sourceColumn: peer_group_id
+
+	column total_assets
+		dataType: int64
+		formatString: #,0
+		lineageTag: ce773577-aba5-5d3a-a900-8f85d1e162b2
+		summarizeBy: sum
+		sourceColumn: total_assets
+
+	column gross_loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: aac84106-587a-5ab3-9d31-2a1f34b29d66
+		summarizeBy: sum
+		sourceColumn: gross_loans
+
+	column total_deposits
+		dataType: int64
+		formatString: #,0
+		lineageTag: e0f37232-5dc0-58b6-be6f-745d404fe18c
+		summarizeBy: sum
+		sourceColumn: total_deposits
+
+	column uninsured_deposits
+		dataType: int64
+		formatString: #,0
+		lineageTag: c4a13acc-f3ad-5667-954e-a83c1bca37cc
+		summarizeBy: sum
+		sourceColumn: uninsured_deposits
+
+	column total_equity
+		dataType: double
+		formatString: #,0
+		lineageTag: 873cf6a2-908a-52d4-b12f-55584c925c0c
+		summarizeBy: sum
+		sourceColumn: total_equity
+
+	column tier1_capital
+		dataType: double
+		formatString: #,0
+		lineageTag: f3411fb2-7f2c-5605-808a-6fbaac74bc48
+		summarizeBy: sum
+		sourceColumn: tier1_capital
+
+	column allowance
+		dataType: double
+		formatString: #,0
+		lineageTag: 1b5ccd59-87f3-5f11-a5aa-a160cfed26f8
+		summarizeBy: sum
+		sourceColumn: allowance
+
+	column noncurrent_loans
+		dataType: int64
+		formatString: #,0
+		lineageTag: 29a796f6-a411-5518-bcb6-4a0404abd967
+		summarizeBy: sum
+		sourceColumn: noncurrent_loans
+
+	column past_due_30_89
+		dataType: int64
+		formatString: #,0
+		lineageTag: 8f817dd3-8239-55c4-83cc-a43e305552aa
+		summarizeBy: sum
+		sourceColumn: past_due_30_89
+
+	column cre_loans
+		dataType: double
+		formatString: #,0
+		lineageTag: 19582a6d-0355-55da-a16e-fa6531c2a475
+		summarizeBy: sum
+		sourceColumn: cre_loans
+
+	column net_income_q
+		dataType: double
+		formatString: #,0
+		lineageTag: b84911ef-c1df-5026-b5a0-3442e8b732cf
+		summarizeBy: sum
+		sourceColumn: net_income_q
+
+	column net_interest_income_q
+		dataType: double
+		formatString: #,0
+		lineageTag: 2ef57999-8619-54f8-b136-fcde22febf50
+		summarizeBy: sum
+		sourceColumn: net_interest_income_q
+
+	column net_chargeoffs_q
+		dataType: double
+		formatString: #,0
+		lineageTag: bb88cc99-8b7d-5130-b3b2-edac5c187491
+		summarizeBy: sum
+		sourceColumn: net_chargeoffs_q
+
+	column avg_assets_q
+		dataType: double
+		formatString: #,0
+		lineageTag: b203a616-f92a-5f1d-bdf0-c69473ae3f08
+		summarizeBy: sum
+		sourceColumn: avg_assets_q
+
+	column avg_loans_q
+		dataType: double
+		formatString: #,0
+		lineageTag: 24bc4565-f832-50e2-bfe8-f15dc4ba519d
+		summarizeBy: sum
+		sourceColumn: avg_loans_q
+
+	column avg_earning_assets_q
+		dataType: double
+		formatString: #,0
+		lineageTag: 016e7a01-a262-51a9-8c4b-2f30b5bd8077
+		summarizeBy: sum
+		sourceColumn: avg_earning_assets_q
+
+	column nco_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 3d64711b-5973-5f13-9ca3-666b2be760c6
+		summarizeBy: none
+		sourceColumn: nco_rate
+
+	column noncurrent_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: f008c06e-aaa2-5e54-baad-de62f63d5f9d
+		summarizeBy: none
+		sourceColumn: noncurrent_rate
+
+	column texas_ratio
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 39cef3a6-c953-5df4-8f10-57d108499d02
+		summarizeBy: none
+		sourceColumn: texas_ratio
+
+	column roa
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 1ce231d9-4d1f-5b9a-b654-272f6c72dd51
+		summarizeBy: none
+		sourceColumn: roa
+
+	column nim
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d064413b-487f-56c2-9660-b58bb5eac360
+		summarizeBy: none
+		sourceColumn: nim
+
+	column efficiency_ratio
+		dataType: double
+		formatString: 0.00%
+		lineageTag: bd451674-7caa-5777-b337-fa56e0a80d02
+		summarizeBy: none
+		sourceColumn: efficiency_ratio
+
+	column tier1_leverage
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a3f3f71d-81df-5df1-8600-399f948df1a5
+		summarizeBy: none
+		sourceColumn: tier1_leverage
+
+	column loan_to_deposit
+		dataType: double
+		formatString: 0.00%
+		lineageTag: d4e01c6b-59ee-509f-9d18-0402cfd8505a
+		summarizeBy: none
+		sourceColumn: loan_to_deposit
+
+	column cre_concentration
+		dataType: double
+		formatString: 0.00%
+		lineageTag: fd0f8b15-d209-5fb0-849a-a5cec0072654
+		summarizeBy: none
+		sourceColumn: cre_concentration
+
+	column uninsured_share
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 05a52563-688a-537f-a1ad-cdb18f112360
+		summarizeBy: none
+		sourceColumn: uninsured_share
+
+	column allowance_coverage
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 830548f1-12cf-5ce2-838d-fec974e274c3
+		summarizeBy: none
+		sourceColumn: allowance_coverage
+
+	column early_delinquency_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: a8a28e93-2bf2-5cf9-a7e9-874514e57782
+		summarizeBy: none
+		sourceColumn: early_delinquency_rate
+
+	partition Financials = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_bank_quarter.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"cert", "quarter_end", "peer_group_id", "total_assets", "gross_loans", "total_deposits", "uninsured_deposits", "total_equity", "tier1_capital", "allowance", "noncurrent_loans", "past_due_30_89", "cre_loans", "net_income_q", "net_interest_income_q", "net_chargeoffs_q", "avg_assets_q", "avg_loans_q", "avg_earning_assets_q", "nco_rate", "noncurrent_rate", "texas_ratio", "roa", "nim", "efficiency_ratio", "tier1_leverage", "loan_to_deposit", "cre_concentration", "uninsured_share", "allowance_coverage", "early_delinquency_rate"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"quarter_end", type date}, {"peer_group_id", Int64.Type}, {"total_assets", Int64.Type}, {"gross_loans", Int64.Type}, {"total_deposits", Int64.Type}, {"uninsured_deposits", Int64.Type}, {"total_equity", type number}, {"tier1_capital", type number}, {"allowance", type number}, {"noncurrent_loans", Int64.Type}, {"past_due_30_89", Int64.Type}, {"cre_loans", type number}, {"net_income_q", type number}, {"net_interest_income_q", type number}, {"net_chargeoffs_q", type number}, {"avg_assets_q", type number}, {"avg_loans_q", type number}, {"avg_earning_assets_q", type number}, {"nco_rate", type number}, {"noncurrent_rate", type number}, {"texas_ratio", type number}, {"roa", type number}, {"nim", type number}, {"efficiency_ratio", type number}, {"tier1_leverage", type number}, {"loan_to_deposit", type number}, {"cre_concentration", type number}, {"uninsured_share", type number}, {"allowance_coverage", type number}, {"early_delinquency_rate", type number}})
+				in
+				    Typed

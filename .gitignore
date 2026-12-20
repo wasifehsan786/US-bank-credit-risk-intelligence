@@ -8,3 +8,7 @@ logs/
 .pytest_cache/
 *.pbix.bak
 .DS_Store
+
+# Power BI Desktop local files
+powerbi/**/.pbi/localSettings.json
+powerbi/**/.pbi/cache.abf

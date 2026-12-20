@@ -1,0 +1,47 @@
+table Categories
+	lineageTag: d8d9bebe-7bea-52c6-8ffe-01f3f2978647
+
+	column category_code
+		dataType: string
+		isHidden
+		lineageTag: 5081844b-78c8-5203-906c-788ce58e11e3
+		summarizeBy: none
+		sourceColumn: category_code
+
+	column category_name
+		dataType: string
+		lineageTag: 2f884da5-2626-5ee9-a49f-332840d4e24a
+		summarizeBy: none
+		sourceColumn: category_name
+
+	column category_group
+		dataType: string
+		lineageTag: 44e32367-2a98-5668-bd4f-f6c394dc2ffa
+		summarizeBy: none
+		sourceColumn: category_group
+
+	column sort_order
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: ef6d4f09-e8eb-568d-ba3a-8a10cadcd34d
+		summarizeBy: none
+		sourceColumn: sort_order
+
+	column Category
+		dataType: string
+		lineageTag: 50a36b4a-f36a-54c8-b648-9079c977e055
+		summarizeBy: none
+		sourceColumn: Category
+		sortByColumn: sort_order
+
+	partition Categories = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "dim_loan_category.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"category_code", "category_name", "category_group", "sort_order"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"category_code", type text}, {"category_name", type text}, {"category_group", type text}, {"sort_order", Int64.Type}}),
+				    Add0 = Table.AddColumn(Typed, "Category", each [category_name], type text)
+				in
+				    Add0

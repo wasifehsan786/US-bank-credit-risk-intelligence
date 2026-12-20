@@ -1,0 +1,80 @@
+table Signals
+	lineageTag: 43fa81c4-28ab-5a87-813c-d7490b54510d
+
+	column cert
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: f2d8ac67-9ac1-592c-b69f-82d99d1f347a
+		summarizeBy: none
+		sourceColumn: cert
+
+	column bank_name
+		dataType: string
+		lineageTag: 88adcb7e-5448-5f9d-8be2-b29ca5ad3f93
+		summarizeBy: none
+		sourceColumn: bank_name
+
+	column fail_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 38283238-cd5a-50b9-8bb4-d85556185fb4
+		summarizeBy: none
+		sourceColumn: fail_date
+
+	column state
+		dataType: string
+		lineageTag: 70ad5ffb-4c8a-57bf-9a26-240065dad712
+		summarizeBy: none
+		sourceColumn: state
+
+	column assets_at_failure
+		dataType: int64
+		formatString: #,0
+		lineageTag: 949ed043-87d2-5f9a-8939-4bf716e4d03d
+		summarizeBy: sum
+		sourceColumn: assets_at_failure
+
+	column loss_rate
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 47b80577-2059-561c-9ed3-4a9c9a98b0bd
+		summarizeBy: none
+		sourceColumn: loss_rate
+
+	column last_filing
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 8bcb664a-ab1f-5774-bcea-eb70cbc3d67c
+		summarizeBy: none
+		sourceColumn: last_filing
+
+	column rule_hits_at_last_filing
+		dataType: int64
+		formatString: 0
+		lineageTag: e120e992-4f68-57f1-aa6a-00581e509077
+		summarizeBy: none
+		sourceColumn: rule_hits_at_last_filing
+
+	column rules_at_last_filing
+		dataType: string
+		lineageTag: 5d1e9a22-0de1-5bf9-9c42-6e4fea915535
+		summarizeBy: none
+		sourceColumn: rules_at_last_filing
+
+	column first_flag_lead_quarters
+		dataType: double
+		formatString: 0
+		lineageTag: a2764625-cfe4-5e4c-9c0d-79c81636c6c8
+		summarizeBy: none
+		sourceColumn: first_flag_lead_quarters
+
+	partition Signals = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "failure_signals.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"cert", "bank_name", "fail_date", "state", "assets_at_failure", "loss_rate", "last_filing", "rule_hits_at_last_filing", "rules_at_last_filing", "first_flag_lead_quarters"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"bank_name", type text}, {"fail_date", type date}, {"state", type text}, {"assets_at_failure", Int64.Type}, {"loss_rate", type number}, {"last_filing", type date}, {"rule_hits_at_last_filing", Int64.Type}, {"rules_at_last_filing", type text}, {"first_flag_lead_quarters", type number}})
+				in
+				    Typed

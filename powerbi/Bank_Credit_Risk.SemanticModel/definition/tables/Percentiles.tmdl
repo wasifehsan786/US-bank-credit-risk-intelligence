@@ -1,0 +1,76 @@
+table Percentiles
+	lineageTag: f5f4aacc-01bc-576b-9f28-63268490a3e5
+
+	column quarter_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: 15364445-35c9-5c68-9917-6feb291d7c3c
+		summarizeBy: none
+		sourceColumn: quarter_end
+
+	column peer_group_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 332b9247-c24b-51e9-bf44-c1db57ccb65c
+		summarizeBy: none
+		sourceColumn: peer_group_id
+
+	column kpi
+		dataType: string
+		lineageTag: ae4774f4-21dc-5200-856a-67c9811cf894
+		summarizeBy: none
+		sourceColumn: kpi
+
+	column banks
+		dataType: int64
+		formatString: #,0
+		lineageTag: f60c96ab-dab8-5904-bf7b-75e0b992be96
+		summarizeBy: none
+		sourceColumn: banks
+
+	column p10
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 1f6f966e-4572-584a-b00a-18723eeaa07d
+		summarizeBy: none
+		sourceColumn: p10
+
+	column p25
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 939079c4-6575-54ff-a4b3-ea747c2e51f3
+		summarizeBy: none
+		sourceColumn: p25
+
+	column p50
+		dataType: double
+		formatString: 0.00%
+		lineageTag: db3e3868-cfcb-5711-8f79-00f7828607e6
+		summarizeBy: none
+		sourceColumn: p50
+
+	column p75
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 3f01dd44-4804-5242-b5be-99fe1373dddf
+		summarizeBy: none
+		sourceColumn: p75
+
+	column p90
+		dataType: double
+		formatString: 0.00%
+		lineageTag: ece31fd2-9a22-575e-a922-9f716c944f4c
+		summarizeBy: none
+		sourceColumn: p90
+
+	partition Percentiles = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "peer_percentiles.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"quarter_end", "peer_group_id", "kpi", "banks", "p10", "p25", "p50", "p75", "p90"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"quarter_end", type date}, {"peer_group_id", Int64.Type}, {"kpi", type text}, {"banks", Int64.Type}, {"p10", type number}, {"p25", type number}, {"p50", type number}, {"p75", type number}, {"p90", type number}})
+				in
+				    Typed

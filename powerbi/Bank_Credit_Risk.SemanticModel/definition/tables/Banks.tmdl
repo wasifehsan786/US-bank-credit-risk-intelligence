@@ -1,0 +1,97 @@
+table Banks
+	lineageTag: bab3f3f9-8952-5094-a691-3f387a46641e
+
+	column cert
+		dataType: int64
+		formatString: 0
+		lineageTag: fe172e48-accd-58fc-b34f-6644cbda1f8f
+		summarizeBy: none
+		sourceColumn: cert
+
+	column bank_name
+		dataType: string
+		lineageTag: 3c207fef-61bd-5457-b4d0-4e4426255e1b
+		summarizeBy: none
+		sourceColumn: bank_name
+
+	column state
+		dataType: string
+		lineageTag: ae3fa5d9-9050-5fc5-9719-fd600fc3e46a
+		summarizeBy: none
+		sourceColumn: state
+
+	column charter_class
+		dataType: string
+		lineageTag: fa3f830f-e3f2-5530-9947-292a8a21864a
+		summarizeBy: none
+		sourceColumn: charter_class
+
+	column regulator
+		dataType: string
+		lineageTag: 4736e3e5-75ae-5e30-9408-b0d82c4f8515
+		summarizeBy: none
+		sourceColumn: regulator
+
+	column first_filing
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 6811730b-91a5-5174-b127-3a3ce4e0dca8
+		summarizeBy: none
+		sourceColumn: first_filing
+
+	column last_filing
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 76aefed0-c87c-58a9-8ece-d0da5fa36792
+		summarizeBy: none
+		sourceColumn: last_filing
+
+	column is_active
+		dataType: boolean
+		lineageTag: 5e509b16-a620-538e-9bf5-a35ec99e8b38
+		summarizeBy: none
+		sourceColumn: is_active
+
+	column has_failed
+		dataType: boolean
+		lineageTag: 56485ab1-4dbd-5984-b6d8-f4148996937a
+		summarizeBy: none
+		sourceColumn: has_failed
+
+	column fail_date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: b0915a57-547f-5da5-bfd7-60a35f71d3b1
+		summarizeBy: none
+		sourceColumn: fail_date
+
+	column holding_company
+		dataType: string
+		lineageTag: 561e8f28-1dd6-58d4-a400-ac3a3b8f3f3d
+		summarizeBy: none
+		sourceColumn: holding_company
+
+	column Bank
+		dataType: string
+		lineageTag: 15d5b192-cf85-5e51-b3de-bc06fde226e5
+		summarizeBy: none
+		sourceColumn: Bank
+
+	column Status
+		dataType: string
+		lineageTag: 35f4e31b-c8b3-5721-8de2-1ed8529b7610
+		summarizeBy: none
+		sourceColumn: Status
+
+	partition Banks = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "dim_bank.parquet"))),
+				    Rows = Table.SelectRows(Source, each [is_current_version] = true),
+				    Kept = Table.SelectColumns(Rows, {"cert", "bank_name", "state", "charter_class", "regulator", "first_filing", "last_filing", "is_active", "has_failed", "fail_date", "holding_company"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"bank_name", type text}, {"state", type text}, {"charter_class", type text}, {"regulator", type text}, {"first_filing", type date}, {"last_filing", type date}, {"is_active", type logical}, {"has_failed", type logical}, {"fail_date", type date}, {"holding_company", type text}}),
+				    Add0 = Table.AddColumn(Typed, "Bank", each [bank_name] & " (" & Text.From([cert]) & ")", type text),
+				    Add1 = Table.AddColumn(Add0, "Status", each if [has_failed] then "Failed" else if [is_active] then "Active" else "Merged or closed", type text)
+				in
+				    Add1

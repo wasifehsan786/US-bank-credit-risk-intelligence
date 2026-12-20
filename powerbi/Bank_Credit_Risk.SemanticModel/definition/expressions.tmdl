@@ -1,0 +1,5 @@
+expression MartsUrl = "https://raw.githubusercontent.com/wasifehsan786/US-bank-credit-risk-intelligence/main/data/marts/" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 15624b68-591b-5e55-a4fd-d2ee4f178615
+
+	annotation PBI_ResultType = Text
+

@@ -1,0 +1,72 @@
+table BankHistory
+	lineageTag: 63ac0b32-4648-5fd3-88f4-07dde885bfeb
+
+	column bank_key
+		dataType: string
+		isHidden
+		lineageTag: 5aa271a4-f8bb-5dcb-8773-b32c2efb628f
+		summarizeBy: none
+		sourceColumn: bank_key
+
+	column cert
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 44f9f7ee-52be-525a-904a-c26d0e24b17b
+		summarizeBy: none
+		sourceColumn: cert
+
+	column version_number
+		dataType: int64
+		formatString: 0
+		lineageTag: 00f38342-906f-5d3b-a2a6-3ff0f13db9ca
+		summarizeBy: none
+		sourceColumn: version_number
+
+	column bank_name
+		dataType: string
+		lineageTag: e55ede8b-6419-5cd7-a8c4-a43756508242
+		summarizeBy: none
+		sourceColumn: bank_name
+
+	column state
+		dataType: string
+		lineageTag: d25bdd86-61de-5b83-85a6-b7e07b9e0fc4
+		summarizeBy: none
+		sourceColumn: state
+
+	column charter_class
+		dataType: string
+		lineageTag: 67885657-6b29-56d6-aa06-3902124bbb21
+		summarizeBy: none
+		sourceColumn: charter_class
+
+	column regulator
+		dataType: string
+		lineageTag: d769b8c8-9d40-552b-b269-c4e0b324d105
+		summarizeBy: none
+		sourceColumn: regulator
+
+	column valid_from
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: d21819e1-c9f3-53be-9759-334c557f7855
+		summarizeBy: none
+		sourceColumn: valid_from
+
+	column valid_to
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: 7ba3f7cd-e09e-5047-a54c-fc4a508bec4a
+		summarizeBy: none
+		sourceColumn: valid_to
+
+	partition BankHistory = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "dim_bank.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"bank_key", "cert", "version_number", "bank_name", "state", "charter_class", "regulator", "valid_from", "valid_to"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"bank_key", type text}, {"cert", Int64.Type}, {"version_number", Int64.Type}, {"bank_name", type text}, {"state", type text}, {"charter_class", type text}, {"regulator", type text}, {"valid_from", type date}, {"valid_to", type date}})
+				in
+				    Typed

@@ -1,0 +1,34 @@
+table PeerGroups
+	lineageTag: d77f4868-13ba-59bb-b321-378a4254003a
+
+	column peer_group_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 9bf70678-f245-52ac-9423-82330084dd2a
+		summarizeBy: none
+		sourceColumn: peer_group_id
+
+	column peer_group
+		dataType: string
+		lineageTag: fd2bcdf8-4242-58a9-907e-eae389d3d6b4
+		summarizeBy: none
+		sourceColumn: peer_group
+
+	column 'Size group'
+		dataType: string
+		lineageTag: 3cd1f9c6-d4d5-5d56-a154-6b1973b7211f
+		summarizeBy: none
+		sourceColumn: Size group
+		sortByColumn: peer_group_id
+
+	partition PeerGroups = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "dim_peer_group.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"peer_group_id", "peer_group"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"peer_group_id", Int64.Type}, {"peer_group", type text}}),
+				    Add0 = Table.AddColumn(Typed, "Size group", each [peer_group], type text)
+				in
+				    Add0

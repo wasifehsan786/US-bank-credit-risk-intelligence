@@ -1,0 +1,14 @@
+table Threshold
+	lineageTag: 48bf82f2-bc1e-5bf2-9ea7-9bb1845910e8
+
+	column Rules
+		dataType: int64
+		isDataTypeInferred
+		formatString: 0
+		lineageTag: adacdf78-5cb1-5cb1-9174-257f1ff8d243
+		summarizeBy: none
+		sourceColumn: [Rules]
+
+	partition Threshold = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 1, 6, 1 ), "Rules", [Value] )

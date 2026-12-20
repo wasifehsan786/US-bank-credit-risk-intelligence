@@ -1,0 +1,59 @@
+relationship 025b5c00-892f-53c5-988d-efa4ec9c0c97
+	fromColumn: Financials.cert
+	toColumn: Banks.cert
+
+relationship ca8181ee-985c-5203-abad-7278932d13ed
+	fromColumn: Financials.quarter_end
+	toColumn: Quarters.quarter_end
+
+relationship 754fea80-ea8a-5fba-9c35-6590ac885098
+	fromColumn: Financials.peer_group_id
+	toColumn: PeerGroups.peer_group_id
+
+relationship 216ddd32-e47a-5a02-80f6-d8b586f498d4
+	fromColumn: LoanBook.cert
+	toColumn: Banks.cert
+
+relationship 458bbaaf-d30a-5eee-89c9-38ef8c8b3e99
+	fromColumn: LoanBook.quarter_end
+	toColumn: Quarters.quarter_end
+
+relationship bcc5a290-6302-543a-8856-f224946c4162
+	fromColumn: LoanBook.category_code
+	toColumn: Categories.category_code
+
+relationship aaaa8e71-4bc3-5e8d-84d4-5cee9e706721
+	fromColumn: LoanBook.peer_group_id
+	toColumn: PeerGroups.peer_group_id
+
+relationship 1b87ba25-709a-588e-9663-8d2532352df3
+	fromColumn: Watchlist.cert
+	toColumn: Banks.cert
+
+relationship eaf8bbad-92f6-5d76-936a-2e7d1f251333
+	fromColumn: Watchlist.quarter_end
+	toColumn: Quarters.quarter_end
+
+relationship 52d68f9b-c065-544a-add8-d63d2420fa1b
+	fromColumn: Watchlist.peer_group_id
+	toColumn: PeerGroups.peer_group_id
+
+relationship a9fe9277-9062-5321-b71e-3838c4318e7d
+	fromColumn: Percentiles.quarter_end
+	toColumn: Quarters.quarter_end
+
+relationship 1ebc73a4-e5f5-52ce-9e9a-6580c72e96a5
+	fromColumn: Percentiles.peer_group_id
+	toColumn: PeerBands.Id
+
+relationship 8ab5aafc-adf0-5230-b866-38bf67b9fe95
+	fromColumn: BankHistory.cert
+	toColumn: Banks.cert
+
+relationship a38d7052-7882-5334-b986-bbfae4e43f0b
+	fromColumn: Signals.cert
+	toColumn: Banks.cert
+
+relationship d9c02f55-3daa-538e-bada-527cbab674b8
+	fromColumn: Failures.cert
+	toColumn: Banks.cert

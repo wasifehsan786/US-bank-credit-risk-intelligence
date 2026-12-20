@@ -1,0 +1,68 @@
+table Backtest
+	lineageTag: 81fb73a6-018f-5f3f-a0ec-6c0d8c631688
+
+	column min_rule_hits
+		dataType: int64
+		formatString: 0
+		lineageTag: 1797a0ea-8243-58d8-8da4-3240e5e62ed5
+		summarizeBy: none
+		sourceColumn: min_rule_hits
+
+	column failed_banks
+		dataType: int64
+		formatString: 0
+		lineageTag: 1e15d96c-3313-518d-b2c9-d60932e0459e
+		summarizeBy: none
+		sourceColumn: failed_banks
+
+	column failed_banks_flagged_early
+		dataType: int64
+		formatString: 0
+		lineageTag: ed4d16b0-6be2-5b8e-95b8-c01d75d2a39b
+		summarizeBy: none
+		sourceColumn: failed_banks_flagged_early
+
+	column detection_pct
+		dataType: double
+		formatString: 0.0
+		lineageTag: e21b2075-608a-5b44-a54d-378d6a494582
+		summarizeBy: none
+		sourceColumn: detection_pct
+
+	column flagged_bank_quarters
+		dataType: int64
+		formatString: #,0
+		lineageTag: abc7f639-dd87-5e50-99de-ec568e85d5ef
+		summarizeBy: none
+		sourceColumn: flagged_bank_quarters
+
+	column flagged_then_failed
+		dataType: int64
+		formatString: #,0
+		lineageTag: f546afc8-f994-5c4a-9c90-aa79216df3a5
+		summarizeBy: none
+		sourceColumn: flagged_then_failed
+
+	column precision_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: c68ccbc3-4aed-5f78-9aa1-0c26d9a5b184
+		summarizeBy: none
+		sourceColumn: precision_pct
+
+	column false_alarm_pct
+		dataType: double
+		formatString: 0.00
+		lineageTag: f973be26-e7c2-52f3-bb99-094a89cdf9ba
+		summarizeBy: none
+		sourceColumn: false_alarm_pct
+
+	partition Backtest = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "watchlist_backtest.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"min_rule_hits", "failed_banks", "failed_banks_flagged_early", "detection_pct", "flagged_bank_quarters", "flagged_then_failed", "precision_pct", "false_alarm_pct"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"min_rule_hits", Int64.Type}, {"failed_banks", Int64.Type}, {"failed_banks_flagged_early", Int64.Type}, {"detection_pct", type number}, {"flagged_bank_quarters", Int64.Type}, {"flagged_then_failed", Int64.Type}, {"precision_pct", type number}, {"false_alarm_pct", type number}})
+				in
+				    Typed

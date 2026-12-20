@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table _Measures
+ref table PeerBands
+ref table KPIs
+ref table Rules
+ref table Threshold
+ref table Insights
+ref table Banks
+ref table BankHistory
+ref table Quarters
+ref table PeerGroups
+ref table Categories
+ref table Financials
+ref table LoanBook
+ref table Watchlist
+ref table Failures
+ref table Percentiles
+ref table Signals
+ref table Backtest
+

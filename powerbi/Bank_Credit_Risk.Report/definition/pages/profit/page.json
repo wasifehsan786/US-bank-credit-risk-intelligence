@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "profit",
+  "displayName": "Earnings & capital",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "edfb7d5cc1405533a0f9",
+      "target": "1bb35b10c49853d6a365",
+      "type": "NoFilter"
+    },
+    {
+      "source": "edfb7d5cc1405533a0f9",
+      "target": "a9ca291ec54b57e68daa",
+      "type": "NoFilter"
+    },
+    {
+      "source": "edfb7d5cc1405533a0f9",
+      "target": "635113ec7fdf5f6796d8",
+      "type": "NoFilter"
+    },
+    {
+      "source": "edfb7d5cc1405533a0f9",
+      "target": "abc5d138367b5affa7dc",
+      "type": "NoFilter"
+    }
+  ]
+}

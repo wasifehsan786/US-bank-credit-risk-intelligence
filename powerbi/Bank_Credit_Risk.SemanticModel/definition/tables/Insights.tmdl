@@ -1,0 +1,14 @@
+table Insights
+	lineageTag: efb6217b-65b5-5eeb-ba89-3f35af49dfa0
+
+	column Key
+		dataType: int64
+		isDataTypeInferred
+		formatString: 0
+		lineageTag: 95801a9f-7d41-5d8e-b668-30f248fc588c
+		summarizeBy: none
+		sourceColumn: [Key]
+
+	partition Insights = calculated
+		mode: import
+		source = SELECTCOLUMNS ( GENERATESERIES ( 1, 4, 1 ), "Key", [Value] )

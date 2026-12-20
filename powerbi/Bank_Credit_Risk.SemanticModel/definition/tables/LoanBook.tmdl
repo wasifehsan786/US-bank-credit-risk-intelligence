@@ -1,0 +1,71 @@
+table LoanBook
+	lineageTag: 64b88d24-ceb6-5aca-92ae-2829553fc9dd
+
+	column cert
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 42015698-2586-5f56-98f1-35908af45faf
+		summarizeBy: none
+		sourceColumn: cert
+
+	column quarter_end
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		isHidden
+		lineageTag: e3defb9c-7f1e-5db7-b9fa-dc3d18fc5d51
+		summarizeBy: none
+		sourceColumn: quarter_end
+
+	column peer_group_id
+		dataType: int64
+		formatString: 0
+		isHidden
+		lineageTag: 0edbb192-2158-51b9-988e-9d3d47afba43
+		summarizeBy: none
+		sourceColumn: peer_group_id
+
+	column category_code
+		dataType: string
+		isHidden
+		lineageTag: caa0c56d-90b3-58d3-98b9-06560220f2f1
+		summarizeBy: none
+		sourceColumn: category_code
+
+	column balance
+		dataType: int64
+		formatString: #,0
+		lineageTag: fea857ef-87c4-542e-83b9-f2a2485c4f89
+		summarizeBy: sum
+		sourceColumn: balance
+
+	column noncurrent
+		dataType: double
+		formatString: #,0
+		lineageTag: 43b730a3-8b56-5de2-bec8-32c68cc32679
+		summarizeBy: sum
+		sourceColumn: noncurrent
+
+	column net_chargeoffs_q
+		dataType: double
+		formatString: #,0
+		lineageTag: 4cfba371-e560-5f41-a63f-44a707ea0829
+		summarizeBy: sum
+		sourceColumn: net_chargeoffs_q
+
+	column avg_balance_q
+		dataType: double
+		formatString: #,0
+		lineageTag: 9c2397a9-088f-5a51-8dbc-492b78d7168a
+		summarizeBy: sum
+		sourceColumn: avg_balance_q
+
+	partition LoanBook = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(Binary.Buffer(Web.Contents(MartsUrl & "fact_loan_quality.parquet"))),
+				    Kept = Table.SelectColumns(Source, {"cert", "quarter_end", "peer_group_id", "category_code", "balance", "noncurrent", "net_chargeoffs_q", "avg_balance_q"}),
+				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"quarter_end", type date}, {"peer_group_id", Int64.Type}, {"category_code", type text}, {"balance", Int64.Type}, {"noncurrent", type number}, {"net_chargeoffs_q", type number}, {"avg_balance_q", type number}})
+				in
+				    Typed
