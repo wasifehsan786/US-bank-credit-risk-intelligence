@@ -1148,12 +1148,12 @@ table _Measures
 		lineageTag: b72922ef-b0aa-5c1e-80b2-a8369a5cd0f3
 
 	/// Tile colour: share of the highest state's value.
-	measure 'Map Flagged Colour' = VAR st = SELECTEDVALUE ( StateTiles[State] ) VAR v = [Map Flagged] VAR mx = MAXX ( ALL ( StateTiles[State] ), [Map Flagged] ) VAR r = DIVIDE ( v, mx ) RETURN IF ( ISBLANK ( st ), "#10243F", IF ( ISBLANK ( v ) || v = 0, "#1B3556", IF ( r < 0.2, "#2E5F8F", IF ( r < 0.45, "#5B93C7", IF ( r < 0.7, "#E0A33B", "#D9443A" ) ) ) ) )
+	measure 'Map Flagged Colour' = VAR st = SELECTEDVALUE ( StateTiles[State] ) VAR v = [Map Flagged] VAR mx = MAXX ( ALL ( StateTiles ), [Map Flagged] ) VAR r = DIVIDE ( v, mx ) RETURN IF ( ISBLANK ( st ), "#10243F", IF ( ISBLANK ( v ) || v = 0, "#1B3556", IF ( r < 0.2, "#2E5F8F", IF ( r < 0.45, "#5B93C7", IF ( r < 0.7, "#E0A33B", "#D9443A" ) ) ) ) )
 		displayFolder: 8 Map
 		lineageTag: 839a05fb-69ca-5a77-849d-cc11703eee6b
 
 	/// Tile colour: share of the highest state's value.
-	measure 'Map Value Colour' = VAR st = SELECTEDVALUE ( StateTiles[State] ) VAR v = [Map Value] VAR mx = MAXX ( ALL ( StateTiles[State] ), [Map Value] ) VAR r = DIVIDE ( v, mx ) RETURN IF ( ISBLANK ( st ), "#10243F", IF ( ISBLANK ( v ) || v = 0, "#1B3556", IF ( r < 0.2, "#2E5F8F", IF ( r < 0.45, "#5B93C7", IF ( r < 0.7, "#E0A33B", "#D9443A" ) ) ) ) )
+	measure 'Map Value Colour' = VAR st = SELECTEDVALUE ( StateTiles[State] ) VAR v = [Map Value] VAR mx = MAXX ( ALL ( StateTiles ), [Map Value] ) VAR r = DIVIDE ( v, mx ) RETURN IF ( ISBLANK ( st ), "#10243F", IF ( ISBLANK ( v ) || v = 0, "#1B3556", IF ( r < 0.2, "#2E5F8F", IF ( r < 0.45, "#5B93C7", IF ( r < 0.7, "#E0A33B", "#D9443A" ) ) ) ) )
 		displayFolder: 8 Map
 		lineageTag: fe9b1be5-8069-574d-a4a0-a5655f8c0fb3
 

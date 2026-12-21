@@ -303,7 +303,7 @@
             "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "13D"
                 }
               }
             },
@@ -374,7 +374,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "61D"
+                  "Value": "56D"
                 }
               }
             }
