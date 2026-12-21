@@ -439,17 +439,17 @@ table _Measures
 		displayFolder: 5 Watchlist
 		lineageTag: 7e568578-9c34-5a9c-b6e4-02374466bd10
 
-	/// Reserves < noncurrent
+	/// Reserves < NPLs
 	measure 'W coverage' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_coverage] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 67b86190-e5b3-589b-b578-86168f2492a0
 
-	/// Charge-offs > size p90
+	/// Charge-offs > p90
 	measure 'W chargeoffs' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_chargeoffs] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 81d28d15-a199-555f-9bd1-369c56205d3b
 
-	/// Margin −0.5 pt in a year
+	/// Margin −0.5 pt
 	measure 'W margin' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_margin] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 91044aa3-9651-5978-b89c-e6fbf63551f4
@@ -1027,6 +1027,11 @@ table _Measures
 		displayFolder: 8 Map
 		lineageTag: be3a4775-9254-55e0-92bb-bd33f0ac9b2d
 
+	/// State code shown on its tile.
+	measure 'Tile Label' = VAR st = SELECTEDVALUE ( StateTiles[State] ) RETURN IF ( NOT ISBLANK ( st ), st, " " )
+		displayFolder: 8 Map
+		lineageTag: c15090f3-a00d-5232-86bd-d8cbd940b524
+
 	measure 'Q Assets $bn' = [Q Assets] / 1E9
 		formatString: $#,0.0
 		displayFolder: 8 Map
@@ -1071,13 +1076,13 @@ table _Measures
 		displayFolder: 8 Map
 		lineageTag: 1d81ac01-9109-51b6-946f-678511a695ff
 
-	measure 'Heat Noncurrent' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "noncurrent_rate" ) )
-		formatString: 0.0%
+	measure 'Heat Noncurrent' = IF ( MAX ( PeerBands[Id] ) > 0, 100 * CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "noncurrent_rate" ) )
+		formatString: 0.0
 		displayFolder: 8 Map
 		lineageTag: cbc24a3c-8ee4-5f25-b368-5a8738621983
 
-	measure 'Heat KPI' = VAR k = [Sel KPI] RETURN IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = k ) )
-		formatString: 0.0%
+	measure 'Heat KPI' = VAR k = [Sel KPI] RETURN IF ( MAX ( PeerBands[Id] ) > 0, 100 * CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = k ) )
+		formatString: 0.0
 		displayFolder: 8 Map
 		lineageTag: 335a7099-14c6-5e36-95fa-3bf4d9f8ee2e
 
@@ -1141,6 +1146,16 @@ table _Measures
 	measure 'Reg Tier1 Colour' = IF ( [Reg Tier1] < 0.08, "#D9443A", "#E6EDF5" )
 		displayFolder: 5 Watchlist
 		lineageTag: b72922ef-b0aa-5c1e-80b2-a8369a5cd0f3
+
+	/// Tile colour: share of the highest state's value.
+	measure 'Map Flagged Colour' = VAR st = SELECTEDVALUE ( StateTiles[State] ) VAR v = [Map Flagged] VAR mx = MAXX ( ALL ( StateTiles[State] ), [Map Flagged] ) VAR r = DIVIDE ( v, mx ) RETURN IF ( ISBLANK ( st ), "#10243F", IF ( ISBLANK ( v ) || v = 0, "#1B3556", IF ( r < 0.2, "#2E5F8F", IF ( r < 0.45, "#5B93C7", IF ( r < 0.7, "#E0A33B", "#D9443A" ) ) ) ) )
+		displayFolder: 8 Map
+		lineageTag: 839a05fb-69ca-5a77-849d-cc11703eee6b
+
+	/// Tile colour: share of the highest state's value.
+	measure 'Map Value Colour' = VAR st = SELECTEDVALUE ( StateTiles[State] ) VAR v = [Map Value] VAR mx = MAXX ( ALL ( StateTiles[State] ), [Map Value] ) VAR r = DIVIDE ( v, mx ) RETURN IF ( ISBLANK ( st ), "#10243F", IF ( ISBLANK ( v ) || v = 0, "#1B3556", IF ( r < 0.2, "#2E5F8F", IF ( r < 0.45, "#5B93C7", IF ( r < 0.7, "#E0A33B", "#D9443A" ) ) ) ) )
+		displayFolder: 8 Map
+		lineageTag: fe9b1be5-8069-574d-a4a0-a5655f8c0fb3
 
 	partition _Measures = m
 		mode: import

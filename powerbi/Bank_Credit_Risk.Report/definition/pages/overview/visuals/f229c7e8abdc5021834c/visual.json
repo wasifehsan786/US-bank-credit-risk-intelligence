@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "f229c7e8abdc5021834c",
   "position": {
-    "x": 766,
+    "x": 636,
     "y": 450,
     "z": 42000,
-    "width": 498,
+    "width": 628,
     "height": 258,
     "tabOrder": 42000
   },
@@ -421,7 +421,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "32D"
+                  "Value": "43D"
                 }
               }
             }
@@ -667,7 +667,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Median bank · average of the year's quarters · blue low → red high'"
+                  "Value": "'Median bank, % · average of the year's quarters · blue low → red high'"
                 }
               }
             },
