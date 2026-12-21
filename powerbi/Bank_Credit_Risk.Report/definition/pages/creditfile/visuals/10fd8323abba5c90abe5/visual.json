@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "10fd8323abba5c90abe5",
   "position": {
-    "x": 857,
-    "y": 180,
+    "x": 861,
+    "y": 114,
     "z": 25000,
-    "width": 187,
-    "height": 28,
+    "width": 180,
+    "height": 34,
     "tabOrder": 25000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Peer Tier1 L"
+                  "Property": "Bank Tier1 L"
                 }
               },
-              "queryRef": "_Measures.K Peer Tier1 L",
-              "nativeQueryRef": "K Peer Tier1 L"
+              "queryRef": "_Measures.Bank Tier1 L",
+              "nativeQueryRef": "Bank Tier1 L"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "19D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             }
@@ -185,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tier 1 leverage: comparison'"
+                  "Value": "'Tier 1 leverage'"
                 }
               }
             }

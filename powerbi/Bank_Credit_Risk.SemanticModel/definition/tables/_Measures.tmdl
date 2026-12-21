@@ -1,8 +1,8 @@
 table _Measures
 	lineageTag: a516ed39-4433-5750-b754-7928b2be75e0
 
-	/// Quarter picked, or the latest quarter when none is picked.
-	measure 'Sel Q' = IF ( HASONEVALUE ( Quarters[quarter_end] ), VALUES ( Quarters[quarter_end] ), CALCULATE ( MAX ( Quarters[quarter_end] ), ALL ( Quarters ) ) )
+	/// Quarter picked in the quarter slicer, or the latest quarter.
+	measure 'Sel Q' = IF ( HASONEVALUE ( QPick[Pick end] ), VALUES ( QPick[Pick end] ), CALCULATE ( MAX ( Quarters[quarter_end] ), ALL ( Quarters ) ) )
 		formatString: dd mmm yyyy
 		displayFolder: 0 Selection
 		lineageTag: 512b2aeb-f463-5d26-bcfa-92aa6e9ee8b0
@@ -522,7 +522,7 @@ table _Measures
 		displayFolder: 5 Watchlist
 		lineageTag: b9e3dce9-0cb2-5ac8-9a80-47bdcb5c5942
 
-	measure 'Sig Colour' = IF ( [Sig Hits] >= [Min Rules], "#1F1A17", "#A8432F" )
+	measure 'Sig Colour' = IF ( [Sig Hits] >= [Min Rules], "#E6EDF5", "#D9443A" )
 		displayFolder: 5 Watchlist
 		lineageTag: d5e90d1c-a474-565f-852f-248f89257237
 
@@ -609,7 +609,7 @@ table _Measures
 		displayFolder: 6 Bank
 		lineageTag: 9c4b670a-8f16-5536-9557-236536e02d55
 
-	measure 'Percentile Colour' = VAR p = [Bank Percentile] VAR up = SELECTEDVALUE ( KPIs[Higher is riskier] ) VAR risk = IF ( up = 1, p, 1 - p ) RETURN IF ( risk >= 0.9, "#A8432F", IF ( risk >= 0.75, "#C8963E", "#1F1A17" ) )
+	measure 'Percentile Colour' = VAR p = [Bank Percentile] VAR up = SELECTEDVALUE ( KPIs[Higher is riskier] ) VAR risk = IF ( up = 1, p, 1 - p ) RETURN IF ( risk >= 0.9, "#D9443A", IF ( risk >= 0.75, "#E0A33B", "#E6EDF5" ) )
 		displayFolder: 6 Bank
 		lineageTag: 45f4d472-8b9b-5a7c-a68e-295f3ae2897f
 
@@ -678,7 +678,7 @@ table _Measures
 		displayFolder: 6 Bank
 		lineageTag: 6c1acf84-6695-5ad6-939d-40b37d8baf41
 
-	measure 'Rule History Colour' = IF ( [Rule History] = "●", "#A8432F", "#A39886" )
+	measure 'Rule History Colour' = IF ( [Rule History] = "●", "#D9443A", "#5C7391" )
 		displayFolder: 6 Bank
 		lineageTag: 0333ef8d-03ee-540a-9dd2-b1cd6be068f6
 
@@ -698,7 +698,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 9d1f83c2-f829-54e8-9215-a775f29d32e9
 
-	measure 'K Noncurrent Colour' = VAR d = ( [Q Noncurrent] ) - ( [QY Noncurrent] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+	measure 'K Noncurrent Colour' = VAR d = ( [Q Noncurrent] ) - ( [QY Noncurrent] ) RETURN IF ( ABS ( d ) < 0.0001, "#8BA0BA", IF ( d > 0, "#D9443A", "#4CB782" ) )
 		displayFolder: 9 Text
 		lineageTag: 26e5b20b-bc05-5a61-99ea-396a9587e8df
 
@@ -706,7 +706,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 3909e964-f8e2-5cee-954c-b50d2e192f56
 
-	measure 'K NCO Colour' = VAR d = ( [Q NCO] ) - ( [QY NCO] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+	measure 'K NCO Colour' = VAR d = ( [Q NCO] ) - ( [QY NCO] ) RETURN IF ( ABS ( d ) < 0.0001, "#8BA0BA", IF ( d > 0, "#D9443A", "#4CB782" ) )
 		displayFolder: 9 Text
 		lineageTag: 1ba57258-f1be-5f6c-ade9-df736cb3a76f
 
@@ -714,7 +714,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 77997a84-ba4f-53ea-bb0b-191ef12c56f6
 
-	measure 'K ROA Colour' = VAR d = ( [Q ROA] ) - ( [QY ROA] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#7A9A6B", "#A8432F" ) )
+	measure 'K ROA Colour' = VAR d = ( [Q ROA] ) - ( [QY ROA] ) RETURN IF ( ABS ( d ) < 0.0001, "#8BA0BA", IF ( d > 0, "#4CB782", "#D9443A" ) )
 		displayFolder: 9 Text
 		lineageTag: 88151fcf-fd85-50ef-9d8f-33c3f482f579
 
@@ -722,7 +722,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 6a2cb9e5-70dc-5928-94b3-91c4e0e2d1eb
 
-	measure 'K Early Colour' = VAR d = ( [Q Early] ) - ( [QY Early] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+	measure 'K Early Colour' = VAR d = ( [Q Early] ) - ( [QY Early] ) RETURN IF ( ABS ( d ) < 0.0001, "#8BA0BA", IF ( d > 0, "#D9443A", "#4CB782" ) )
 		displayFolder: 9 Text
 		lineageTag: 90273d83-b316-5220-90b3-f02c54e6365d
 
@@ -730,7 +730,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 7485d1f5-32c4-56f0-b1a0-9fa3c350c692
 
-	measure 'K Capital Colour' = VAR d = ( [Q Capital] ) - ( [QY Capital] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#7A9A6B", "#A8432F" ) )
+	measure 'K Capital Colour' = VAR d = ( [Q Capital] ) - ( [QY Capital] ) RETURN IF ( ABS ( d ) < 0.0001, "#8BA0BA", IF ( d > 0, "#4CB782", "#D9443A" ) )
 		displayFolder: 9 Text
 		lineageTag: 921979f9-7e75-576f-89f2-32ce04824c2a
 
@@ -738,7 +738,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 95c61f78-1399-5982-b5ce-bc45f7df02a9
 
-	measure 'K NIM Colour' = VAR d = ( [Q NIM] ) - ( [QY NIM] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#7A9A6B", "#A8432F" ) )
+	measure 'K NIM Colour' = VAR d = ( [Q NIM] ) - ( [QY NIM] ) RETURN IF ( ABS ( d ) < 0.0001, "#8BA0BA", IF ( d > 0, "#4CB782", "#D9443A" ) )
 		displayFolder: 9 Text
 		lineageTag: cf983d0f-4acc-5e93-9cf7-359447faf382
 
@@ -746,7 +746,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: a3ca1bf4-2df3-5f94-8e86-d528f8a52fa7
 
-	measure 'K CRE Colour' = VAR d = ( [Q CRE Noncurrent] ) - ( [QY CRE Noncurrent] ) RETURN IF ( ABS ( d ) < 0.0001, "#6B6259", IF ( d > 0, "#A8432F", "#7A9A6B" ) )
+	measure 'K CRE Colour' = VAR d = ( [Q CRE Noncurrent] ) - ( [QY CRE Noncurrent] ) RETURN IF ( ABS ( d ) < 0.0001, "#8BA0BA", IF ( d > 0, "#D9443A", "#4CB782" ) )
 		displayFolder: 9 Text
 		lineageTag: fb4e4be5-ee08-5971-a03d-307b83d1d6a7
 
@@ -811,7 +811,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: bb7c193f-4952-5f62-9175-31c07c5bcce3
 
-	measure 'K Bank Hits Colour' = IF ( [Bank Hits] >= 3, "#A8432F", "#1F1A17" )
+	measure 'K Bank Hits Colour' = IF ( [Bank Hits] >= 3, "#D9443A", "#E6EDF5" )
 		displayFolder: 9 Text
 		lineageTag: 55c0bb65-fbfd-5acc-86ac-45bde1cb1bd8
 
@@ -835,7 +835,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 1fd9d59c-7625-53dc-838e-465707114e95
 
-	measure 'Bank Status Colour' = CALCULATE ( IF ( SELECTEDVALUE ( Banks[has_failed] ), "#A8432F", "#6B6259" ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
+	measure 'Bank Status Colour' = CALCULATE ( IF ( SELECTEDVALUE ( Banks[has_failed] ), "#D9443A", "#8BA0BA" ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
 		displayFolder: 9 Text
 		lineageTag: 5f3ec07b-973c-5785-a461-950ac76dd6be
 
@@ -910,6 +910,237 @@ table _Measures
 	measure 'Insight Overview' = SWITCH ( SELECTEDVALUE ( Insights[Key] ), 1, "In " & [Sel Q Label] & ", " & FORMAT ( [Q Flagged], "#,0" ) & " of " & FORMAT ( [Q Banks], "#,0" ) & " banks broke " & [Min Rules] & " or more watchlist rules; they hold " & ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) ) & " of assets.", 2, "Noncurrent loans are " & FORMAT ( [Q Noncurrent], "0.00%" ) & " of loans (" & FORMAT ( [QY Noncurrent], "0.00%" ) & " a year earlier); commercial real estate " & FORMAT ( [Q CRE Noncurrent], "0.00%" ) & ".", 3, "Back-test on " & [BT Failed] & " failures since 2015: at " & [Min Rules] & "+ rules, " & FORMAT ( [BT Detection], "0.0%" ) & " were flagged 2–8 quarters ahead, with " & FORMAT ( [BT False Alarm], "0.0%" ) & " of other bank-quarters flagged.", 4, "SVB and Signature broke 3+ rules in 2021 but only 2 before their 2023 runs; First Republic never more than 1." )
 		displayFolder: 9 Text
 		lineageTag: 5f24dff9-be24-5385-9812-a417415a751a
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Banks' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Banks Filing] )
+		formatString: #,0
+		displayFolder: 7 Sparklines
+		lineageTag: 1671ba78-4f83-5607-9224-bcdcbfe827c6
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Assets' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Assets] )
+		formatString: $#,0
+		displayFolder: 7 Sparklines
+		lineageTag: bc8bcff3-b8c3-5137-9b4b-622081cec514
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Noncurrent' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Noncurrent Rate] )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: 30097ab1-0cae-5c4c-b586-7ca6d75e5f3a
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark NCO' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [NCO Rate] )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: 8de5f8da-66b0-589e-b327-ba076cb12feb
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark ROA' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [ROA] )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: f42560e0-2e8d-5c3b-a43f-b78b6ba22f5f
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Flagged' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Flagged Banks] )
+		formatString: #,0
+		displayFolder: 7 Sparklines
+		lineageTag: 3c2bca17-87ce-5242-963e-5054186601da
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Early' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Early Delinquency] )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: f54e451b-8e72-5a90-ac21-bb8f57532003
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark CRE' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), CALCULATE ( [Cat Noncurrent], Categories[category_group] = "Commercial real estate" ) )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: da2e35e6-3723-5e71-b2ea-7c798e485fa5
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Coverage' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Coverage] )
+		formatString: 0%
+		displayFolder: 7 Sparklines
+		lineageTag: ab4f9228-9259-520b-bf55-9700628be084
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark NIM' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [NIM] )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: 3cf96df7-6805-570b-a8ca-4e47d095d54e
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Capital' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Capital Ratio] )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: b5df99e5-1a57-5ff1-b5ed-40d6c04af678
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Uninsured' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), [Uninsured Share] )
+		formatString: 0%
+		displayFolder: 7 Sparklines
+		lineageTag: d257449b-50db-58a2-9ef3-da36927a7131
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark Efficiency' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "efficiency_ratio", Percentiles[peer_group_id] = 0 ) )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: aada63e2-27b8-5a73-b001-453855c625db
+
+	/// Last 12 quarters up to the quarter picked.
+	measure 'Spark LTD' = VAR q = MAX ( Quarters[quarter_end] ) VAR s = [Sel Q] RETURN IF ( q <= s && q > EOMONTH ( s, -36 ), CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "loan_to_deposit", Percentiles[peer_group_id] = 0 ) )
+		formatString: 0.00%
+		displayFolder: 7 Sparklines
+		lineageTag: 681658f6-a890-5fae-93ae-5f9ccb530257
+
+	measure 'Tile X' = MAX ( StateTiles[Col] )
+		formatString: 0
+		displayFolder: 8 Map
+		lineageTag: d7661bd1-4cae-52c0-9154-38714c4b639b
+
+	measure 'Tile Y' = - MAX ( StateTiles[Row] )
+		formatString: 0
+		displayFolder: 8 Map
+		lineageTag: 69d4dd73-a8c4-596a-b68f-5aecec5a388a
+
+	measure 'Tile Size' = IF ( NOT ISEMPTY ( StateTiles ), 1 )
+		formatString: 0
+		displayFolder: 8 Map
+		lineageTag: 6f7f552f-e85b-50d0-83dd-a9fee7f64c7c
+
+	/// Failures since 2015 of banks headquartered in the state.
+	measure 'State Failures' = COUNTROWS ( Failures )
+		formatString: 0
+		displayFolder: 8 Map
+		lineageTag: e5d6f52a-4049-5481-b268-dfc6cdc27ae9
+
+	/// The measure picked for the state map.
+	measure 'Map Value' = SWITCH ( SELECTEDVALUE ( MapMeasures[Map measure], "Watchlisted banks" ), "Watchlisted banks", [Q Flagged], "Noncurrent rate", [Q Noncurrent], "Failures since 2015", COALESCE ( [State Failures], 0 ), "Banks filing", [Q Banks], "Assets ($bn)", [Q Assets] / 1E9 )
+		formatString: #,0.##
+		displayFolder: 8 Map
+		lineageTag: ba66e0a7-8472-5b46-aafc-d2bc2807fbde
+
+	measure 'Map Flagged' = COALESCE ( [Q Flagged], 0 )
+		formatString: #,0
+		displayFolder: 8 Map
+		lineageTag: be3a4775-9254-55e0-92bb-bd33f0ac9b2d
+
+	measure 'Q Assets $bn' = [Q Assets] / 1E9
+		formatString: $#,0.0
+		displayFolder: 8 Map
+		lineageTag: 89da4c7c-cf56-5c73-a974-ce88bdfa78f0
+
+	/// Assets of watchlisted banks, $ billions.
+	measure 'Q Flagged Assets $bn' = [Q Flagged Assets] / 1E9
+		formatString: $#,0.0
+		displayFolder: 8 Map
+		lineageTag: 917e1813-5d8c-5d47-bd9e-1e0fe7af3306
+
+	measure 'T Map' = "Watchlisted banks by state · " & [Sel Q Label]
+		displayFolder: 9 Titles
+		lineageTag: 5056aba5-56b9-5aea-9a48-8f769db942df
+
+	measure 'T Map States' = SELECTEDVALUE ( MapMeasures[Map measure], "Watchlisted banks" ) & " by state · " & [Sel Q Label]
+		displayFolder: 9 Titles
+		lineageTag: 91b14e1f-bf7f-5902-8f07-b1517cc76b53
+
+	measure 'T Quad' = "Risk quadrant · every bank"
+		displayFolder: 9 Titles
+		lineageTag: 31a65ce4-59dc-55fa-b2a0-c3d718e67913
+
+	measure 'Quad Noncurrent' = AVERAGE ( Financials[noncurrent_rate] )
+		formatString: 0.00%
+		displayFolder: 8 Map
+		lineageTag: ac862a28-fe15-5303-b9dc-c1f89596bd4d
+
+	measure 'Quad Tier1' = AVERAGE ( Financials[tier1_leverage] )
+		formatString: 0.00%
+		displayFolder: 8 Map
+		lineageTag: 54353c93-a28b-572b-b4dc-5c498eaaf22f
+
+	/// Total assets, $ billions.
+	measure 'Quad Assets' = SUM ( Financials[total_assets] ) / 1E6
+		formatString: $#,0.0
+		displayFolder: 8 Map
+		lineageTag: adb54d3b-a7c4-5e54-aca1-ca66d514ed86
+
+	measure 'Quad Hits' = SUM ( Watchlist[rule_hits] )
+		formatString: 0
+		displayFolder: 8 Map
+		lineageTag: 1d81ac01-9109-51b6-946f-678511a695ff
+
+	measure 'Heat Noncurrent' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "noncurrent_rate" ) )
+		formatString: 0.0%
+		displayFolder: 8 Map
+		lineageTag: cbc24a3c-8ee4-5f25-b368-5a8738621983
+
+	measure 'Heat KPI' = VAR k = [Sel KPI] RETURN IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = k ) )
+		formatString: 0.0%
+		displayFolder: 8 Map
+		lineageTag: 335a7099-14c6-5e36-95fa-3bf4d9f8ee2e
+
+	measure 'Now roa' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "roa" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: 0.00%
+		displayFolder: 8 Map
+		lineageTag: ed277373-edf6-57e6-8dc5-12ea334bc51a
+
+	measure 'Now nim' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "nim" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: 0.00%
+		displayFolder: 8 Map
+		lineageTag: 670a10ec-78fd-5d83-8f7e-b54eedfd5eb9
+
+	measure 'Now efficiency_ratio' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "efficiency_ratio" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: 0.00%
+		displayFolder: 8 Map
+		lineageTag: 4fc98d79-8737-5b87-a509-e94230d7738e
+
+	measure 'Now tier1_leverage' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "tier1_leverage" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: 0.00%
+		displayFolder: 8 Map
+		lineageTag: 7fb246e4-a12b-5bbd-8fcc-f59e570c5502
+
+	measure 'Now loan_to_deposit' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( CALCULATE ( AVERAGE ( Percentiles[p50] ), Percentiles[kpi] = "loan_to_deposit" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: 0.00%
+		displayFolder: 8 Map
+		lineageTag: dbf5227f-28fa-5d29-a1b4-0fab8894d886
+
+	measure 'Now Banks' = IF ( MAX ( PeerBands[Id] ) > 0, CALCULATE ( CALCULATE ( MAX ( Percentiles[banks] ), Percentiles[kpi] = "roa" ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: #,0
+		displayFolder: 8 Map
+		lineageTag: ead59ab3-409c-51b9-9cd8-41b2068f6d95
+
+	measure 'T Heat' = "Median bank · " & LOWER ( [Sel KPI Label] ) & " by size group and year"
+		displayFolder: 9 Titles
+		lineageTag: 8ff8d3d9-210d-59c5-bcc8-161b53732ead
+
+	measure 'T Now' = "Median bank by size group · " & [Sel Q Label]
+		displayFolder: 9 Titles
+		lineageTag: 40904dd5-ba25-5977-a464-22b3b6c15fa5
+
+	measure 'Reg Hits' = VAR h = [W Hits] RETURN IF ( h >= [Min Rules], h )
+		formatString: 0
+		displayFolder: 5 Watchlist
+		lineageTag: f3e62711-b76e-5a27-bf7d-d3654467391d
+
+	measure 'Reg NPL' = IF ( [W Hits] >= [Min Rules], CALCULATE ( AVERAGE ( Financials[noncurrent_rate] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: 0.00%
+		displayFolder: 5 Watchlist
+		lineageTag: feda2b09-6fe3-52d0-896a-573626352bb7
+
+	measure 'Reg Tier1' = IF ( [W Hits] >= [Min Rules], CALCULATE ( AVERAGE ( Financials[tier1_leverage] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) )
+		formatString: 0.00%
+		displayFolder: 5 Watchlist
+		lineageTag: d5503b4a-aeff-5608-976e-8dd7297eeb51
+
+	measure 'Reg NPL Colour' = IF ( [Reg NPL] > 0.03, "#D9443A", "#E6EDF5" )
+		displayFolder: 5 Watchlist
+		lineageTag: 6d5112e8-180e-5a07-b8dc-11093017e0d0
+
+	measure 'Reg Tier1 Colour' = IF ( [Reg Tier1] < 0.08, "#D9443A", "#E6EDF5" )
+		displayFolder: 5 Watchlist
+		lineageTag: b72922ef-b0aa-5c1e-80b2-a8369a5cd0f3
 
 	partition _Measures = m
 		mode: import

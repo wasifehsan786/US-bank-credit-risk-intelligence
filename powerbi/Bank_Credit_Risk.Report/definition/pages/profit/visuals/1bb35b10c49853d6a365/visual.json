@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "1bb35b10c49853d6a365",
   "position": {
-    "x": 646,
-    "y": 222,
+    "x": 955,
+    "y": 106,
     "z": 31000,
-    "width": 610,
-    "height": 235,
+    "width": 92,
+    "height": 44,
     "tabOrder": 31000
   },
   "visual": {
@@ -31,25 +31,6 @@
             }
           ]
         },
-        "Series": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "PeerBands"
-                    }
-                  },
-                  "Property": "Size band"
-                }
-              },
-              "queryRef": "PeerBands.Size band",
-              "nativeQueryRef": "Size band",
-              "displayName": "Size group"
-            }
-          ]
-        },
         "Y": {
           "projections": [
             {
@@ -60,12 +41,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Size Median nim"
+                  "Property": "Spark LTD"
                 }
               },
-              "queryRef": "_Measures.Size Median nim",
-              "nativeQueryRef": "Size Median nim",
-              "displayName": "Median bank"
+              "queryRef": "_Measures.Spark LTD",
+              "nativeQueryRef": "Spark LTD"
             }
           ]
         }
@@ -78,7 +58,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -94,7 +74,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -133,7 +113,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -155,7 +135,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -171,7 +151,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -187,7 +167,7 @@
             "gridlineShow": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -196,7 +176,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -234,7 +214,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -272,7 +252,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -289,161 +269,12 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C9B79C'"
+                      "Value": "'#5B93C7'"
                     }
                   }
                 }
               }
             }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "PeerBands"
-                          }
-                        },
-                        "Property": "Size band"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Under $1B'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#8C7A64'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "PeerBands"
-                          }
-                        },
-                        "Property": "Size band"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'$1B-$10B'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#4A3F35'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "PeerBands"
-                          }
-                        },
-                        "Property": "Size band"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'$10B-$100B'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
-          }
-        },
-        {
-          "properties": {
-            "fill": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B1E2E'"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "scopeId": {
-                  "Comparison": {
-                    "ComparisonKind": 0,
-                    "Left": {
-                      "Column": {
-                        "Expression": {
-                          "SourceRef": {
-                            "Entity": "PeerBands"
-                          }
-                        },
-                        "Property": "Size band"
-                      }
-                    },
-                    "Right": {
-                      "Literal": {
-                        "Value": "'Over $100B'"
-                      }
-                    }
-                  }
-                }
-              }
-            ]
           }
         }
       ],
@@ -453,7 +284,7 @@
             "strokeWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "1.8D"
+                  "Value": "1.6D"
                 }
               }
             },
@@ -475,25 +306,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
-                }
-              }
-            },
-            "transparency": {
-              "expr": {
-                "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
             }
@@ -506,32 +319,33 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
-            },
-            "color": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#D9D2C3'"
-                    }
-                  }
-                }
-              }
-            },
-            "radius": {
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "false"
                 }
               }
-            },
-            "width": {
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
               "expr": {
                 "Literal": {
-                  "Value": "1D"
+                  "Value": "false"
                 }
               }
             }
@@ -557,100 +371,41 @@
             "top": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "0D"
                 }
               }
             },
             "bottom": {
               "expr": {
                 "Literal": {
-                  "Value": "6D"
+                  "Value": "0D"
                 }
               }
             },
             "left": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "0D"
                 }
               }
             },
             "right": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "0D"
                 }
               }
             }
           }
         }
       ],
-      "visualHeader": [
+      "visualTooltip": [
         {
           "properties": {
             "show": {
               "expr": {
                 "Literal": {
                   "Value": "true"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "title": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Net interest margin'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "12D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "bold": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
                 }
               }
             }
@@ -663,7 +418,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net interest margin: median bank by size group over time'"
+                  "Value": "'Loan-to-deposit: last 12 quarters'"
                 }
               }
             }

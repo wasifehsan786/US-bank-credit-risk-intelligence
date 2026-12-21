@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "66b2b5c00075582ebdc3",
   "position": {
-    "x": 28,
-    "y": 180,
+    "x": 22,
+    "y": 114,
     "z": 9000,
-    "width": 187,
-    "height": 28,
+    "width": 180,
+    "height": 34,
     "tabOrder": 9000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Bank Q"
+                  "Property": "K Bank Assets"
                 }
               },
-              "queryRef": "_Measures.K Bank Q",
-              "nativeQueryRef": "K Bank Q"
+              "queryRef": "_Measures.K Bank Assets",
+              "nativeQueryRef": "K Bank Assets"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "19D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             }
@@ -185,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total assets: comparison'"
+                  "Value": "'Total assets'"
                 }
               }
             }

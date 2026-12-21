@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "6d6420ca53d95f8f84b6",
   "position": {
-    "x": 842,
-    "y": 222,
+    "x": 856,
+    "y": 186,
     "z": 32000,
-    "width": 414,
-    "height": 482,
+    "width": 408,
+    "height": 522,
     "tabOrder": 32000
   },
   "visual": {
@@ -58,7 +58,7 @@
               },
               "queryRef": "_Measures.Peer Median Latest",
               "nativeQueryRef": "Peer Median Latest",
-              "displayName": "Size-group median"
+              "displayName": "Median"
             },
             {
               "field": {
@@ -73,7 +73,7 @@
               },
               "queryRef": "_Measures.Bank Percentile",
               "nativeQueryRef": "Bank Percentile",
-              "displayName": "Percentile"
+              "displayName": "Pctile"
             }
           ]
         }
@@ -113,7 +113,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -124,7 +124,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -135,7 +135,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -156,8 +156,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'Percentile Colour'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Percentile Colour"
                     }
                   }
                 }
@@ -177,10 +182,14 @@
         },
         {
           "properties": {
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#C9A227'"
+                    }
+                  }
                 }
               }
             }
@@ -212,7 +221,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -230,7 +239,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -255,7 +264,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#C9A227'"
                     }
                   }
                 }
@@ -286,7 +295,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -297,7 +306,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -321,7 +330,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -353,7 +362,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -415,7 +424,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "70D"
+                  "Value": "72D"
                 }
               }
             }
@@ -429,7 +438,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "82D"
+                  "Value": "72D"
                 }
               }
             }
@@ -443,7 +452,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "72D"
+                  "Value": "64D"
                 }
               }
             }
@@ -470,7 +479,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -501,7 +510,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -510,7 +519,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "4D"
                 }
               }
             },
@@ -580,6 +589,39 @@
                   "Value": "true"
                 }
               }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10243F'"
+                    }
+                  }
+                }
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8BA0BA'"
+                    }
+                  }
+                }
+              }
+            },
+            "border": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10243F'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -609,7 +651,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -618,7 +660,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -627,14 +669,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -661,14 +703,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Percentile: share of same-size banks below · red = riskiest 10%'"
+                  "Value": "'Pctile = share of same-size banks below · red = riskiest 10%'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -677,7 +719,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }

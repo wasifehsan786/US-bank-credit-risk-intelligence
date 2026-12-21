@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "a19c5d05c637598594d8",
   "position": {
-    "x": 646,
-    "y": 222,
+    "x": 16,
+    "y": 186,
     "z": 31000,
-    "width": 610,
-    "height": 226,
+    "width": 619,
+    "height": 254,
     "tabOrder": 31000
   },
   "visual": {
@@ -41,11 +41,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Bank Tier1"
+                  "Property": "Bank Noncurrent"
                 }
               },
-              "queryRef": "_Measures.Bank Tier1",
-              "nativeQueryRef": "Bank Tier1",
+              "queryRef": "_Measures.Bank Noncurrent",
+              "nativeQueryRef": "Bank Noncurrent",
               "displayName": "This bank"
             },
             {
@@ -56,11 +56,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Peer Tier1"
+                  "Property": "Peer Noncurrent"
                 }
               },
-              "queryRef": "_Measures.Peer Tier1",
-              "nativeQueryRef": "Peer Tier1",
+              "queryRef": "_Measures.Peer Noncurrent",
+              "nativeQueryRef": "Peer Noncurrent",
               "displayName": "Size-group median"
             }
           ]
@@ -90,7 +90,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -129,7 +129,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -167,7 +167,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -192,7 +192,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -230,7 +230,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -268,7 +268,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -285,7 +285,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B1E2E'"
+                      "Value": "'#C9A227'"
                     }
                   }
                 }
@@ -293,7 +293,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Bank Tier1"
+            "metadata": "_Measures.Bank Noncurrent"
           }
         },
         {
@@ -303,7 +303,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -311,7 +311,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Peer Tier1"
+            "metadata": "_Measures.Peer Noncurrent"
           }
         }
       ],
@@ -334,7 +334,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Bank Tier1"
+            "metadata": "_Measures.Bank Noncurrent"
           }
         },
         {
@@ -362,7 +362,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Peer Tier1"
+            "metadata": "_Measures.Peer Noncurrent"
           }
         }
       ]
@@ -383,7 +383,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -414,7 +414,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -423,7 +423,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "4D"
                 }
               }
             },
@@ -493,6 +493,39 @@
                   "Value": "true"
                 }
               }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10243F'"
+                    }
+                  }
+                }
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8BA0BA'"
+                    }
+                  }
+                }
+              }
+            },
+            "border": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10243F'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -510,14 +543,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tier 1 leverage ratio'"
+                  "Value": "'Noncurrent loan rate'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -526,7 +559,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -535,14 +568,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -569,14 +602,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'8% is the watchlist line'"
+                  "Value": "'3% is the watchlist line'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -585,7 +618,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -614,7 +647,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tier 1 leverage of the bank and its size-group median'"
+                  "Value": "'Noncurrent loan rate of the bank and its size-group median'"
                 }
               }
             }

@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "c902f3e99f7f55f3a47f",
   "position": {
-    "x": 277,
-    "y": 180,
+    "x": 274,
+    "y": 114,
     "z": 15000,
-    "width": 229,
-    "height": 28,
+    "width": 222,
+    "height": 34,
     "tabOrder": 15000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Flag Assets Detail"
+                  "Property": "K Flag Assets"
                 }
               },
-              "queryRef": "_Measures.K Flag Assets Detail",
-              "nativeQueryRef": "K Flag Assets Detail"
+              "queryRef": "_Measures.K Flag Assets",
+              "nativeQueryRef": "K Flag Assets"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "19D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             }
@@ -185,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Their assets: comparison'"
+                  "Value": "'Their assets'"
                 }
               }
             }

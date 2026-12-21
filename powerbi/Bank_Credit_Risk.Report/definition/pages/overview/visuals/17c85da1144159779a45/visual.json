@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "17c85da1144159779a45",
   "position": {
-    "x": 1065,
-    "y": 180,
+    "x": 861,
+    "y": 146,
     "z": 31000,
-    "width": 187,
-    "height": 28,
+    "width": 188,
+    "height": 24,
     "tabOrder": 31000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Flagged Detail"
+                  "Property": "K CRE Detail"
                 }
               },
-              "queryRef": "_Measures.K Flagged Detail",
-              "nativeQueryRef": "K Flagged Detail"
+              "queryRef": "_Measures.K CRE Detail",
+              "nativeQueryRef": "K CRE Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#6B6259'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K CRE Colour"
                     }
                   }
                 }
@@ -185,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'On the watchlist: comparison'"
+                  "Value": "'CRE noncurrent: comparison'"
                 }
               }
             }

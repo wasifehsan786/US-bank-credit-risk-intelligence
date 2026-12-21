@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "823692d17d3c5cd9bb7c",
   "position": {
-    "x": 658,
-    "y": 128,
+    "x": 655,
+    "y": 97,
     "z": 20000,
-    "width": 171,
-    "height": 20,
+    "width": 180,
+    "height": 18,
     "tabOrder": 20000
   },
   "visual": {
@@ -22,8 +22,8 @@
                     "value": "RETURN ON ASSETS",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#6B6259"
+                      "fontSize": "7pt",
+                      "color": "#8BA0BA"
                     }
                   }
                 ],

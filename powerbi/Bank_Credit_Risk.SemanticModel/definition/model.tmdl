@@ -12,6 +12,9 @@ ref table KPIs
 ref table Rules
 ref table Threshold
 ref table Insights
+ref table QPick
+ref table StateTiles
+ref table MapMeasures
 ref table Banks
 ref table BankHistory
 ref table Quarters

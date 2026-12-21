@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "bbc0c76de691578dac38",
   "position": {
-    "x": 774,
-    "y": 180,
+    "x": 777,
+    "y": 114,
     "z": 23000,
-    "width": 229,
-    "height": 28,
+    "width": 222,
+    "height": 34,
     "tabOrder": 23000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K False Detail"
+                  "Property": "BT False Alarm"
                 }
               },
-              "queryRef": "_Measures.K False Detail",
-              "nativeQueryRef": "K False Detail"
+              "queryRef": "_Measures.BT False Alarm",
+              "nativeQueryRef": "BT False Alarm"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "19D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -58,7 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             }
@@ -185,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'False alarm rate: comparison'"
+                  "Value": "'False alarm rate'"
                 }
               }
             }

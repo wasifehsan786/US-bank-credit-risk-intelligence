@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "4534a415fb6959688f98",
   "position": {
-    "x": 36,
-    "y": 128,
+    "x": 26,
+    "y": 97,
     "z": 9000,
-    "width": 213,
-    "height": 20,
+    "width": 222,
+    "height": 18,
     "tabOrder": 9000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "BANKS ON THE WATCHLIST",
+                    "value": "ON THE WATCHLIST",
                     "textStyle": {
                       "fontFamily": "Segoe UI Semibold",
-                      "fontSize": "8pt",
-                      "color": "#6B6259"
+                      "fontSize": "7pt",
+                      "color": "#8BA0BA"
                     }
                   }
                 ],

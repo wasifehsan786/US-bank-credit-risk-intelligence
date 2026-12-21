@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "01ba291ab3e757a8bf8e",
   "position": {
-    "x": 24,
-    "y": 222,
+    "x": 16,
+    "y": 186,
     "z": 31000,
-    "width": 806,
-    "height": 482,
+    "width": 830,
+    "height": 522,
     "tabOrder": 31000
   },
   "visual": {
@@ -150,7 +150,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -189,7 +189,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -227,7 +227,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -252,7 +252,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -290,7 +290,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -328,7 +328,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -345,7 +345,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C9B79C'"
+                      "Value": "'#2E5F8F'"
                     }
                   }
                 }
@@ -363,7 +363,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8C7A64'"
+                      "Value": "'#5B93C7'"
                     }
                   }
                 }
@@ -381,7 +381,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -399,7 +399,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#8C7A64'"
+                      "Value": "'#5B93C7'"
                     }
                   }
                 }
@@ -417,7 +417,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#C9B79C'"
+                      "Value": "'#2E5F8F'"
                     }
                   }
                 }
@@ -435,7 +435,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B1E2E'"
+                      "Value": "'#C9A227'"
                     }
                   }
                 }
@@ -620,7 +620,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#FFFFFF'"
+                      "Value": "'#10243F'"
                     }
                   }
                 }
@@ -651,7 +651,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#D9D2C3'"
+                      "Value": "'#1E3A5F'"
                     }
                   }
                 }
@@ -660,7 +660,7 @@
             "radius": {
               "expr": {
                 "Literal": {
-                  "Value": "0D"
+                  "Value": "4D"
                 }
               }
             },
@@ -730,6 +730,39 @@
                   "Value": "true"
                 }
               }
+            },
+            "background": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10243F'"
+                    }
+                  }
+                }
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8BA0BA'"
+                    }
+                  }
+                }
+              }
+            },
+            "border": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#10243F'"
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -759,7 +792,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "11D"
                 }
               }
             },
@@ -768,7 +801,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -777,14 +810,14 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             },
             "bold": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -811,14 +844,14 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Dotted: 10th/90th · dashed: 25th/75th · black: median · red: the bank'"
+                  "Value": "'Gold = the bank · white = size-group median · blue bands = 10th–90th percentile'"
                 }
               }
             },
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -827,7 +860,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B6259'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }

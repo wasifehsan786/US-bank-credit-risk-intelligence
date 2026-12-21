@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "548f708c2f3559699b7d",
   "position": {
-    "x": 650,
+    "x": 441,
     "y": 146,
     "z": 20000,
-    "width": 187,
-    "height": 38,
+    "width": 188,
+    "height": 24,
     "tabOrder": 20000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Capital"
+                  "Property": "K Median Detail"
                 }
               },
-              "queryRef": "_Measures.Q Capital",
-              "nativeQueryRef": "Q Capital"
+              "queryRef": "_Measures.K Median Detail",
+              "nativeQueryRef": "K Median Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "8D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#8BA0BA'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Tier 1 capital / assets'"
+                  "Value": "'Efficiency ratio: comparison'"
                 }
               }
             }

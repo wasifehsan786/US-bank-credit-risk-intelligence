@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "fc53885334bf5cbd8db5",
   "position": {
-    "x": 857,
+    "x": 651,
     "y": 146,
     "z": 26000,
-    "width": 187,
-    "height": 38,
+    "width": 188,
+    "height": 24,
     "tabOrder": 26000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q ROA"
+                  "Property": "K NCO Detail"
                 }
               },
-              "queryRef": "_Measures.Q ROA",
-              "nativeQueryRef": "Q ROA"
+              "queryRef": "_Measures.K NCO Detail",
+              "nativeQueryRef": "K NCO Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "8D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K NCO Colour"
                     }
                   }
                 }
@@ -58,14 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Return on assets'"
+                  "Value": "'Net charge-offs: comparison'"
                 }
               }
             }

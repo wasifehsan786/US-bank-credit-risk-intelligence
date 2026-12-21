@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "696521c57a40574b9292",
   "position": {
-    "x": 1065,
-    "y": 180,
+    "x": 1070,
+    "y": 114,
     "z": 29000,
-    "width": 187,
-    "height": 28,
+    "width": 180,
+    "height": 34,
     "tabOrder": 29000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Bank Hits Detail"
+                  "Property": "Bank Hits"
                 }
               },
-              "queryRef": "_Measures.K Bank Hits Detail",
-              "nativeQueryRef": "K Bank Hits Detail"
+              "queryRef": "_Measures.Bank Hits",
+              "nativeQueryRef": "Bank Hits"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "19D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#6B6259'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K Bank Hits Colour"
                     }
                   }
                 }
@@ -58,7 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Segoe UI'"
+                  "Value": "'Bahnschrift'"
                 }
               }
             }
@@ -185,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Watchlist rules broken: comparison'"
+                  "Value": "'Watchlist rules broken'"
                 }
               }
             }

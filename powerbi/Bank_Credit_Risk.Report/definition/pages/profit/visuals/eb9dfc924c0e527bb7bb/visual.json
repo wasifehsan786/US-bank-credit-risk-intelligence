@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "eb9dfc924c0e527bb7bb",
   "position": {
-    "x": 857,
-    "y": 146,
+    "x": 651,
+    "y": 114,
     "z": 24000,
-    "width": 187,
-    "height": 38,
+    "width": 96,
+    "height": 34,
     "tabOrder": 24000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Median loan_to_deposit"
+                  "Property": "Q Capital"
                 }
               },
-              "queryRef": "_Measures.Q Median loan_to_deposit",
-              "nativeQueryRef": "Q Median loan_to_deposit"
+              "queryRef": "_Measures.Q Capital",
+              "nativeQueryRef": "Q Capital"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "19D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Bahnschrift'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Loan-to-deposit'"
+                  "Value": "'Tier 1 capital / assets'"
                 }
               }
             }

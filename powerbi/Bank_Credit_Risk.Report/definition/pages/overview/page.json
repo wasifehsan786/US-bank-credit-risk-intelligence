@@ -4,17 +4,5 @@
   "displayName": "Overview",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280,
-  "visualInteractions": [
-    {
-      "source": "f061aa9770275f4da3ad",
-      "target": "577df1592eab56768b90",
-      "type": "NoFilter"
-    },
-    {
-      "source": "f061aa9770275f4da3ad",
-      "target": "545982045b6a5761bd0d",
-      "type": "NoFilter"
-    }
-  ]
+  "width": 1280
 }

@@ -4,12 +4,5 @@
   "displayName": "Watchlist",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280,
-  "visualInteractions": [
-    {
-      "source": "1dfc7c677cfd5c1ba47b",
-      "target": "4f31e95748df54c8b964",
-      "type": "NoFilter"
-    }
-  ]
+  "width": 1280
 }

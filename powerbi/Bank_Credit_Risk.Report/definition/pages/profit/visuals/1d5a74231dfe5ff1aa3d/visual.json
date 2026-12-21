@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "1d5a74231dfe5ff1aa3d",
   "position": {
-    "x": 24,
-    "y": 34,
+    "x": 16,
+    "y": 6,
     "z": 1000,
-    "width": 470,
-    "height": 22,
+    "width": 520,
+    "height": 28,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "Profitability, margin and capital of the median bank in each size group",
+                    "value": "EARNINGS & CAPITAL · MEDIAN BANK BY SIZE",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#6B6259"
+                      "fontFamily": "Bahnschrift",
+                      "fontSize": "15pt",
+                      "color": "#E6EDF5"
                     }
                   }
                 ],

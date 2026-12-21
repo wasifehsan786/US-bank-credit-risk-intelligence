@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "16b8fc4b54d25061af13",
   "position": {
-    "x": 1065,
-    "y": 146,
+    "x": 861,
+    "y": 114,
     "z": 30000,
-    "width": 187,
-    "height": 38,
+    "width": 96,
+    "height": 34,
     "tabOrder": 30000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Flagged"
+                  "Property": "Q CRE Noncurrent"
                 }
               },
-              "queryRef": "_Measures.Q Flagged",
-              "nativeQueryRef": "Q Flagged"
+              "queryRef": "_Measures.Q CRE Noncurrent",
+              "nativeQueryRef": "Q CRE Noncurrent"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "19D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B1E2E'"
+                      "Value": "'#E6EDF5'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Bahnschrift'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'On the watchlist'"
+                  "Value": "'CRE noncurrent'"
                 }
               }
             }

@@ -57,3 +57,7 @@ relationship a38d7052-7882-5334-b986-bbfae4e43f0b
 relationship d9c02f55-3daa-538e-bada-527cbab674b8
 	fromColumn: Failures.cert
 	toColumn: Banks.cert
+
+relationship 318134c6-9df6-5d0d-a338-895cede40e3c
+	fromColumn: Banks.state
+	toColumn: StateTiles.State

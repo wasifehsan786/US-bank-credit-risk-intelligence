@@ -4,17 +4,5 @@
   "displayName": "Credit quality",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280,
-  "visualInteractions": [
-    {
-      "source": "ce12a7c30dc35cb2aa8a",
-      "target": "566f37ad94a65a07bcb9",
-      "type": "NoFilter"
-    },
-    {
-      "source": "ce12a7c30dc35cb2aa8a",
-      "target": "a85f41c493015a9aa7de",
-      "type": "NoFilter"
-    }
-  ]
+  "width": 1280
 }

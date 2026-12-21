@@ -1,0 +1,290 @@
+{
+  "name": "Regulator Navy",
+  "dataColors": [
+    "#5B93C7",
+    "#C9A227",
+    "#8BA0BA",
+    "#E0A33B",
+    "#D9443A",
+    "#4CB782",
+    "#2E5F8F",
+    "#E6EDF5"
+  ],
+  "foreground": "#E6EDF5",
+  "foregroundNeutralSecondary": "#8BA0BA",
+  "foregroundNeutralTertiary": "#5C7391",
+  "background": "#10243F",
+  "backgroundLight": "#132B4A",
+  "backgroundNeutral": "#1E3A5F",
+  "tableAccent": "#C9A227",
+  "good": "#4CB782",
+  "neutral": "#E0A33B",
+  "bad": "#D9443A",
+  "maximum": "#D9443A",
+  "center": "#5B93C7",
+  "minimum": "#1B3556",
+  "hyperlink": "#C9A227",
+  "visitedHyperlink": "#C9A227",
+  "textClasses": {
+    "title": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 11,
+      "color": "#E6EDF5"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 10,
+      "color": "#E6EDF5"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9,
+      "color": "#8BA0BA"
+    },
+    "callout": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 22,
+      "color": "#E6EDF5"
+    },
+    "largeTitle": {
+      "fontFace": "Bahnschrift",
+      "fontSize": 15,
+      "color": "#E6EDF5"
+    }
+  },
+  "visualStyles": {
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1A2E"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1A2E"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "*": {
+      "*": {
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1E3A5F"
+              }
+            },
+            "radius": 4
+          }
+        ],
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#10243F"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "title": [
+          {
+            "fontSize": 11,
+            "fontFamily": "Bahnschrift",
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF5"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#8BA0BA"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#1E3A5F"
+              }
+            }
+          }
+        ],
+        "valueAxis": [
+          {
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#8BA0BA"
+              }
+            },
+            "gridlineColor": {
+              "solid": {
+                "color": "#1E3A5F"
+              }
+            },
+            "gridlineStyle": "dotted"
+          }
+        ],
+        "legend": [
+          {
+            "fontSize": 9,
+            "labelColor": {
+              "solid": {
+                "color": "#8BA0BA"
+              }
+            }
+          }
+        ],
+        "labels": [
+          {
+            "fontSize": 9,
+            "color": {
+              "solid": {
+                "color": "#E6EDF5"
+              }
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "background": {
+              "solid": {
+                "color": "#10243F"
+              }
+            },
+            "foreground": {
+              "solid": {
+                "color": "#8BA0BA"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "items": [
+          {
+            "background": {
+              "solid": {
+                "color": "#10243F"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF5"
+              }
+            }
+          }
+        ],
+        "header": [
+          {
+            "fontColor": {
+              "solid": {
+                "color": "#8BA0BA"
+              }
+            }
+          }
+        ],
+        "background": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "tableEx": {
+      "*": {
+        "values": [
+          {
+            "backColorPrimary": {
+              "solid": {
+                "color": "#10243F"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#10243F"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF5"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "pivotTable": {
+      "*": {
+        "values": [
+          {
+            "backColorPrimary": {
+              "solid": {
+                "color": "#10243F"
+              }
+            },
+            "backColorSecondary": {
+              "solid": {
+                "color": "#10243F"
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": "#E6EDF5"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "tooltipStyle": {
+      "*": {
+        "tooltip": [
+          {
+            "titleFontColor": {
+              "solid": {
+                "color": "#8BA0BA"
+              }
+            },
+            "valueFontColor": {
+              "solid": {
+                "color": "#E6EDF5"
+              }
+            },
+            "fontSize": 9,
+            "background": {
+              "solid": {
+                "color": "#081426"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

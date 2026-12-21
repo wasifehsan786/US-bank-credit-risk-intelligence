@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "d78f502e7cc4593b8bbc",
   "position": {
-    "x": 857,
-    "y": 180,
+    "x": 651,
+    "y": 146,
     "z": 25000,
-    "width": 187,
-    "height": 28,
+    "width": 188,
+    "height": 24,
     "tabOrder": 25000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Median Detail"
+                  "Property": "K Capital Detail"
                 }
               },
-              "queryRef": "_Measures.K Median Detail",
-              "nativeQueryRef": "K Median Detail"
+              "queryRef": "_Measures.K Capital Detail",
+              "nativeQueryRef": "K Capital Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "9D"
+                  "Value": "8D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#6B6259'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K Capital Colour"
                     }
                   }
                 }
@@ -185,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Loan-to-deposit: comparison'"
+                  "Value": "'Tier 1 capital / assets: comparison'"
                 }
               }
             }

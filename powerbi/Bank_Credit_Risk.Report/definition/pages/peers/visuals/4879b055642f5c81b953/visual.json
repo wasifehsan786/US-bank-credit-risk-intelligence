@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "4879b055642f5c81b953",
   "position": {
-    "x": 24,
-    "y": 34,
+    "x": 16,
+    "y": 6,
     "z": 1000,
-    "width": 470,
-    "height": 22,
+    "width": 520,
+    "height": 28,
     "tabOrder": 1000
   },
   "visual": {
@@ -19,11 +19,11 @@
               {
                 "textRuns": [
                   {
-                    "value": "One bank against banks of the same size, every quarter since 2015",
+                    "value": "PEER BENCHMARK · ONE BANK AGAINST ITS SIZE GROUP",
                     "textStyle": {
-                      "fontFamily": "Segoe UI",
-                      "fontSize": "9pt",
-                      "color": "#6B6259"
+                      "fontFamily": "Bahnschrift",
+                      "fontSize": "15pt",
+                      "color": "#E6EDF5"
                     }
                   }
                 ],
