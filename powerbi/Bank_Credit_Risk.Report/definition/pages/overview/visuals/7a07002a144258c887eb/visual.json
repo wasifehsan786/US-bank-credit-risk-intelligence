@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "7a07002a144258c887eb",
   "position": {
-    "x": 24,
+    "x": 842,
     "y": 460,
     "z": 35000,
-    "width": 806,
+    "width": 414,
     "height": 244,
     "tabOrder": 35000
   },
@@ -20,15 +20,15 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PeerGroups"
+                      "Entity": "Insights"
                     }
                   },
-                  "Property": "Size group"
+                  "Property": "Key"
                 }
               },
-              "queryRef": "PeerGroups.Size group",
-              "nativeQueryRef": "Size group",
-              "displayName": "Size group"
+              "queryRef": "Insights.Key",
+              "nativeQueryRef": "Key",
+              "displayName": "#"
             },
             {
               "field": {
@@ -38,102 +38,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "L Banks"
+                  "Property": "Insight Overview"
                 }
               },
-              "queryRef": "_Measures.L Banks",
-              "nativeQueryRef": "L Banks",
-              "displayName": "Banks"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "L Assets $bn"
-                }
-              },
-              "queryRef": "_Measures.L Assets $bn",
-              "nativeQueryRef": "L Assets $bn",
-              "displayName": "Assets ($bn)"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "L Noncurrent"
-                }
-              },
-              "queryRef": "_Measures.L Noncurrent",
-              "nativeQueryRef": "L Noncurrent",
-              "displayName": "Noncurrent"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "L NCO"
-                }
-              },
-              "queryRef": "_Measures.L NCO",
-              "nativeQueryRef": "L NCO",
-              "displayName": "Charge-offs"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "L ROA"
-                }
-              },
-              "queryRef": "_Measures.L ROA",
-              "nativeQueryRef": "L ROA",
-              "displayName": "ROA"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "L Capital"
-                }
-              },
-              "queryRef": "_Measures.L Capital",
-              "nativeQueryRef": "L Capital",
-              "displayName": "Tier 1 / assets"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "L Flagged"
-                }
-              },
-              "queryRef": "_Measures.L Flagged",
-              "nativeQueryRef": "L Flagged",
-              "displayName": "On watchlist"
+              "queryRef": "_Measures.Insight Overview",
+              "nativeQueryRef": "Insight Overview",
+              "displayName": "Finding"
             }
           ]
         }
@@ -145,10 +55,10 @@
               "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "PeerGroups"
+                    "Entity": "Insights"
                   }
                 },
-                "Property": "Size group"
+                "Property": "Key"
               }
             },
             "direction": "Ascending"
@@ -164,7 +74,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "11D"
+                  "Value": "9D"
                 }
               }
             },
@@ -176,6 +86,13 @@
                       "Value": "'#1F1A17'"
                     }
                   }
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             },
@@ -200,13 +117,6 @@
                   }
                 }
               }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
             }
           }
         },
@@ -222,17 +132,17 @@
                   }
                 }
               }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cambria'"
+                }
+              }
             }
           },
           "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "_Measures.L Flagged"
+            "metadata": "Insights.Key"
           }
         }
       ],
@@ -242,7 +152,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "10D"
+                  "Value": "9D"
                 }
               }
             },
@@ -257,13 +167,6 @@
                 }
               }
             },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
-                }
-              }
-            },
             "backColor": {
               "solid": {
                 "color": {
@@ -272,73 +175,13 @@
                       "Value": "'#FFFFFF'"
                     }
                   }
-                }
-              }
-            },
-            "wordWrap": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
                 }
               }
             },
             "outline": {
               "expr": {
                 "Literal": {
-                  "Value": "'BottomOnly'"
-                }
-              }
-            },
-            "outlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
-                    }
-                  }
-                }
-              }
-            },
-            "outlineWeight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ],
-      "rowHeaders": [
-        {
-          "properties": {
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "11D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FFFFFF'"
-                    }
-                  }
+                  "Value": "'None'"
                 }
               }
             }
@@ -366,24 +209,10 @@
                 }
               }
             },
-            "gridHorizontalWeight": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            },
             "gridVertical": {
               "expr": {
                 "Literal": {
                   "Value": "false"
-                }
-              }
-            },
-            "rowPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "4D"
                 }
               }
             },
@@ -397,24 +226,11 @@
                   }
                 }
               }
-            }
-          }
-        }
-      ],
-      "subTotals": [
-        {
-          "properties": {
-            "rowSubtotals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
             },
-            "columnSubtotals": {
+            "rowPadding": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "4D"
                 }
               }
             }
@@ -427,36 +243,7 @@
             "totals": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
-                    }
-                  }
-                }
-              }
-            },
-            "backColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#FBF9F4'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI Semibold'"
+                  "Value": "false"
                 }
               }
             }
@@ -469,13 +256,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "150D"
+                  "Value": "24D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "PeerGroups.Size group"
+            "metadata": "Insights.Key"
           }
         },
         {
@@ -483,97 +270,13 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "88D"
+                  "Value": "348D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "_Measures.L Banks"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.L Assets $bn"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.L Noncurrent"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.L NCO"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.L ROA"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.L Capital"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
-            "metadata": "_Measures.L Flagged"
+            "metadata": "_Measures.Insight Overview"
           }
         }
       ]
@@ -720,13 +423,8 @@
             },
             "text": {
               "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "T Ledger"
+                "Literal": {
+                  "Value": "'What the filings show'"
                 }
               }
             },
@@ -772,65 +470,13 @@
           }
         }
       ],
-      "subTitle": [
-        {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            },
-            "text": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Assets in $ billions · ratios are sums across banks'"
-                }
-              }
-            },
-            "fontSize": {
-              "expr": {
-                "Literal": {
-                  "Value": "9D"
-                }
-              }
-            },
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#6B6259'"
-                    }
-                  }
-                }
-              }
-            },
-            "fontFamily": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Segoe UI'"
-                }
-              }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
-                }
-              }
-            }
-          }
-        }
-      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Size-group ledger for the quarter picked'"
+                  "Value": "'What the filings show'"
                 }
               }
             }

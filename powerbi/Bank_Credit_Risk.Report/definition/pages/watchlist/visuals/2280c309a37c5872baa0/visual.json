@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "2280c309a37c5872baa0",
   "position": {
-    "x": 206,
+    "x": 448,
     "y": 64,
     "z": 6000,
-    "width": 230,
+    "width": 170,
     "height": 50,
     "tabOrder": 6000
   },
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "PeerGroups"
+                      "Entity": "Threshold"
                     }
                   },
-                  "Property": "Size group"
+                  "Property": "Rules"
                 }
               },
-              "queryRef": "PeerGroups.Size group",
-              "nativeQueryRef": "Size group"
+              "queryRef": "Threshold.Rules",
+              "nativeQueryRef": "Rules"
             }
           ]
         }
@@ -66,14 +66,14 @@
             "selectAllCheckboxEnabled": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "singleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Size group'"
+                  "Value": "'Rules to be listed (3)'"
                 }
               }
             },
@@ -267,7 +267,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter by size group'"
+                  "Value": "'Filter by rules to be listed (3)'"
                 }
               }
             }

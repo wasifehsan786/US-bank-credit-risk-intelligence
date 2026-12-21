@@ -363,6 +363,11 @@ table _Measures
 		displayFolder: 4 Loan book
 		lineageTag: 125df260-d17c-5523-aedb-c64081de82e6
 
+	measure 'Cat NCO Heat' = [Cat NCO]
+		formatString: 0.0%
+		displayFolder: 4 Loan book
+		lineageTag: 9e19604e-025b-5edc-84d8-c29127519a59
+
 	measure 'Q Cat Noncurrent' = CALCULATE ( [Cat Noncurrent], REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) )
 		formatString: 0.00%
 		displayFolder: 4 Loan book
@@ -404,7 +409,7 @@ table _Measures
 		displayFolder: 5 Watchlist
 		lineageTag: 15ef21af-f2ae-59fa-81f1-7674eb6effb0
 
-	/// Noncurrent loans > 3%
+	/// Noncurrent > 3%
 	measure 'W noncurrent' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_noncurrent] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 8ea6eb36-8d56-55b1-ac8a-d2c4b47fbdbb
@@ -414,7 +419,7 @@ table _Measures
 		displayFolder: 5 Watchlist
 		lineageTag: e7f11333-904d-5ee3-8cb6-c16caf711332
 
-	/// Two loss quarters in a row
+	/// Two loss quarters
 	measure 'W losses' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_losses] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 7e54f407-ffac-57a2-a5b1-11d3e1c83d2b
@@ -424,40 +429,40 @@ table _Measures
 		displayFolder: 5 Watchlist
 		lineageTag: 88777041-8639-54f0-963e-9b8feb55362e
 
-	/// CRE > 300% of capital
+	/// CRE > 300% capital
 	measure 'W cre' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_cre] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 3d2900e8-3b71-5837-8bb3-854427ff8eee
 
-	/// Uninsured deposits > 50%
+	/// Uninsured > 50%
 	measure 'W uninsured' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_uninsured] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 7e568578-9c34-5a9c-b6e4-02374466bd10
 
-	/// Allowance below noncurrent loans
+	/// Reserves < noncurrent
 	measure 'W coverage' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_coverage] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 67b86190-e5b3-589b-b578-86168f2492a0
 
-	/// Charge-offs above size-group p90
+	/// Charge-offs > size p90
 	measure 'W chargeoffs' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_chargeoffs] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 81d28d15-a199-555f-9bd1-369c56205d3b
 
-	/// Margin down > 0.5 pt in a year
+	/// Margin −0.5 pt in a year
 	measure 'W margin' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_margin] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: 91044aa3-9651-5978-b89c-e6fbf63551f4
 
-	/// Efficiency ratio > 80%
+	/// Efficiency > 80%
 	measure 'W efficiency' = IF ( [W Hits] >= [Min Rules], IF ( CALCULATE ( SUM ( Watchlist[r_efficiency] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) >= 1, "●", "" ) )
 		displayFolder: 5 Watchlist
 		lineageTag: cf7e66bd-5531-528e-a61b-707e7b65e799
 
-	measure 'W Assets $bn' = IF ( [W Hits] >= [Min Rules], CALCULATE ( SUM ( Financials[total_assets] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) / 1E6 )
-		formatString: $#,0.0
+	measure 'W Assets $m' = IF ( [W Hits] >= [Min Rules], CALCULATE ( SUM ( Financials[total_assets] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ) / 1E3 )
+		formatString: #,0
 		displayFolder: 5 Watchlist
-		lineageTag: 30a9b54e-bb49-583c-a577-5699aee2347a
+		lineageTag: d28b9eec-4f0c-50b8-869e-e40288703bb4
 
 	measure 'W Size Group' = IF ( [W Hits] >= [Min Rules], SWITCH ( CALCULATE ( MAX ( Watchlist[peer_group_id] ), REMOVEFILTERS ( Quarters ), TREATAS ( { [Sel Q] }, Quarters[quarter_end] ) ), 1, "< $1B", 2, "$1B–10B", 3, "$10B–100B", 4, "> $100B" ) )
 		displayFolder: 5 Watchlist
@@ -658,10 +663,10 @@ table _Measures
 		displayFolder: 6 Bank
 		lineageTag: 307ff298-863b-5b13-9b80-1ff4b7b7fcca
 
-	measure 'Bank Cat $bn' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( SUM ( LoanBook[balance] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) ) / 1E6
-		formatString: $#,0.00
+	measure 'Bank Cat $m' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( SUM ( LoanBook[balance] ), REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) ) / 1E3
+		formatString: $#,0
 		displayFolder: 6 Bank
-		lineageTag: 90758fbd-0725-554a-85a5-b5ab5ffcb220
+		lineageTag: 8bac3ed2-fb54-5c31-aeab-8b32f6a86283
 
 	measure 'Bank Cat Noncurrent' = VAR lq = [Bank Last Q] RETURN CALCULATE ( CALCULATE ( [Cat Noncurrent], REMOVEFILTERS ( Quarters ), TREATAS ( { lq }, Quarters[quarter_end] ) ), REMOVEFILTERS ( Banks ), TREATAS ( { [Sel Cert] }, Banks[cert] ) )
 		formatString: 0.00%
@@ -757,7 +762,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: 617d46a3-6389-5b68-9175-413edc7a7ac8
 
-	measure 'K Unins Detail' = "Share of deposits above the cover limit"
+	measure 'K Unins Detail' = "Above the insurance limit"
 		displayFolder: 9 Text
 		lineageTag: 90efb4e4-09f9-5673-a61e-01cf4b903c9b
 
@@ -773,7 +778,7 @@ table _Measures
 		displayFolder: 9 Text
 		lineageTag: a4b82d6a-f3b8-53d3-9882-19a7a15eb7f7
 
-	measure 'K False Detail' = "of bank-quarters with no failure in the next year"
+	measure 'K False Detail' = "of healthy bank-quarters flagged"
 		displayFolder: 9 Text
 		lineageTag: b12a8b42-8bb2-5bce-9ded-7cc3b6da5b3e
 
@@ -902,7 +907,7 @@ table _Measures
 		lineageTag: 427c850b-5b14-57c2-9aa6-3368d40fb883
 
 	/// Findings written from the data.
-	measure 'Insight Overview' = SWITCH ( SELECTEDVALUE ( Insights[Key] ), 1, "In " & [Sel Q Label] & ", " & FORMAT ( [Q Flagged], "#,0" ) & " of " & FORMAT ( [Q Banks], "#,0" ) & " banks broke " & [Min Rules] & " or more watchlist rules; they hold " & ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) ) & " of assets.", 2, "Noncurrent loans are " & FORMAT ( [Q Noncurrent], "0.00%" ) & " of loans (" & FORMAT ( [QY Noncurrent], "0.00%" ) & " a year earlier); commercial real estate " & FORMAT ( [Q CRE Noncurrent], "0.00%" ) & ".", 3, "Back-test on " & [BT Failed] & " failures since 2015: at " & [Min Rules] & "+ rules, " & FORMAT ( [BT Detection], "0%" ) & " were flagged 2–8 quarters ahead, with " & FORMAT ( [BT False Alarm], "0.0%" ) & " of other bank-quarters flagged.", 4, "Silicon Valley Bank and Signature broke 3+ rules in 2021, then only 2 before their 2023 runs; First Republic never broke more than 1. Quarterly credit data does not show a deposit run." )
+	measure 'Insight Overview' = SWITCH ( SELECTEDVALUE ( Insights[Key] ), 1, "In " & [Sel Q Label] & ", " & FORMAT ( [Q Flagged], "#,0" ) & " of " & FORMAT ( [Q Banks], "#,0" ) & " banks broke " & [Min Rules] & " or more watchlist rules; they hold " & ( VAR v = [Q Flagged Assets] RETURN IF ( ISBLANK ( v ), BLANK (), IF ( ABS ( v ) >= 1E12, FORMAT ( v / 1E12, "$#,0.0" ) & "T", IF ( ABS ( v ) >= 1E9, FORMAT ( v / 1E9, "$#,0.0" ) & "B", FORMAT ( v / 1E6, "$#,0" ) & "M" ) ) ) ) & " of assets.", 2, "Noncurrent loans are " & FORMAT ( [Q Noncurrent], "0.00%" ) & " of loans (" & FORMAT ( [QY Noncurrent], "0.00%" ) & " a year earlier); commercial real estate " & FORMAT ( [Q CRE Noncurrent], "0.00%" ) & ".", 3, "Back-test on " & [BT Failed] & " failures since 2015: at " & [Min Rules] & "+ rules, " & FORMAT ( [BT Detection], "0.0%" ) & " were flagged 2–8 quarters ahead, with " & FORMAT ( [BT False Alarm], "0.0%" ) & " of other bank-quarters flagged.", 4, "Silicon Valley Bank and Signature broke 3+ rules in 2021, then only 2 before their 2023 runs; First Republic never broke more than 1. Quarterly credit data does not show a deposit run." )
 		displayFolder: 9 Text
 		lineageTag: 5f24dff9-be24-5385-9812-a417415a751a
 

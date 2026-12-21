@@ -3,10 +3,10 @@
   "name": "078a216af7ff5714b5bd",
   "position": {
     "x": 857,
-    "y": 146,
+    "y": 180,
     "z": 27000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 27000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q ROA"
+                  "Property": "K ROA Detail"
                 }
               },
-              "queryRef": "_Measures.Q ROA",
-              "nativeQueryRef": "Q ROA"
+              "queryRef": "_Measures.K ROA Detail",
+              "nativeQueryRef": "K ROA Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K ROA Colour"
                     }
                   }
                 }
@@ -58,14 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Return on assets'"
+                  "Value": "'Return on assets: comparison'"
                 }
               }
             }

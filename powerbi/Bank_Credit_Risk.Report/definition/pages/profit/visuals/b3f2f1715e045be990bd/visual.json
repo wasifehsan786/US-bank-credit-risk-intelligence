@@ -3,10 +3,10 @@
   "name": "b3f2f1715e045be990bd",
   "position": {
     "x": 443,
-    "y": 146,
+    "y": 180,
     "z": 17000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 17000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Median efficiency_ratio"
+                  "Property": "K Median Detail"
                 }
               },
-              "queryRef": "_Measures.Q Median efficiency_ratio",
-              "nativeQueryRef": "Q Median efficiency_ratio"
+              "queryRef": "_Measures.K Median Detail",
+              "nativeQueryRef": "K Median Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efficiency ratio'"
+                  "Value": "'Efficiency ratio: comparison'"
                 }
               }
             }

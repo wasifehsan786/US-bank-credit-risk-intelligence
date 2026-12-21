@@ -3,10 +3,10 @@
   "name": "4d6e58be74ea5480be79",
   "position": {
     "x": 650,
-    "y": 146,
+    "y": 180,
     "z": 21000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 21000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Bank ROA L"
+                  "Property": "K Peer ROA L"
                 }
               },
-              "queryRef": "_Measures.Bank ROA L",
-              "nativeQueryRef": "Bank ROA L"
+              "queryRef": "_Measures.K Peer ROA L",
+              "nativeQueryRef": "K Peer ROA L"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Return on assets'"
+                  "Value": "'Return on assets: comparison'"
                 }
               }
             }

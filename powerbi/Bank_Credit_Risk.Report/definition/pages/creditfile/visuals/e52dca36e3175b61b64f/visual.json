@@ -3,10 +3,10 @@
   "name": "e52dca36e3175b61b64f",
   "position": {
     "x": 235,
-    "y": 146,
+    "y": 180,
     "z": 13000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 13000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Bank Noncurrent L"
+                  "Property": "K Peer Detail L"
                 }
               },
-              "queryRef": "_Measures.Bank Noncurrent L",
-              "nativeQueryRef": "Bank Noncurrent L"
+              "queryRef": "_Measures.K Peer Detail L",
+              "nativeQueryRef": "K Peer Detail L"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Noncurrent loans'"
+                  "Value": "'Noncurrent loans: comparison'"
                 }
               }
             }

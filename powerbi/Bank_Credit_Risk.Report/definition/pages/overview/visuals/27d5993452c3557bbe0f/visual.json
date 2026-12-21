@@ -3,10 +3,10 @@
   "name": "27d5993452c3557bbe0f",
   "position": {
     "x": 28,
-    "y": 146,
+    "y": 180,
     "z": 11000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 11000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Banks"
+                  "Property": "K Banks Detail"
                 }
               },
-              "queryRef": "_Measures.Q Banks",
-              "nativeQueryRef": "Q Banks"
+              "queryRef": "_Measures.K Banks Detail",
+              "nativeQueryRef": "K Banks Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Banks filing'"
+                  "Value": "'Banks filing: comparison'"
                 }
               }
             }

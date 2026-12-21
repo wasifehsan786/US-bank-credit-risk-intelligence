@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "a61040f02e9f59bbbd01",
   "position": {
-    "x": 24,
-    "y": 62,
+    "x": 674,
+    "y": 70,
     "z": 5000,
-    "width": 640,
-    "height": 34,
+    "width": 582,
+    "height": 30,
     "tabOrder": 5000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Bank Name"
+                  "Property": "Bank Profile"
                 }
               },
-              "queryRef": "_Measures.Bank Name",
-              "nativeQueryRef": "Bank Name"
+              "queryRef": "_Measures.Bank Profile",
+              "nativeQueryRef": "Bank Profile"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "17D"
+                  "Value": "9D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Bank Status Colour"
                     }
                   }
                 }
@@ -58,7 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -185,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Bank'"
+                  "Value": "'Bank profile'"
                 }
               }
             }

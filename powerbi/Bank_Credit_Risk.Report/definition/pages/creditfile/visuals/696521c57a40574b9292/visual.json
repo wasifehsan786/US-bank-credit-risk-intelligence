@@ -3,10 +3,10 @@
   "name": "696521c57a40574b9292",
   "position": {
     "x": 1065,
-    "y": 146,
+    "y": 180,
     "z": 29000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 29000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Bank Hits"
+                  "Property": "K Bank Hits Detail"
                 }
               },
-              "queryRef": "_Measures.Bank Hits",
-              "nativeQueryRef": "Bank Hits"
+              "queryRef": "_Measures.K Bank Hits Detail",
+              "nativeQueryRef": "K Bank Hits Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -48,13 +48,8 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "K Bank Hits Colour"
+                    "Literal": {
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -63,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -197,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Watchlist rules broken'"
+                  "Value": "'Watchlist rules broken: comparison'"
                 }
               }
             }

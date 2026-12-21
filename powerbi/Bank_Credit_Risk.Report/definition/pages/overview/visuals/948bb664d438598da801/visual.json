@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "948bb664d438598da801",
   "position": {
-    "x": 24,
+    "x": 206,
     "y": 64,
     "z": 5000,
-    "width": 170,
+    "width": 230,
     "height": 50,
     "tabOrder": 5000
   },
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Quarters"
+                      "Entity": "PeerGroups"
                     }
                   },
-                  "Property": "Quarter"
+                  "Property": "Size group"
                 }
               },
-              "queryRef": "Quarters.Quarter",
-              "nativeQueryRef": "Quarter"
+              "queryRef": "PeerGroups.Size group",
+              "nativeQueryRef": "Size group"
             }
           ]
         }
@@ -66,14 +66,14 @@
             "selectAllCheckboxEnabled": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
             "singleSelect": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             }
@@ -93,7 +93,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Quarter (latest when none)'"
+                  "Value": "'Size group'"
                 }
               }
             },
@@ -267,7 +267,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter by quarter (latest when none)'"
+                  "Value": "'Filter by size group'"
                 }
               }
             }

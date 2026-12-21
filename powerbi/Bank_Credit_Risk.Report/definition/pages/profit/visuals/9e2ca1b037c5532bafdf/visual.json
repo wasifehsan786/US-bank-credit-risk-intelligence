@@ -3,10 +3,10 @@
   "name": "9e2ca1b037c5532bafdf",
   "position": {
     "x": 1065,
-    "y": 146,
+    "y": 180,
     "z": 29000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 29000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Uninsured"
+                  "Property": "K Unins Detail"
                 }
               },
-              "queryRef": "_Measures.Q Uninsured",
-              "nativeQueryRef": "Q Uninsured"
+              "queryRef": "_Measures.K Unins Detail",
+              "nativeQueryRef": "K Unins Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Uninsured deposits'"
+                  "Value": "'Uninsured deposits: comparison'"
                 }
               }
             }

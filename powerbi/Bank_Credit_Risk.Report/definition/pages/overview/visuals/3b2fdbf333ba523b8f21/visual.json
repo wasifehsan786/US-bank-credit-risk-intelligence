@@ -3,10 +3,10 @@
   "name": "3b2fdbf333ba523b8f21",
   "position": {
     "x": 650,
-    "y": 146,
+    "y": 180,
     "z": 23000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 23000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q NCO"
+                  "Property": "K NCO Detail"
                 }
               },
-              "queryRef": "_Measures.Q NCO",
-              "nativeQueryRef": "Q NCO"
+              "queryRef": "_Measures.K NCO Detail",
+              "nativeQueryRef": "K NCO Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K NCO Colour"
                     }
                   }
                 }
@@ -58,14 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net charge-offs'"
+                  "Value": "'Net charge-offs: comparison'"
                 }
               }
             }

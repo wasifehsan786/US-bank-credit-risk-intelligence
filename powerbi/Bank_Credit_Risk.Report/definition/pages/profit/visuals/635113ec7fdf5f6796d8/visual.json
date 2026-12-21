@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "635113ec7fdf5f6796d8",
   "position": {
-    "x": 24,
+    "x": 646,
     "y": 469,
     "z": 33000,
     "width": 610,
@@ -60,11 +60,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Size Median efficiency_ratio"
+                  "Property": "Size Median tier1_leverage"
                 }
               },
-              "queryRef": "_Measures.Size Median efficiency_ratio",
-              "nativeQueryRef": "Size Median efficiency_ratio",
+              "queryRef": "_Measures.Size Median tier1_leverage",
+              "nativeQueryRef": "Size Median tier1_leverage",
               "displayName": "Median bank"
             }
           ]
@@ -611,7 +611,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efficiency ratio (lower is better)'"
+                  "Value": "'Tier 1 leverage ratio'"
                 }
               }
             },
@@ -663,7 +663,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Efficiency ratio (lower is better): median bank by size group over time'"
+                  "Value": "'Tier 1 leverage ratio: median bank by size group over time'"
                 }
               }
             }

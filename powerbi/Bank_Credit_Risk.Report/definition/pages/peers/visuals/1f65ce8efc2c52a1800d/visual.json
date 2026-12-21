@@ -3,10 +3,10 @@
   "name": "1f65ce8efc2c52a1800d",
   "position": {
     "x": 28,
-    "y": 146,
+    "y": 180,
     "z": 10000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 10000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Bank Assets"
+                  "Property": "K Bank Q"
                 }
               },
-              "queryRef": "_Measures.K Bank Assets",
-              "nativeQueryRef": "K Bank Assets"
+              "queryRef": "_Measures.K Bank Q",
+              "nativeQueryRef": "K Bank Q"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Total assets'"
+                  "Value": "'Total assets: comparison'"
                 }
               }
             }

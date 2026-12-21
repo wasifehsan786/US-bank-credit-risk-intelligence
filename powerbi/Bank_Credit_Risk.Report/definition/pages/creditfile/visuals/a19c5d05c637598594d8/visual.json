@@ -2,7 +2,7 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "a19c5d05c637598594d8",
   "position": {
-    "x": 24,
+    "x": 646,
     "y": 222,
     "z": 31000,
     "width": 610,
@@ -41,11 +41,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Bank Noncurrent"
+                  "Property": "Bank Tier1"
                 }
               },
-              "queryRef": "_Measures.Bank Noncurrent",
-              "nativeQueryRef": "Bank Noncurrent",
+              "queryRef": "_Measures.Bank Tier1",
+              "nativeQueryRef": "Bank Tier1",
               "displayName": "This bank"
             },
             {
@@ -56,11 +56,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Peer Noncurrent"
+                  "Property": "Peer Tier1"
                 }
               },
-              "queryRef": "_Measures.Peer Noncurrent",
-              "nativeQueryRef": "Peer Noncurrent",
+              "queryRef": "_Measures.Peer Tier1",
+              "nativeQueryRef": "Peer Tier1",
               "displayName": "Size-group median"
             }
           ]
@@ -293,7 +293,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Bank Noncurrent"
+            "metadata": "_Measures.Bank Tier1"
           }
         },
         {
@@ -311,7 +311,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Peer Noncurrent"
+            "metadata": "_Measures.Peer Tier1"
           }
         }
       ],
@@ -334,7 +334,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Bank Noncurrent"
+            "metadata": "_Measures.Bank Tier1"
           }
         },
         {
@@ -362,7 +362,7 @@
             }
           },
           "selector": {
-            "metadata": "_Measures.Peer Noncurrent"
+            "metadata": "_Measures.Peer Tier1"
           }
         }
       ]
@@ -510,7 +510,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Noncurrent loan rate'"
+                  "Value": "'Tier 1 leverage ratio'"
                 }
               }
             },
@@ -556,13 +556,65 @@
           }
         }
       ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'8% is the watchlist line'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#6B6259'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'left'"
+                }
+              }
+            }
+          }
+        }
+      ],
       "general": [
         {
           "properties": {
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Noncurrent loan rate of the bank and its size-group median'"
+                  "Value": "'Tier 1 leverage of the bank and its size-group median'"
                 }
               }
             }

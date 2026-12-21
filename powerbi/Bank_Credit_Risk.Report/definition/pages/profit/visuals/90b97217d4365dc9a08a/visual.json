@@ -3,10 +3,10 @@
   "name": "90b97217d4365dc9a08a",
   "position": {
     "x": 235,
-    "y": 146,
+    "y": 180,
     "z": 13000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 13000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q NIM"
+                  "Property": "K NIM Detail"
                 }
               },
-              "queryRef": "_Measures.Q NIM",
-              "nativeQueryRef": "Q NIM"
+              "queryRef": "_Measures.K NIM Detail",
+              "nativeQueryRef": "K NIM Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K NIM Colour"
                     }
                   }
                 }
@@ -58,14 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net interest margin'"
+                  "Value": "'Net interest margin: comparison'"
                 }
               }
             }

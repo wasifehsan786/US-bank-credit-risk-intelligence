@@ -3,10 +3,10 @@
   "name": "c902f3e99f7f55f3a47f",
   "position": {
     "x": 277,
-    "y": 146,
+    "y": 180,
     "z": 15000,
     "width": 229,
-    "height": 38,
+    "height": 28,
     "tabOrder": 15000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Flag Assets"
+                  "Property": "K Flag Assets Detail"
                 }
               },
-              "queryRef": "_Measures.K Flag Assets",
-              "nativeQueryRef": "K Flag Assets"
+              "queryRef": "_Measures.K Flag Assets Detail",
+              "nativeQueryRef": "K Flag Assets Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Their assets'"
+                  "Value": "'Their assets: comparison'"
                 }
               }
             }

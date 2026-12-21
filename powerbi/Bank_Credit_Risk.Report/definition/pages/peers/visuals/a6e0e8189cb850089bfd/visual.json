@@ -3,10 +3,10 @@
   "name": "a6e0e8189cb850089bfd",
   "position": {
     "x": 235,
-    "y": 146,
+    "y": 180,
     "z": 14000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 14000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "K Bank Group"
+                  "Property": "K Bank Group Detail"
                 }
               },
-              "queryRef": "_Measures.K Bank Group",
-              "nativeQueryRef": "K Bank Group"
+              "queryRef": "_Measures.K Bank Group Detail",
+              "nativeQueryRef": "K Bank Group Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Size group'"
+                  "Value": "'Size group: comparison'"
                 }
               }
             }

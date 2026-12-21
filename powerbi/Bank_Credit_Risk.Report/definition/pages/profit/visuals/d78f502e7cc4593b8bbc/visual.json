@@ -3,10 +3,10 @@
   "name": "d78f502e7cc4593b8bbc",
   "position": {
     "x": 857,
-    "y": 146,
+    "y": 180,
     "z": 25000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 25000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Median loan_to_deposit"
+                  "Property": "K Median Detail"
                 }
               },
-              "queryRef": "_Measures.Q Median loan_to_deposit",
-              "nativeQueryRef": "Q Median loan_to_deposit"
+              "queryRef": "_Measures.K Median Detail",
+              "nativeQueryRef": "K Median Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#1F1A17'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Loan-to-deposit'"
+                  "Value": "'Loan-to-deposit: comparison'"
                 }
               }
             }

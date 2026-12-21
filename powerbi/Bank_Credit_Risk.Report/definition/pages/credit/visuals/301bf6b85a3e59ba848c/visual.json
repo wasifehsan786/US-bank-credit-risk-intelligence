@@ -3,10 +3,10 @@
   "name": "301bf6b85a3e59ba848c",
   "position": {
     "x": 277,
-    "y": 146,
+    "y": 180,
     "z": 14000,
     "width": 229,
-    "height": 38,
+    "height": 28,
     "tabOrder": 14000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Early"
+                  "Property": "K Early Detail"
                 }
               },
-              "queryRef": "_Measures.Q Early",
-              "nativeQueryRef": "Q Early"
+              "queryRef": "_Measures.K Early Detail",
+              "nativeQueryRef": "K Early Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -48,8 +48,13 @@
               "solid": {
                 "color": {
                   "expr": {
-                    "Literal": {
-                      "Value": "'#1F1A17'"
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "K Early Colour"
                     }
                   }
                 }
@@ -58,14 +63,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +190,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'30–89 days past due'"
+                  "Value": "'30–89 days past due: comparison'"
                 }
               }
             }

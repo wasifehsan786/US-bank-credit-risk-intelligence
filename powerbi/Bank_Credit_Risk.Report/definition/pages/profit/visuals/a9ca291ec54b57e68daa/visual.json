@@ -2,8 +2,8 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
   "name": "a9ca291ec54b57e68daa",
   "position": {
-    "x": 646,
-    "y": 222,
+    "x": 24,
+    "y": 469,
     "z": 32000,
     "width": 610,
     "height": 235,
@@ -60,11 +60,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Size Median nim"
+                  "Property": "Size Median efficiency_ratio"
                 }
               },
-              "queryRef": "_Measures.Size Median nim",
-              "nativeQueryRef": "Size Median nim",
+              "queryRef": "_Measures.Size Median efficiency_ratio",
+              "nativeQueryRef": "Size Median efficiency_ratio",
               "displayName": "Median bank"
             }
           ]
@@ -611,7 +611,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net interest margin'"
+                  "Value": "'Efficiency ratio (lower is better)'"
                 }
               }
             },
@@ -663,7 +663,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net interest margin: median bank by size group over time'"
+                  "Value": "'Efficiency ratio (lower is better): median bank by size group over time'"
                 }
               }
             }

@@ -3,10 +3,10 @@
   "name": "17c85da1144159779a45",
   "position": {
     "x": 1065,
-    "y": 146,
+    "y": 180,
     "z": 31000,
     "width": 187,
-    "height": 38,
+    "height": 28,
     "tabOrder": 31000
   },
   "visual": {
@@ -23,11 +23,11 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Q Flagged"
+                  "Property": "K Flagged Detail"
                 }
               },
-              "queryRef": "_Measures.Q Flagged",
-              "nativeQueryRef": "Q Flagged"
+              "queryRef": "_Measures.K Flagged Detail",
+              "nativeQueryRef": "K Flagged Detail"
             }
           ]
         }
@@ -40,7 +40,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "9D"
                 }
               }
             },
@@ -49,7 +49,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#6B1E2E'"
+                      "Value": "'#6B6259'"
                     }
                   }
                 }
@@ -58,14 +58,7 @@
             "fontFamily": {
               "expr": {
                 "Literal": {
-                  "Value": "'Cambria'"
-                }
-              }
-            },
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
+                  "Value": "'Segoe UI'"
                 }
               }
             }
@@ -192,7 +185,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'On the watchlist'"
+                  "Value": "'On the watchlist: comparison'"
                 }
               }
             }
