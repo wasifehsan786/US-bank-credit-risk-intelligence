@@ -178,7 +178,7 @@
               },
               "queryRef": "_Measures.W uninsured",
               "nativeQueryRef": "W uninsured",
-              "displayName": "Unins"
+              "displayName": "Dep"
             },
             {
               "field": {
@@ -193,7 +193,7 @@
               },
               "queryRef": "_Measures.W coverage",
               "nativeQueryRef": "W coverage",
-              "displayName": "Cover"
+              "displayName": "Rsv"
             },
             {
               "field": {
