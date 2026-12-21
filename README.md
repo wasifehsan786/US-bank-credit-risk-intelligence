@@ -18,6 +18,19 @@ Using the Call Reports of every FDIC-insured bank from 2015 to 2026:
 
 Recommendation and options: [credit committee memo](docs/credit_committee_memo.md).
 
+![Overview](docs/images/1_overview.jpg)
+
+## The report
+
+| | |
+|---|---|
+| ![Watchlist](docs/images/5_watchlist.jpg) | ![Credit file](docs/images/6_credit_file.jpg) |
+| **Watchlist.** Banks breaking 3+ rules this quarter and which rules each breaks, plus every failure since 2015 with its rules at the last filing | **Credit file (drill-through).** One bank against its size group, its loan book, and its last eight filings rule by rule. Shown: Nano Banc, failed September 2026. |
+| ![Peer benchmark](docs/images/4_peer_benchmark.jpg) | ![Credit quality](docs/images/2_credit_quality.jpg) |
+| **Peer benchmark.** Any bank's measure against its size group's 10th–90th percentile bands since 2015, and its percentile on every KPI | **Credit quality.** Noncurrent and charge-off rates by loan category, and how each group has moved since 2015 |
+| ![Earnings and capital](docs/images/3_earnings_capital.jpg) | |
+| **Earnings & capital.** Return on assets, margin, efficiency and leverage for the median bank in each size group | |
+
 ## What was built
 
 | Step | Detail |
