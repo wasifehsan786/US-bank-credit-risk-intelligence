@@ -22,14 +22,16 @@ Recommendation and options: [credit committee memo](docs/credit_committee_memo.m
 
 ## The report
 
+Power BI, 7 pages in a navy supervisory-console theme. Every figure follows the quarter picked; trend charts always show 2015–2026.
+
 | | |
 |---|---|
-| ![Watchlist](docs/images/5_watchlist.jpg) | ![Credit file](docs/images/6_credit_file.jpg) |
-| **Watchlist.** Banks breaking 3+ rules this quarter and which rules each breaks, plus every failure since 2015 with its rules at the last filing | **Credit file (drill-through).** One bank against its size group, its loan book, and its last eight filings rule by rule. Shown: Nano Banc, failed September 2026. |
+| ![Watchlist](docs/images/5_watchlist.jpg) | ![States](docs/images/6_states.jpg) |
+| **Watchlist.** Banks breaking 3+ rules, which rules each breaks, and every failure since 2015 with its rules at the last filing | **States.** Tile map by state (watchlist, noncurrent rate, failures, banks or assets), state ledger and watchlisted assets by state |
 | ![Peer benchmark](docs/images/4_peer_benchmark.jpg) | ![Credit quality](docs/images/2_credit_quality.jpg) |
-| **Peer benchmark.** Any bank's measure against its size group's 10th–90th percentile bands since 2015, and its percentile on every KPI | **Credit quality.** Noncurrent and charge-off rates by loan category, and how each group has moved since 2015 |
+| **Peer benchmark.** Any bank against its size group's 10th–90th percentile bands, and its percentile on every KPI | **Credit quality.** Noncurrent and charge-off rates by loan category, trends by loan group, charge-off heat grid |
 | ![Earnings and capital](docs/images/3_earnings_capital.jpg) | |
-| **Earnings & capital.** Return on assets, margin, efficiency and leverage for the median bank in each size group | |
+| **Earnings & capital.** Median bank by size group: ROA, margin, efficiency, leverage, plus a heat grid for any measure | **Credit file** (drill-through from any bank): KPIs against the size group, noncurrent and leverage history, loan book, rule history for the last eight filings |
 
 ## What was built
 
@@ -42,7 +44,7 @@ Recommendation and options: [credit committee memo](docs/credit_committee_memo.m
 | Bank history | Type 2 dimension: 7,886 versions of 6,691 banks (name, state, charter and regulator changes) |
 | Peer bands | 10th–90th percentiles of every KPI by quarter and size group |
 | Watchlist | 10 rules from supervisory guidance and common screens, not tuned to the outcome, back-tested on 41 failures ([rules and back-test](docs/watchlist_rules.md)) |
-| Report | Power BI, 6 pages: Overview · Credit quality · Earnings & capital · Peer benchmark · Watchlist · Credit file (drill-through) |
+| Report | Power BI, 7 pages: Overview · Credit quality · Earnings & capital · Peer benchmark · Watchlist · States · Credit file (drill-through); state tile map, risk quadrant with a quarter play axis, sparkline KPI tiles, heat grids |
 | CI | GitHub Actions starts PostgreSQL, runs the tests, rebuilds the warehouse from the raw files and checks the report tables match |
 
 ## Back-test
