@@ -9,7 +9,7 @@
 | 5 | How is data quality handled? | Row-count checks against the API, dbt tests on keys and ranges, an accounting identity checked on every row, and 53 implausible uninsured-deposit filings excluded and documented ([data_quality.md](data_quality.md)) |
 | 6 | What analysis was done? | 11 KPIs rebuilt from raw fields, reconciled to the FDIC's own ratios (99.57%–100%), size-group percentile bands, a 10-rule watchlist, a back-test on 41 failures, and a loan-category breakdown |
 | 7 | What is the evidence? | At 3+ rules, 33 of 41 failures (80.5%) were flagged 2–8 quarters ahead, with 7.28% false alarms. Full threshold table in [watchlist_rules.md](watchlist_rules.md). |
-| 8 | What is the solution? | A Power BI report (6 pages: system view, credit quality, earnings and capital, peer benchmark, watchlist grid, per-bank credit file) and a [committee memo](credit_committee_memo.md) recommending the 3+ threshold and a liquidity add-on |
+| 8 | What is the solution? | A Power BI report (7 pages: system view, credit quality, earnings and capital, peer benchmark, watchlist grid, states, per-bank credit file) and a [committee memo](credit_committee_memo.md) recommending the 3+ threshold and a liquidity add-on |
 | 9 | How would success be measured? | Each quarter: banks flagged, review hours, and whether each new failure was on the list 2–8 quarters earlier. The back-test is re-run yearly with a 75% detection floor. |
 | 10 | How is it communicated? | Answer-first README, committee memo, dashboard with minimal text, and documented definitions. Limitations are stated (runs and fraud are not visible). |
 
