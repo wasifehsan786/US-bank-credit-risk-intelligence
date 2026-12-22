@@ -95,3 +95,4 @@ table Banks
 				    Add1 = Table.AddColumn(Add0, "Status", each if [has_failed] then "Failed" else if [is_active] then "Active" else "Merged or closed", type text)
 				in
 				    Add1
+

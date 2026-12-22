@@ -3,8 +3,8 @@ table Signals
 
 	column cert
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: f2d8ac67-9ac1-592c-b69f-82d99d1f347a
 		summarizeBy: none
 		sourceColumn: cert
@@ -78,3 +78,4 @@ table Signals
 				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"bank_name", type text}, {"fail_date", type date}, {"state", type text}, {"assets_at_failure", Int64.Type}, {"loss_rate", type number}, {"last_filing", type date}, {"rule_hits_at_last_filing", Int64.Type}, {"rules_at_last_filing", type text}, {"first_flag_lead_quarters", type number}})
 				in
 				    Typed
+

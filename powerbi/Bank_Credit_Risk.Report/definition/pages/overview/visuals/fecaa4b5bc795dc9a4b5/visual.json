@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "fecaa4b5bc795dc9a4b5",
   "position": {
     "x": 834,
     "y": 3,
     "z": 7000,
-    "width": 150,
     "height": 46,
+    "width": 150,
     "tabOrder": 7000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "QPick.Pick quarter",
-              "nativeQueryRef": "Pick quarter"
+              "nativeQueryRef": "Pick quarter",
+              "active": true
             }
           ]
         }
@@ -152,17 +153,6 @@
                   "expr": {
                     "Literal": {
                       "Value": "'#10243F'"
-                    }
-                  }
-                }
-              }
-            },
-            "outlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1E3A5F'"
                     }
                   }
                 }

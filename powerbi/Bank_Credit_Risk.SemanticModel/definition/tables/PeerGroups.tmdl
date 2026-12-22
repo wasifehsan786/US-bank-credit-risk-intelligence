@@ -3,8 +3,8 @@ table PeerGroups
 
 	column peer_group_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 9bf70678-f245-52ac-9423-82330084dd2a
 		summarizeBy: none
 		sourceColumn: peer_group_id
@@ -32,3 +32,4 @@ table PeerGroups
 				    Add0 = Table.AddColumn(Typed, "Size group", each [peer_group], type text)
 				in
 				    Add0
+

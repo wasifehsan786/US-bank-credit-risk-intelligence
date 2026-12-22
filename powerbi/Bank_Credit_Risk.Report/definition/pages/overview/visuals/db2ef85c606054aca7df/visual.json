@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "db2ef85c606054aca7df",
   "position": {
     "x": 566,
     "y": 186,
     "z": 39000,
-    "width": 360,
     "height": 254,
+    "width": 360,
     "tabOrder": 39000
   },
   "visual": {
@@ -28,64 +28,8 @@
               },
               "queryRef": "Banks.Bank",
               "nativeQueryRef": "Bank",
+              "active": true,
               "displayName": "Bank"
-            }
-          ]
-        },
-        "X": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Quad Noncurrent"
-                }
-              },
-              "queryRef": "_Measures.Quad Noncurrent",
-              "nativeQueryRef": "Quad Noncurrent",
-              "displayName": "Noncurrent loans"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Quad Tier1"
-                }
-              },
-              "queryRef": "_Measures.Quad Tier1",
-              "nativeQueryRef": "Quad Tier1",
-              "displayName": "Tier 1 leverage"
-            }
-          ]
-        },
-        "Size": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Quad Assets"
-                }
-              },
-              "queryRef": "_Measures.Quad Assets",
-              "nativeQueryRef": "Quad Assets",
-              "displayName": "Assets ($bn)"
             }
           ]
         },
@@ -108,6 +52,25 @@
             }
           ]
         },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Quad Assets"
+                }
+              },
+              "queryRef": "_Measures.Quad Assets",
+              "nativeQueryRef": "Quad Assets",
+              "displayName": "Assets ($bn)"
+            }
+          ]
+        },
         "Tooltips": {
           "projections": [
             {
@@ -124,6 +87,45 @@
               "queryRef": "_Measures.Quad Hits",
               "nativeQueryRef": "Quad Hits",
               "displayName": "Watchlist rules broken"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Quad Noncurrent"
+                }
+              },
+              "queryRef": "_Measures.Quad Noncurrent",
+              "nativeQueryRef": "Quad Noncurrent",
+              "active": true,
+              "displayName": "Noncurrent loans"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Quad Tier1"
+                }
+              },
+              "queryRef": "_Measures.Quad Tier1",
+              "nativeQueryRef": "Quad Tier1",
+              "displayName": "Tier 1 leverage"
             }
           ]
         }
@@ -483,15 +485,7 @@
       ],
       "fillPoint": [
         {
-          "properties": {
-            "show": {
-              "expr": {
-                "Literal": {
-                  "Value": "true"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "y1AxisReferenceLine": [

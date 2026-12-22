@@ -1,37 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "f229c7e8abdc5021834c",
   "position": {
     "x": 636,
     "y": 450,
     "z": 42000,
-    "width": 628,
     "height": 258,
+    "width": 628,
     "tabOrder": 42000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "PeerBands"
-                    }
-                  },
-                  "Property": "Size band"
-                }
-              },
-              "queryRef": "PeerBands.Size band",
-              "nativeQueryRef": "Size band",
-              "displayName": "Size group"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,7 +28,28 @@
               },
               "queryRef": "Quarters.year",
               "nativeQueryRef": "year",
+              "active": true,
               "displayName": "Year"
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PeerBands"
+                    }
+                  },
+                  "Property": "Size band"
+                }
+              },
+              "queryRef": "PeerBands.Size band",
+              "nativeQueryRef": "Size band",
+              "active": true,
+              "displayName": "Size group"
             }
           ]
         },
@@ -231,13 +233,6 @@
                 }
               }
             },
-            "outline": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomOnly'"
-                }
-              }
-            },
             "outlineColor": {
               "solid": {
                 "color": {
@@ -390,15 +385,7 @@
       ],
       "total": [
         {
-          "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "columnWidth": [

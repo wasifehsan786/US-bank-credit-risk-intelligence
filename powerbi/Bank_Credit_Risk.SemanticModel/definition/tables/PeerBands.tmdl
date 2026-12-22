@@ -2,17 +2,13 @@ table PeerBands
 	lineageTag: d10fa0ee-0f5a-5edc-9d64-590f59576930
 
 	column Id
-		dataType: int64
-		isDataTypeInferred
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: c0ce3991-244c-5415-ac89-f6fe89f5ff6c
 		summarizeBy: none
 		sourceColumn: [Id]
 
 	column 'Size band'
-		dataType: string
-		isDataTypeInferred
 		lineageTag: 6fa3463d-1464-5764-b55c-31caa671eada
 		summarizeBy: none
 		sourceColumn: [Size band]
@@ -21,3 +17,4 @@ table PeerBands
 	partition PeerBands = calculated
 		mode: import
 		source = DATATABLE ( "Id", INTEGER, "Size band", STRING, { { 0, "All banks" }, { 1, "Under $1B" }, { 2, "$1B-$10B" }, { 3, "$10B-$100B" }, { 4, "Over $100B" } } )
+

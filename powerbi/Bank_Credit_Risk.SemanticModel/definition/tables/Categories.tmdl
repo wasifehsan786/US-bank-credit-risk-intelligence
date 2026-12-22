@@ -22,8 +22,8 @@ table Categories
 
 	column sort_order
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: ef6d4f09-e8eb-568d-ba3a-8a10cadcd34d
 		summarizeBy: none
 		sourceColumn: sort_order
@@ -45,3 +45,4 @@ table Categories
 				    Add0 = Table.AddColumn(Typed, "Category", each [category_name], type text)
 				in
 				    Add0
+

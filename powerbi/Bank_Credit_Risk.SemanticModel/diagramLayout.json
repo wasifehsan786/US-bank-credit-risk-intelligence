@@ -1,0 +1,295 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1644.7854030553754,
+            "y": 666.74442010620169
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "a516ed39-4433-5750-b754-7928b2be75e0",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1928.7854030553754,
+            "y": 680.74442010620169
+          },
+          "nodeIndex": "Backtest",
+          "nodeLineageTag": "81fb73a6-018f-5f3f-a0ec-6c0d8c631688",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 127.58782945666724,
+            "y": 149.54376455400302
+          },
+          "nodeIndex": "BankHistory",
+          "nodeLineageTag": "63ac0b32-4648-5fd3-88f4-07dde885bfeb",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 549.27206045244861,
+            "y": 546.23780020963045
+          },
+          "nodeIndex": "Banks",
+          "nodeLineageTag": "bab3f3f9-8952-5094-a691-3f387a46641e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 539.82625626773381,
+            "y": 1383.4888402124036
+          },
+          "nodeIndex": "Categories",
+          "nodeLineageTag": "d8d9bebe-7bea-52c6-8ffe-01f3f2978647",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 499.19395217001625
+          },
+          "nodeIndex": "Failures",
+          "nodeLineageTag": "8eed13d3-69e0-5882-b0a0-dab7fca66b8c",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 959.92388965330065,
+            "y": -50
+          },
+          "nodeIndex": "Financials",
+          "nodeLineageTag": "db7f5544-8bec-5c54-8d0a-0482e0937503",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2212.7854030553754,
+            "y": 716.74442010620169
+          },
+          "nodeIndex": "Insights",
+          "nodeLineageTag": "efb6217b-65b5-5eeb-ba89-3f35af49dfa0",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2496.7854030553754,
+            "y": 728.74442010620169
+          },
+          "nodeIndex": "KPIs",
+          "nodeLineageTag": "c49a8360-ee97-55d3-8e83-0ae80da414f0",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 826.91764094536052,
+            "y": 1099.7660614938959
+          },
+          "nodeIndex": "LoanBook",
+          "nodeLineageTag": "64b88d24-ceb6-5aca-92ae-2829553fc9dd",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2780.7854030553754,
+            "y": 752.74442010620169
+          },
+          "nodeIndex": "MapMeasures",
+          "nodeLineageTag": "210a2a4f-1b1f-511b-b378-a50fcae596ab",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 412.94193104756346,
+            "y": 251.63616406459732
+          },
+          "nodeIndex": "PeerBands",
+          "nodeLineageTag": "d10fa0ee-0f5a-5edc-9d64-590f59576930",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1123.8058742768026,
+            "y": 591.95223021464039
+          },
+          "nodeIndex": "PeerGroups",
+          "nodeLineageTag": "d77f4868-13ba-59bb-b321-378a4254003a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 836.970531093722,
+            "y": 753.572989049479
+          },
+          "nodeIndex": "Percentiles",
+          "nodeLineageTag": "f5f4aacc-01bc-576b-9f28-63268490a3e5",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3064.7854030553754,
+            "y": 740.74442010620169
+          },
+          "nodeIndex": "QPick",
+          "nodeLineageTag": "002050c0-05fb-54d2-b951-0a41ebfc1282",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1410.7854030553749,
+            "y": 399.05593399483587
+          },
+          "nodeIndex": "Quarters",
+          "nodeLineageTag": "ed0dde6a-d875-553c-823f-997ce4d6dc55",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3348.7854030553754,
+            "y": 728.74442010620169
+          },
+          "nodeIndex": "Rules",
+          "nodeLineageTag": "24dc6536-fb2c-579d-9cd9-fff173105ca3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 262.24407388599735,
+            "y": 848.84229486016181
+          },
+          "nodeIndex": "Signals",
+          "nodeLineageTag": "43fa81c4-28ab-5a87-813c-d7490b54510d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 414.59366316433682,
+            "y": 13.714357065287459
+          },
+          "nodeIndex": "StateTiles",
+          "nodeLineageTag": "07da120f-4d61-5f2a-8340-9ed68ff240aa",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3632.7854030553754,
+            "y": 716.74442010620169
+          },
+          "nodeIndex": "Threshold",
+          "nodeLineageTag": "48bf82f2-bc1e-5bf2-9ea7-9bb1845910e8",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 836.37177536732179,
+            "y": 303.60163229371324
+          },
+          "nodeIndex": "Watchlist",
+          "nodeLineageTag": "d8e31b4b-d897-5f9e-8cd5-832bc7ac30cc",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

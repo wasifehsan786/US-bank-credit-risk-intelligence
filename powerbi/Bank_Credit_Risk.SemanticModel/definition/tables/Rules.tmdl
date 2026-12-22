@@ -2,34 +2,26 @@ table Rules
 	lineageTag: 24dc6536-fb2c-579d-9cd9-fff173105ca3
 
 	column Code
-		dataType: string
-		isDataTypeInferred
 		isHidden
 		lineageTag: 4ae4e9fd-4a80-5ca7-bf13-5a64631b008a
 		summarizeBy: none
 		sourceColumn: [Code]
 
 	column Rule
-		dataType: string
-		isDataTypeInferred
 		lineageTag: 36f552c8-824a-5b2f-80f9-79e7295cf883
 		summarizeBy: none
 		sourceColumn: [Rule]
 		sortByColumn: Order
 
 	column Short
-		dataType: string
-		isDataTypeInferred
 		lineageTag: 9fd310f0-026d-5bcf-94bc-d98f3886af94
 		summarizeBy: none
 		sourceColumn: [Short]
 		sortByColumn: Order
 
 	column Order
-		dataType: int64
-		isDataTypeInferred
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: b0135dc1-89f4-5a10-90d3-358c159a1952
 		summarizeBy: none
 		sourceColumn: [Order]
@@ -37,3 +29,4 @@ table Rules
 	partition Rules = calculated
 		mode: import
 		source = DATATABLE ( "Code", STRING, "Rule", STRING, "Short", STRING, "Order", INTEGER, { { "noncurrent", "Noncurrent > 3%", "NPL", 1 }, { "texas", "Texas ratio > 50%", "Texas", 2 }, { "losses", "Two loss quarters", "Loss", 3 }, { "capital", "Tier 1 leverage < 8%", "Cap", 4 }, { "cre", "CRE > 300% capital", "CRE", 5 }, { "uninsured", "Uninsured > 50%", "Dep", 6 }, { "coverage", "Reserves < NPLs", "Rsv", 7 }, { "chargeoffs", "Charge-offs > p90", "NCO", 8 }, { "margin", "Margin −0.5 pt", "NIM", 9 }, { "efficiency", "Efficiency > 80%", "Eff", 10 } } )
+

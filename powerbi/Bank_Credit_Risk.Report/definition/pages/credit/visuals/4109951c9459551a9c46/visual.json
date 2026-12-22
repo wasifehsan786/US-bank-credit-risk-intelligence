@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "4109951c9459551a9c46",
   "position": {
     "x": 16,
     "y": 186,
     "z": 32000,
-    "width": 500,
     "height": 522,
+    "width": 500,
     "tabOrder": 32000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Categories.Category",
               "nativeQueryRef": "Category",
+              "active": true,
               "displayName": "Category"
             }
           ]

@@ -3,8 +3,8 @@ table Failures
 
 	column cert
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: d2030e6e-e5ad-5c47-bd4e-bd9dd1cef572
 		summarizeBy: none
 		sourceColumn: cert
@@ -71,3 +71,4 @@ table Failures
 				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"bank_name", type text}, {"fail_date", type date}, {"fail_year", Int64.Type}, {"state", type text}, {"assets_at_failure", Int64.Type}, {"estimated_loss_to_dif", type number}, {"loss_rate", type number}, {"has_call_report_data", type logical}})
 				in
 				    Typed
+

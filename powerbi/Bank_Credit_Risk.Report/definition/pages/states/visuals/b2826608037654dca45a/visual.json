@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "b2826608037654dca45a",
   "position": {
     "x": 786,
     "y": 402,
     "z": 10000,
-    "width": 478,
     "height": 306,
+    "width": 478,
     "tabOrder": 10000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "StateTiles.State",
               "nativeQueryRef": "State",
+              "active": true,
               "displayName": "State"
             }
           ]

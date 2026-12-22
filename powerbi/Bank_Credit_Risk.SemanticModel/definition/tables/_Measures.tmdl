@@ -1157,6 +1157,13 @@ table _Measures
 		displayFolder: 8 Map
 		lineageTag: fe9b1be5-8069-574d-a4a0-a5655f8c0fb3
 
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: dec97873-8f4e-517d-84e7-44483048f2f8
+		summarizeBy: none
+		sourceColumn: Placeholder
+
 	partition _Measures = m
 		mode: import
 		source =
@@ -1165,9 +1172,3 @@ table _Measures
 				in
 				    Source
 
-	column Placeholder
-		dataType: string
-		isHidden
-		lineageTag: dec97873-8f4e-517d-84e7-44483048f2f8
-		summarizeBy: none
-		sourceColumn: Placeholder

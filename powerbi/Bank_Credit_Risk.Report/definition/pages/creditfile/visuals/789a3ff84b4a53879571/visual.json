@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "789a3ff84b4a53879571",
   "position": {
     "x": 16,
     "y": 450,
     "z": 33000,
-    "width": 619,
     "height": 258,
+    "width": 619,
     "tabOrder": 33000
   },
   "visual": {
@@ -28,26 +28,8 @@
               },
               "queryRef": "Categories.Category",
               "nativeQueryRef": "Category",
+              "active": true,
               "displayName": "Category"
-            }
-          ]
-        },
-        "Y": {
-          "projections": [
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Bank Cat $m"
-                }
-              },
-              "queryRef": "_Measures.Bank Cat $m",
-              "nativeQueryRef": "Bank Cat $m",
-              "displayName": "Loans ($m)"
             }
           ]
         },
@@ -67,6 +49,25 @@
               "queryRef": "_Measures.Bank Cat Noncurrent",
               "nativeQueryRef": "Bank Cat Noncurrent",
               "displayName": "Noncurrent rate"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Bank Cat $m"
+                }
+              },
+              "queryRef": "_Measures.Bank Cat $m",
+              "nativeQueryRef": "Bank Cat $m",
+              "displayName": "Loans ($m)"
             }
           ]
         }

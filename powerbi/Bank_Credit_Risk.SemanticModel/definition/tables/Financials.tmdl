@@ -3,24 +3,24 @@ table Financials
 
 	column cert
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 71d18b4a-11ad-5633-b311-fca2f6579ac1
 		summarizeBy: none
 		sourceColumn: cert
 
 	column quarter_end
 		dataType: dateTime
-		formatString: dd mmm yyyy
 		isHidden
+		formatString: dd mmm yyyy
 		lineageTag: 48c79578-27f7-53ca-b304-1642ce75fc5b
 		summarizeBy: none
 		sourceColumn: quarter_end
 
 	column peer_group_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: ec4a24d8-5743-5c88-9351-ef3aaeb25f07
 		summarizeBy: none
 		sourceColumn: peer_group_id
@@ -230,3 +230,4 @@ table Financials
 				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"quarter_end", type date}, {"peer_group_id", Int64.Type}, {"total_assets", Int64.Type}, {"gross_loans", Int64.Type}, {"total_deposits", Int64.Type}, {"uninsured_deposits", Int64.Type}, {"total_equity", type number}, {"tier1_capital", type number}, {"allowance", type number}, {"noncurrent_loans", Int64.Type}, {"past_due_30_89", Int64.Type}, {"cre_loans", type number}, {"net_income_q", type number}, {"net_interest_income_q", type number}, {"net_chargeoffs_q", type number}, {"avg_assets_q", type number}, {"avg_loans_q", type number}, {"avg_earning_assets_q", type number}, {"nco_rate", type number}, {"noncurrent_rate", type number}, {"texas_ratio", type number}, {"roa", type number}, {"nim", type number}, {"efficiency_ratio", type number}, {"tier1_leverage", type number}, {"loan_to_deposit", type number}, {"cre_concentration", type number}, {"uninsured_share", type number}, {"allowance_coverage", type number}, {"early_delinquency_rate", type number}})
 				in
 				    Typed
+

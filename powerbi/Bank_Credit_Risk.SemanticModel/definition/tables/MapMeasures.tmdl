@@ -2,18 +2,14 @@ table MapMeasures
 	lineageTag: 210a2a4f-1b1f-511b-b378-a50fcae596ab
 
 	column 'Map measure'
-		dataType: string
-		isDataTypeInferred
 		lineageTag: f7cd6cd9-4f67-5132-be0d-ded8bbdc9ed9
 		summarizeBy: none
 		sourceColumn: [Map measure]
 		sortByColumn: Order
 
 	column Order
-		dataType: int64
-		isDataTypeInferred
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 85e39f0e-0996-5c4c-87b4-df077f0cf4be
 		summarizeBy: none
 		sourceColumn: [Order]
@@ -21,3 +17,4 @@ table MapMeasures
 	partition MapMeasures = calculated
 		mode: import
 		source = DATATABLE ( "Map measure", STRING, "Order", INTEGER, { { "Watchlisted banks", 1 }, { "Noncurrent rate", 2 }, { "Failures since 2015", 3 }, { "Banks filing", 4 }, { "Assets ($bn)", 5 } } )
+

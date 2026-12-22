@@ -66,3 +66,4 @@ table Backtest
 				    Typed = Table.TransformColumnTypes(Kept, {{"min_rule_hits", Int64.Type}, {"failed_banks", Int64.Type}, {"failed_banks_flagged_early", Int64.Type}, {"detection_pct", type number}, {"flagged_bank_quarters", Int64.Type}, {"flagged_then_failed", Int64.Type}, {"precision_pct", type number}, {"false_alarm_pct", type number}})
 				in
 				    Typed
+

@@ -3,24 +3,24 @@ table Watchlist
 
 	column cert
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 9e33b37d-e79b-5b89-b845-dac95f2f3a5c
 		summarizeBy: none
 		sourceColumn: cert
 
 	column quarter_end
 		dataType: dateTime
-		formatString: dd mmm yyyy
 		isHidden
+		formatString: dd mmm yyyy
 		lineageTag: ffe7f53d-8aa9-5cb5-b2b3-fa6d93eafb91
 		summarizeBy: none
 		sourceColumn: quarter_end
 
 	column peer_group_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 7bb7b7d5-2ca6-5d37-8533-763980485d88
 		summarizeBy: none
 		sourceColumn: peer_group_id
@@ -111,3 +111,4 @@ table Watchlist
 				    Typed = Table.TransformColumnTypes(Kept, {{"cert", Int64.Type}, {"quarter_end", type date}, {"peer_group_id", Int64.Type}, {"r_noncurrent", type number}, {"r_texas", type number}, {"r_losses", type number}, {"r_capital", type number}, {"r_cre", type number}, {"r_uninsured", type number}, {"r_coverage", type number}, {"r_chargeoffs", type number}, {"r_margin", type number}, {"r_efficiency", type number}, {"rule_hits", Int64.Type}})
 				in
 				    Typed
+

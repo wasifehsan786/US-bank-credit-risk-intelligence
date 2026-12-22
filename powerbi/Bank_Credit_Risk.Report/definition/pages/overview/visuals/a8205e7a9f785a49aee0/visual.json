@@ -1,37 +1,18 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "a8205e7a9f785a49aee0",
   "position": {
     "x": 16,
     "y": 186,
     "z": 38000,
-    "width": 540,
     "height": 254,
+    "width": 540,
     "tabOrder": 38000
   },
   "visual": {
     "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "StateTiles"
-                    }
-                  },
-                  "Property": "Row"
-                }
-              },
-              "queryRef": "StateTiles.Row",
-              "nativeQueryRef": "Row",
-              "displayName": " "
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -47,6 +28,27 @@
               },
               "queryRef": "StateTiles.Col",
               "nativeQueryRef": "Col",
+              "active": true,
+              "displayName": " "
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "StateTiles"
+                    }
+                  },
+                  "Property": "Row"
+                }
+              },
+              "queryRef": "StateTiles.Row",
+              "nativeQueryRef": "Row",
+              "active": true,
               "displayName": " "
             }
           ]
@@ -142,13 +144,6 @@
                   }
                 }
               }
-            },
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Center'"
-                }
-              }
             }
           },
           "selector": {
@@ -194,13 +189,6 @@
                   }
                 }
               }
-            },
-            "outline": {
-              "expr": {
-                "Literal": {
-                  "Value": "'None'"
-                }
-              }
             }
           }
         }
@@ -234,13 +222,6 @@
                       "Value": "'#10243F'"
                     }
                   }
-                }
-              }
-            },
-            "outline": {
-              "expr": {
-                "Literal": {
-                  "Value": "'None'"
                 }
               }
             }
@@ -343,15 +324,7 @@
       ],
       "total": [
         {
-          "properties": {
-            "totals": {
-              "expr": {
-                "Literal": {
-                  "Value": "false"
-                }
-              }
-            }
-          }
+          "properties": {}
         }
       ],
       "columnWidth": [

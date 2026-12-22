@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "d1856f83e7d45527b854",
   "position": {
     "x": 936,
     "y": 186,
     "z": 40000,
-    "width": 328,
     "height": 254,
+    "width": 328,
     "tabOrder": 40000
   },
   "visual": {
@@ -28,6 +28,7 @@
               },
               "queryRef": "Rules.Rule",
               "nativeQueryRef": "Rule",
+              "active": true,
               "displayName": "Rule"
             }
           ]

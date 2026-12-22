@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "45ff2cd817105cb99003",
   "position": {
     "x": 1154,
     "y": 3,
     "z": 5000,
-    "width": 110,
     "height": 46,
+    "width": 110,
     "tabOrder": 5000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Threshold.Rules",
-              "nativeQueryRef": "Rules"
+              "nativeQueryRef": "Rules",
+              "active": true
             }
           ]
         }
@@ -152,17 +153,6 @@
                   "expr": {
                     "Literal": {
                       "Value": "'#10243F'"
-                    }
-                  }
-                }
-              }
-            },
-            "outlineColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Literal": {
-                      "Value": "'#1E3A5F'"
                     }
                   }
                 }

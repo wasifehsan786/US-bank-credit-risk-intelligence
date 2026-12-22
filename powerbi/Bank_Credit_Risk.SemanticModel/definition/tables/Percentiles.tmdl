@@ -3,16 +3,16 @@ table Percentiles
 
 	column quarter_end
 		dataType: dateTime
-		formatString: dd mmm yyyy
 		isHidden
+		formatString: dd mmm yyyy
 		lineageTag: 15364445-35c9-5c68-9917-6feb291d7c3c
 		summarizeBy: none
 		sourceColumn: quarter_end
 
 	column peer_group_id
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 332b9247-c24b-51e9-bf44-c1db57ccb65c
 		summarizeBy: none
 		sourceColumn: peer_group_id
@@ -74,3 +74,4 @@ table Percentiles
 				    Typed = Table.TransformColumnTypes(Kept, {{"quarter_end", type date}, {"peer_group_id", Int64.Type}, {"kpi", type text}, {"banks", Int64.Type}, {"p10", type number}, {"p25", type number}, {"p50", type number}, {"p75", type number}, {"p90", type number}})
 				in
 				    Typed
+

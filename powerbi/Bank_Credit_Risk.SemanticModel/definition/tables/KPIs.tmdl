@@ -2,35 +2,27 @@ table KPIs
 	lineageTag: c49a8360-ee97-55d3-8e83-0ae80da414f0
 
 	column Code
-		dataType: string
-		isDataTypeInferred
 		isHidden
 		lineageTag: 927768f0-4b36-5ff1-b7be-c11fce6e3272
 		summarizeBy: none
 		sourceColumn: [Code]
 
 	column Indicator
-		dataType: string
-		isDataTypeInferred
 		lineageTag: 9efeb927-6529-5d5f-a4ed-7468223e24ff
 		summarizeBy: none
 		sourceColumn: [Indicator]
 		sortByColumn: Order
 
 	column Order
-		dataType: int64
-		isDataTypeInferred
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 04b827f5-dbd1-58bf-845d-1a8c9042a57b
 		summarizeBy: none
 		sourceColumn: [Order]
 
 	column 'Higher is riskier'
-		dataType: int64
-		isDataTypeInferred
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 14ff8189-7c7b-5c6b-aac8-ed84d09c56b1
 		summarizeBy: none
 		sourceColumn: [Higher is riskier]
@@ -38,3 +30,4 @@ table KPIs
 	partition KPIs = calculated
 		mode: import
 		source = DATATABLE ( "Code", STRING, "Indicator", STRING, "Order", INTEGER, "Higher is riskier", INTEGER, { { "noncurrent_rate", "Noncurrent loan rate", 1, 1 }, { "nco_rate", "Net charge-off rate", 2, 1 }, { "texas_ratio", "Texas ratio", 3, 1 }, { "allowance_coverage", "Allowance coverage", 4, 0 }, { "cre_concentration", "CRE concentration", 5, 1 }, { "roa", "Return on assets", 6, 0 }, { "nim", "Net interest margin", 7, 0 }, { "efficiency_ratio", "Efficiency ratio", 8, 1 }, { "tier1_leverage", "Tier 1 leverage", 9, 0 }, { "loan_to_deposit", "Loan-to-deposit ratio", 10, 1 }, { "uninsured_share", "Uninsured deposits", 11, 1 } } )
+

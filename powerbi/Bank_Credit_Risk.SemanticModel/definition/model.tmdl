@@ -6,6 +6,8 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table _Measures
 ref table PeerBands
 ref table KPIs
@@ -27,4 +29,6 @@ ref table Failures
 ref table Percentiles
 ref table Signals
 ref table Backtest
+
+ref cultureInfo en-US
 

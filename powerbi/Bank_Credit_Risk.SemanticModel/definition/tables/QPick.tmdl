@@ -2,27 +2,21 @@ table QPick
 	lineageTag: 002050c0-05fb-54d2-b951-0a41ebfc1282
 
 	column 'Pick quarter'
-		dataType: string
-		isDataTypeInferred
 		lineageTag: 194a140a-4ccc-5f33-896e-e56b5314cff7
 		summarizeBy: none
 		sourceColumn: [Pick quarter]
 		sortByColumn: 'Pick index'
 
 	column 'Pick end'
-		dataType: dateTime
-		isDataTypeInferred
-		formatString: dd mmm yyyy
 		isHidden
+		formatString: dd mmm yyyy
 		lineageTag: d45459a5-cee1-533f-b6ea-bfccef9e2b04
 		summarizeBy: none
 		sourceColumn: [Pick end]
 
 	column 'Pick index'
-		dataType: int64
-		isDataTypeInferred
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 20e7d310-1a4d-58f5-8ce9-2e1e75e65817
 		summarizeBy: none
 		sourceColumn: [Pick index]
@@ -30,3 +24,4 @@ table QPick
 	partition QPick = calculated
 		mode: import
 		source = SELECTCOLUMNS ( Quarters, "Pick quarter", Quarters[Quarter], "Pick end", Quarters[quarter_end], "Pick index", Quarters[quarter_index] )
+

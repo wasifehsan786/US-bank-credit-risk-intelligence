@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "091cac1013ab55b1a1bc",
   "position": {
     "x": 116,
     "y": 106,
     "z": 12000,
-    "width": 92,
     "height": 44,
+    "width": 92,
     "tabOrder": 12000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Quarters.quarter_end",
-              "nativeQueryRef": "quarter_end"
+              "nativeQueryRef": "quarter_end",
+              "active": true
             }
           ]
         },
@@ -91,13 +92,6 @@
               "expr": {
                 "Literal": {
                   "Value": "45D"
-                }
-              }
-            },
-            "innerPadding": {
-              "expr": {
-                "Literal": {
-                  "Value": "18D"
                 }
               }
             },

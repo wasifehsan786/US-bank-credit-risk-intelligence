@@ -24,8 +24,8 @@ table Quarters
 
 	column quarter_index
 		dataType: int64
-		formatString: 0
 		isHidden
+		formatString: 0
 		lineageTag: 86275eab-0d09-58b8-a9db-3429a3d7ee9a
 		summarizeBy: none
 		sourceColumn: quarter_index
@@ -47,3 +47,4 @@ table Quarters
 				    Add0 = Table.AddColumn(Typed, "Quarter", each [quarter_label], type text)
 				in
 				    Add0
+

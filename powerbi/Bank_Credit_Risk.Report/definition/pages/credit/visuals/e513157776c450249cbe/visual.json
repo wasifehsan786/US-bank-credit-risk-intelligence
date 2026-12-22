@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.13.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "e513157776c450249cbe",
   "position": {
     "x": 1144,
     "y": 58,
     "z": 4000,
-    "width": 120,
     "height": 26,
+    "width": 120,
     "tabOrder": 4000
   },
   "visual": {
@@ -37,13 +37,6 @@
                       "Value": "'#C9A227'"
                     }
                   }
-                }
-              }
-            },
-            "iconPlacement": {
-              "expr": {
-                "Literal": {
-                  "Value": "'left'"
                 }
               }
             }
