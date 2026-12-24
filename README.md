@@ -79,10 +79,10 @@ data/raw     FDIC extract (Parquet per year, CSV)
 data/marts   tables the report reads
 powerbi/     Power BI project (PBIP)
 tests/       unit and data tests
-docs/        definitions, reconciliation, rules and back-test, data quality, model, memo, interview notes
+docs/        definitions, reconciliation, rules and back-test, data quality, model, memo
 ```
 
-More: [data model](docs/data_model.md) · [data quality](docs/data_quality.md) · [ten-question test](docs/ten_question_test.md) · [interview notes](docs/interview_notes.md)
+More: [data model](docs/data_model.md) · [data quality](docs/data_quality.md) · [ten-question test](docs/ten_question_test.md)
 
 ## Limits
 
